@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AAApay PT Account & Wallet</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 18px 14px;
+      font-family: sans-serif;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(217, 48, 37, 0.45), transparent 45%),
+        radial-gradient(circle at 88% 20%, rgba(11, 94, 215, 0.50), transparent 45%),
+        linear-gradient(135deg, #b91c1c 0%, #5b21b6 50%, #0b5ed7 100%);
+      color: #111827;
+    }
+
+    /* Auth Screen (Login / Register) */
+    .auth-screen {
+      min-height: calc(100vh - 36px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 20px;
+      padding: 22px 18px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+    }
+
+    .auth-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .auth-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      color: white;
+      background: linear-gradient(135deg, #d93025, #0b5ed7);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .auth-tab-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1.5px solid #0b5ed7;
+      background: white;
+      color: #0b5ed7;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .auth-tab-btn.active {
+      background: linear-gradient(135deg, #d93025, #0b5ed7);
+      color: white;
+      border-color: transparent;
+    }
+
+    #auth-msg {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: bold;
+      min-height: 18px;
+    }
+
+    .app-card {
+      max-width: 440px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Profile Box */
+    .profile-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 12px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+
+    .profile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .profile-left { display: flex; align-items: center; gap: 10px; }
+
+    .profile-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #d93025, #0b5ed7);
+      color: white;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .profile-name { font-size: 14px; font-weight: bold; }
+    .profile-sub { font-size: 11px; color: #64748b; margin-top: 2px; }
+    .profile-actions { display: flex; align-items: center; gap: 6px; }
+
+    .lang-switch {
+      display: flex;
+      background: #e2e8f0;
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: bold;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, #d93025, #0b5ed7);
+      color: #ffffff;
+    }
+
+    .logout-btn {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Single Point Balance Box */
+    .point-box {
+      background: linear-gradient(135deg, #d93025 0%, #6d28d9 50%, #0b5ed7 100%);
+      color: #ffffff;
+      padding: 16px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .bal-label { font-size: 13px; opacity: 0.92; }
+    .bal-amount { font-size: 26px; font-weight: 800; margin-top: 4px; }
+
+    /* 6 Action Buttons Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .menu-btn {
+      padding: 12px 8px;
+      border: 1.5px solid #0b5ed7;
+      background: #ffffff;
+      color: #0b5ed7;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .menu-btn.special-btn {
+      background: linear-gradient(135deg, #d93025, #0b5ed7);
+      color: #ffffff;
+      border: none;
+    }
+
+    /* Scrollable Ad / Spotlight Banner Below P2P & Shop */
+    .ad-section {
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .ad-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: bold;
+      color: #334155;
+    }
+
+    .ad-scroll-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 6px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .ad-scroll-row::-webkit-scrollbar {
+      height: 5px;
+    }
+
+    .ad-scroll-row::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 10px;
+    }
+
+    .ad-card {
+      flex: 0 0 135px;
+      scroll-snap-align: start;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 8px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .ad-name {
+      font-size: 12px;
+      font-weight: bold;
+      color: #111827;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ad-tag {
+      font-size: 10px;
+      color: #d93025;
+      font-weight: bold;
+      margin-top: 2px;
+    }
+
+    .home-footer-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    .reset-btn {
+      background: none;
+      border: none;
+      color: #6b7280;
+      font-size: 12px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Sub-page / Next Screen Modal */
+    .subpage-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(15, 23, 42, 0.55);
+      padding: 18px 14px;
+      overflow-y: auto;
+    }
+
+    .subpage-card {
+      max-width: 430px;
+      margin: 20px auto;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .subpage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .subpage-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .back-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      margin-top: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #ffffff;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0b5ed7, #d93025);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #page-msg { margin-top: 8px; font-size: 13px; font-weight: bold; }
+
+    /* P2P Market Demo Box */
+    .p2p-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .p2p-title { font-size: 13px; font-weight: bold; margin-bottom: 8px; color: #1e293b; }
+
+    .p2p-offer {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .p2p-seller { font-size: 13px; font-weight: bold; }
+    .p2p-meta { font-size: 11px; color: #64748b; margin-top: 2px; }
+
+    .p2p-take-btn {
+      background: linear-gradient(135deg, #0b5ed7, #d93025);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Page-specific History Section */
+    .subpage-history-box {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .subpage-history-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+
+    .log-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+      gap: 10px;
+    }
+    .log-item:last-child { border-bottom: none; }
+
+    .log-main { font-size: 14px; font-weight: bold; color: #111827; }
+    .log-sub { font-size: 12px; color: #4b5563; margin-top: 2px; }
+    .log-note { font-size: 12px; color: #374151; margin-top: 2px; font-style: italic; }
+    .log-time { font-size: 11px; color: #9ca3af; margin-top: 2px; }
+
+    .amt-plus { font-size: 13px; font-weight: bold; color: #0b5ed7; white-space: nowrap; }
+    .amt-minus { font-size: 13px; font-weight: bold; color: #d93025; white-space: nowrap; }
+    .empty { text-align: center; color: #6b7280; font-size: 13px; padding: 14px 0; }
+  </style>
+</head>
+<body>
+  <!-- Login / Register Screen -->
+  <div class="auth-screen" id="auth-screen">
+    <div class="auth-card">
+      <div class="auth-top-row">
+        <div class="auth-badge">AAApay PT</div>
+        <div class="lang-switch">
+          <button class="lang-btn active" id="auth-btn-mm" onclick="setLang('mm')">မြန်မာ</button>
+          <button class="lang-btn" id="auth-btn-en" onclick="setLang('en')">English</button>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab-btn active" id="tab-login" onclick="switchAuthTab('login')">Login</button>
+        <button class="auth-tab-btn" id="tab-register" onclick="switchAuthTab('register')">အကောင့်ဖွင့်ရန်</button>
+      </div>
+
+      <!-- Login Form -->
+      <div id="login-form">
+        <input type="tel" id="login-phone" placeholder="ဖုန်းနံပါတ်">
+        <input type="password" inputmode="numeric" maxlength="8" id="login-pin" placeholder="PIN / စကားဝှက်">
+        <button class="submit-btn" id="login-submit-btn" onclick="doLogin()">Login ဝင်မည်</button>
+      </div>
+
+      <!-- Register Form -->
+      <div id="register-form" style="display:none;">
+        <input type="text" id="reg-name" placeholder="အမည်">
+        <input type="tel" id="reg-phone" placeholder="ဖုန်းနံပါတ်">
+        <input type="password" inputmode="numeric" maxlength="8" id="reg-pin" placeholder="PIN / စကားဝှက် (၄ လုံးအထက်)">
+        <button class="submit-btn" id="reg-submit-btn" onclick="doRegister()">အကောင့်ဖွင့်မည်</button>
+      </div>
+
+      <div id="auth-msg"></div>
+    </div>
+  </div>
+
+  <!-- Main Home Screen -->
+  <div class="app-card" id="main-app" style="display:none;">
+    <!-- Profile & Language & Logout -->
+    <div class="profile-box">
+      <div class="profile-top">
+        <div class="profile-left">
+          <div class="profile-avatar" id="user-avatar">U</div>
+          <div>
+            <div class="profile-name" id="user-display-name">User</div>
+            <div class="profile-sub" id="user-display-phone">09...</div>
+          </div>
+        </div>
+        <div class="profile-actions">
+          <div class="lang-switch">
+            <button class="lang-btn active" id="btn-mm" onclick="setLang('mm')">မြန်မာ</button>
+            <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+          </div>
+          <button class="logout-btn" id="logout-btn" onclick="doLogout()">Logout</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Point Balance Only -->
+    <div class="point-box">
+      <div class="bal-label" id="point-label">Point လက်ကျန်</div>
+      <div class="bal-amount"><span id="point-balance">0</span> PT</div>
+    </div>
+
+    <!-- 6 Buttons: PTလွှဲ / PTထုတ် / PTလက်ခံ / ဖုန်းဘေဖြည့် / P2P / Shop -->
+    <div class="menu-grid">
+      <button class="menu-btn" id="btn-send" onclick="openPage('send')">PTလွှဲ</button>
+      <button class="menu-btn" id="btn-withdraw" onclick="openPage('withdraw')">PTထုတ်</button>
+      <button class="menu-btn" id="btn-receive" onclick="openPage('receive')">PTလက်ခံ</button>
+      <button class="menu-btn" id="btn-topup" onclick="openPage('topup')">ဖုန်းဘေဖြည့်</button>
+      <button class="menu-btn special-btn" id="btn-p2p" onclick="openPage('p2p')">P2P</button>
+      <button class="menu-btn special-btn" id="btn-shop" onclick="openPage('shop')">Shop</button>
+    </div>
+
+    <!-- Scrollable Ad / Partner Box Below P2P & Shop -->
+    <div class="ad-section">
+      <div class="ad-header">
+        <span id="ad-title">ကြော်ညာ / Partner စာရင်း</span>
+        <span id="ad-scroll-hint">← Scroll →</span>
+      </div>
+      <div class="ad-scroll-row">
+        <div class="ad-card" style="background: linear-gradient(160deg, #eff6ff 0%, #ffffff 70%); border-color: #bfdbfe;">
+          <div style="width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 7px auto; background: linear-gradient(135deg, #0b5ed7, #1d4ed8); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(11, 94, 215, 0.25);">
+            P2P PT
+          </div>
+          <div class="ad-name" style="color: #0f172a; font-size: 12.5px;">မြန်ဆန် P2P ဝယ်/ရောင်း</div>
+          <div class="ad-tag" style="color: #0b5ed7;">24/7 Verified</div>
+        </div>
+
+        <div class="ad-card" style="background: linear-gradient(160deg, #fef2f2 0%, #ffffff 70%); border-color: #fecaca;">
+          <div style="width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 7px auto; background: linear-gradient(135deg, #d93025, #991b1b); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(217, 48, 37, 0.25);">
+            SHOP
+          </div>
+          <div class="ad-name" style="color: #0f172a; font-size: 12.5px;">PT ဖြင့် စျေးဝယ်မယ်</div>
+          <div class="ad-tag" style="color: #d93025;">Special Promo</div>
+        </div>
+
+        <div class="ad-card" style="background: linear-gradient(160deg, #f5f3ff 0%, #ffffff 70%); border-color: #ddd6fe;">
+          <div style="width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 7px auto; background: linear-gradient(135deg, #6d28d9, #4c1d95); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(109, 40, 217, 0.25);">
+            PARTNER
+          </div>
+          <div class="ad-name" style="color: #0f172a; font-size: 12.5px;">Partner & Agent</div>
+          <div class="ad-tag" style="color: #6d28d9;">Join AAApay</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-footer-row">
+      <button class="reset-btn" id="reset-btn" onclick="resetCurrentUserLogs()">Reset</button>
+    </div>
+  </div>
+
+  <!-- Next Page / Sub-Screen Modal -->
+  <div class="subpage-overlay" id="subpage-overlay">
+    <div class="subpage-card">
+      <div class="subpage-header">
+        <div class="subpage-title" id="subpage-title">စာမျက်နှာ</div>
+        <button class="back-btn" id="back-btn" onclick="closePage()">← ပြန်သွားရန်</button>
+      </div>
+
+      <!-- Form A: PTလွှဲ / PTထုတ် / PTလက်ခံ / ဖုန်းဘေဖြည့် -->
+      <div id="page-std-form" style="display:none;">
+        <input type="text" id="person-name" placeholder="အမည်">
+        <input type="tel" id="phone-num" placeholder="ဖုန်းနံပါတ်">
+        <select id="operator-select" style="display:none;">
+          <option value="MPT">MPT</option>
+          <option value="Atom">Atom</option>
+          <option value="U9">U9</option>
+          <option value="Mytel">Mytel</option>
+        </select>
+        <input type="number" id="amount-input" placeholder="PT ပမာဏ">
+        <input type="text" id="note-input" placeholder="မှတ်တမ်း">
+        <button class="submit-btn" id="std-submit-btn" onclick="submitStd()">အတည်ပြုမည်</button>
+      </div>
+
+      <!-- Form B: P2P -->
+      <div id="page-p2p-form" style="display:none;">
+        <select id="p2p-dir" onchange="updateP2pDirText()">
+          <option value="buy">P2P PT ဝယ်မည် (+PT)</option>
+          <option value="sell">P2P PT ရောင်းမည် (-PT)</option>
+        </select>
+        <select id="p2p-channel">
+          <option value="KBZPay">KBZPay</option>
+          <option value="WavePay">WavePay</option>
+          <option value="AYA Pay">AYA Pay</option>
+        </select>
+        <input type="text" id="p2p-user" placeholder="ရောင်းသူ/ဝယ်သူ အမည်">
+        <input type="number" id="p2p-pts" placeholder="PT ပမာဏ">
+        <input type="text" id="p2p-ref" placeholder="မှတ်တမ်း / Pay Reference">
+        <button class="submit-btn" id="p2p-submit-btn" onclick="submitP2p()">P2P အတည်ပြုမည်</button>
+
+        <div class="p2p-box">
+          <div class="p2p-title" id="p2p-market-title">Demo P2P Market</div>
+          <div class="p2p-offer">
+            <div>
+              <div class="p2p-seller">Ko Htet • KBZPay</div>
+              <div class="p2p-meta">+200 PT Offer</div>
+            </div>
+            <button class="p2p-take-btn" onclick="quickP2p('Ko Htet', 'KBZPay', 200)">+200 PT</button>
+          </div>
+          <div class="p2p-offer">
+            <div>
+              <div class="p2p-seller">Ma Thandar • WavePay</div>
+              <div class="p2p-meta">+150 PT Offer</div>
+            </div>
+            <button class="p2p-take-btn" onclick="quickP2p('Ma Thandar', 'WavePay', 150)">+150 PT</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form C: Shop -->
+      <div id="page-shop-form" style="display:none;">
+        <select id="shop-select">
+          <option value="Mini Mart - ဆန်နှင့်စားသောက်ကုန်">Mini Mart - ဆန်နှင့်စားသောက်ကုန်</option>
+          <option value="Green Tea & Snack Shop">Green Tea & Snack Shop</option>
+          <option value="General Store">General Store</option>
+        </select>
+        <input type="number" id="shop-pts" placeholder="ပေးချေမည့် PT ပမာဏ">
+        <input type="text" id="shop-note" placeholder="ဝယ်ယူသည့်ပစ္စည်း မှတ်တမ်း">
+        <button class="submit-btn" id="shop-submit-btn" onclick="submitShop()">Shop PT ဖြင့် ငွေရှင်းမည်</button>
+      </div>
+
+      <div id="page-msg"></div>
+
+      <!-- သက်ဆိုင်ရာ စာမျက်နှာအလိုက် မှတ်တမ်း -->
+      <div class="subpage-history-box">
+        <div class="subpage-history-title" id="subpage-history-title">မှတ်တမ်း</div>
+        <div id="subpage-log-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FIREBASE_DB_URL = "https://aaapay-pt-default-rtdb.firebaseio.com";
+    const DB_KEY = "aaapay_accounts_db_v1";
+    const INITIAL_POINTS = 1000;
+
+    let lang = "mm";
+    let activePage = "send";
+    let authTab = "login";
+    let currentPhone = null;
+
+    const textDict = {
+      mm: {
+        tabLogin: "Login",
+        tabRegister: "အကောင့်ဖွင့်ရန်",
+        loginPhonePh: "ဖုန်းနံပါတ်",
+        loginPinPh: "PIN / စကားဝှက်",
+        loginBtn: "Login ဝင်မည်",
+        regNamePh: "အမည်",
+        regPhonePh: "ဖုန်းနံပါတ်",
+        regPinPh: "PIN / စကားဝှက် (၄ လုံးအထက်)",
+        regBtn: "အကောင့်ဖွင့်မည်",
+        logoutBtn: "Logout",
+        pointLabel: "Point လက်ကျန်",
+        send: "PTလွှဲ",
+        withdraw: "PTထုတ်",
+        receive: "PTလက်ခံ",
+        topup: "ဖုန်းဘေဖြည့်",
+        p2p: "P2P",
+        shop: "Shop",
+        adTitle: "ကြော်ညာ / Partner စာရင်း",
+        backBtn: "← ပြန်သွားရန်",
+        namePh: "အမည်",
+        phonePh: "ဖုန်းနံပါတ်",
+        amountPh: "PT ပမာဏ",
+        notePh: "မှတ်တမ်း",
+        p2pUserPh: "ရောင်းသူ/ဝယ်သူ အမည်",
+        p2pPtsPh: "PT ပမာဏ",
+        p2pRefPh: "မှတ်တမ်း / Pay Reference",
+        p2pMarketTitle: "Demo P2P Market",
+        shopPtsPh: "ပေးချေမည့် PT ပမာဏ",
+        shopNotePh: "ဝယ်ယူသည့်ပစ္စည်း မှတ်တမ်း",
+        shopSubmit: "Shop PT ဖြင့် ငွေရှင်းမည်",
+        pageHistoryPrefix: "မှတ်တမ်း - ",
+        emptyLog: "ဤစာမျက်နှာတွင် မှတ်တမ်း မရှိသေးပါ။",
+        phoneLabel: "ဖုန်း",
+        noteLabel: "မှတ်တမ်း",
+        errAuthFill: "ဖုန်းနံပါတ်နှင့် PIN ကို ထည့်ပါ။",
+        errRegFill: "အမည်၊ ဖုန်းနံပါတ်နှင့် PIN (၄ လုံးအထက်) ထည့်ပါ။",
+        errPhoneExists: "ဤဖုန်းနံပါတ်ဖြင့် အကောင့်ဖွင့်ပြီးသား ဖြစ်ပါသည်။",
+        errLoginFail: "ဖုန်းနံပါတ် သို့မဟုတ် PIN မှားနေပါသည်။",
+        regSuccess: "အကောင့်ဖွင့်ပြီးပါပြီ။ 1,000 PT ရရှိထားပါသည်။",
+        errFill: "လိုအပ်သော အချက်အလက်နှင့် PT ပမာဏကို ထည့်ပါ။",
+        errLowPoint: "PT လက်ကျန် မလုံလောက်ပါ။",
+        errRecipientNotFound: "လက်ခံသူ ဖုန်းနံပါတ် အကောင့် မရှိသေးပါ။",
+        errSelfTransfer: "မိမိအကောင့်ကိုယ်တိုင်သို့ PT လွှဲ၍ မရပါ။",
+        savedMsg: "မှတ်တမ်း သိမ်းပြီးပါပြီ။",
+        resetMsg: "မူလ 1,000 PT နှင့် မှတ်တမ်းများ ပြန်သတ်မှတ်ပြီးပါပြီ။"
+      },
+      en: {
+        tabLogin: "Login",
+        tabRegister: "Register",
+        loginPhonePh: "Phone Number",
+        loginPinPh: "PIN / Password",
+        loginBtn: "Login",
+        regNamePh: "Full Name",
+        regPhonePh: "Phone Number",
+        regPinPh: "PIN / Password (min 4 digits)",
+        regBtn: "Create Account",
+        logoutBtn: "Logout",
+        pointLabel: "Point Balance",
+        send: "Send PT",
+        withdraw: "Withdraw PT",
+        receive: "Receive PT",
+        topup: "Mobile Top-up",
+        p2p: "P2P",
+        shop: "Shop",
+        adTitle: "Ads / Partners",
+        backBtn: "← Back",
+        namePh: "Name",
+        phonePh: "Phone Number",
+        amountPh: "PT Amount",
+        notePh: "Note",
+        p2pUserPh: "Counterparty Name",
+        p2pPtsPh: "PT Amount",
+        p2pRefPh: "Note / Pay Reference",
+        p2pMarketTitle: "Demo P2P Market",
+        shopPtsPh: "PT Amount to Pay",
+        shopNotePh: "Purchase Note",
+        shopSubmit: "Pay Shop with PT",
+        pageHistoryPrefix: "History - ",
+        emptyLog: "No history in this page yet.",
+        phoneLabel: "Phone",
+        noteLabel: "Note",
+        errAuthFill: "Please enter phone number and PIN.",
+        errRegFill: "Please enter name, phone number, and PIN (min 4 digits).",
+        errPhoneExists: "An account with this phone number already exists.",
+        errLoginFail: "Invalid phone number or PIN.",
+        regSuccess: "Account created with 1,000 PT.",
+        errFill: "Please fill required details and PT amount.",
+        errLowPoint: "Insufficient PT balance.",
+        errRecipientNotFound: "Recipient phone account not found.",
+        errSelfTransfer: "Cannot send PT to your own account.",
+        savedMsg: "Record saved.",
+        resetMsg: "Reset to 1,000 PT and cleared history."
+      }
+    };
+
+    function sanitizePhoneKey(phone) {
+      return String(phone || "").trim().replace(/[^0-9A-Za-z_-]/g, "_");
+    }
+
+    async function fbGet(path) {
+      const res = await fetch(`${FIREBASE_DB_URL}/${path}.json`);
+      if (!res.ok) throw new Error("Firebase GET failed");
+      return await res.json();
+    }
+
+    async function fbPut(path, data) {
+      const res = await fetch(`${FIREBASE_DB_URL}/${path}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error("Firebase PUT failed");
+      return await res.json();
+    }
+
+    function loadDB() {
+      const raw = localStorage.getItem(DB_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          users: parsed.users || {},
+          loggedInPhone: parsed.loggedInPhone || null,
+          lang: parsed.lang === "en" ? "en" : "mm"
+        };
+      }
+      return { users: {}, loggedInPhone: null, lang: "mm" };
+    }
+
+    let db = loadDB();
+    lang = db.lang;
+    currentPhone = db.loggedInPhone;
+
+    function saveDB() {
+      db.lang = lang;
+      db.loggedInPhone = currentPhone;
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
+    }
+
+    function getCurrentUser() {
+      if (!currentPhone || !db.users[currentPhone]) return null;
+      return db.users[currentPhone];
+    }
+
+    async function refreshCurrentUserFromCloud() {
+      if (!currentPhone) return;
+      const key = sanitizePhoneKey(currentPhone);
+      try {
+        const cloudUser = await fbGet(`users/${key}`);
+        if (cloudUser) {
+          cloudUser.logs = Array.isArray(cloudUser.logs) ? cloudUser.logs : [];
+          cloudUser.points = Number(cloudUser.points ?? INITIAL_POINTS);
+          db.users[currentPhone] = cloudUser;
+          saveDB();
+          renderHome();
+        }
+      } catch (e) {
+        // Fallback to local cache if offline
+      }
+    }
+
+    function setLang(newLang) {
+      lang = newLang;
+      saveDB();
+      applyLanguage();
+      renderHome();
+    }
+
+    function applyLanguage() {
+      const t = textDict[lang];
+      document.getElementById("auth-btn-mm").classList.toggle("active", lang === "mm");
+      document.getElementById("auth-btn-en").classList.toggle("active", lang === "en");
+      document.getElementById("btn-mm").classList.toggle("active", lang === "mm");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+
+      document.getElementById("tab-login").innerText = t.tabLogin;
+      document.getElementById("tab-register").innerText = t.tabRegister;
+      document.getElementById("login-phone").placeholder = t.loginPhonePh;
+      document.getElementById("login-pin").placeholder = t.loginPinPh;
+      document.getElementById("login-submit-btn").innerText = t.loginBtn;
+
+      document.getElementById("reg-name").placeholder = t.regNamePh;
+      document.getElementById("reg-phone").placeholder = t.regPhonePh;
+      document.getElementById("reg-pin").placeholder = t.regPinPh;
+      document.getElementById("reg-submit-btn").innerText = t.regBtn;
+
+      document.getElementById("logout-btn").innerText = t.logoutBtn;
+      document.getElementById("point-label").innerText = t.pointLabel;
+
+      document.getElementById("btn-send").innerText = t.send;
+      document.getElementById("btn-withdraw").innerText = t.withdraw;
+      document.getElementById("btn-receive").innerText = t.receive;
+      document.getElementById("btn-topup").innerText = t.topup;
+      document.getElementById("btn-p2p").innerText = t.p2p;
+      document.getElementById("btn-shop").innerText = t.shop;
+      document.getElementById("ad-title").innerText = t.adTitle;
+
+      document.getElementById("back-btn").innerText = t.backBtn;
+      document.getElementById("person-name").placeholder = t.namePh;
+      document.getElementById("phone-num").placeholder = t.phonePh;
+      document.getElementById("amount-input").placeholder = t.amountPh;
+      document.getElementById("note-input").placeholder = t.notePh;
+
+      document.getElementById("p2p-user").placeholder = t.p2pUserPh;
+      document.getElementById("p2p-pts").placeholder = t.p2pPtsPh;
+      document.getElementById("p2p-ref").placeholder = t.p2pRefPh;
+      document.getElementById("p2p-market-title").innerText = t.p2pMarketTitle;
+
+      document.getElementById("shop-pts").placeholder = t.shopPtsPh;
+      document.getElementById("shop-note").placeholder = t.shopNotePh;
+      document.getElementById("shop-submit-btn").innerText = t.shopSubmit;
+
+      document.getElementById("subpage-title").innerText = t[activePage];
+      document.getElementById("subpage-history-title").innerText = t.pageHistoryPrefix + t[activePage];
+    }
+
+    function switchAuthTab(tab) {
+      authTab = tab;
+      document.getElementById("auth-msg").innerText = "";
+      document.getElementById("tab-login").classList.toggle("active", tab === "login");
+      document.getElementById("tab-register").classList.toggle("active", tab === "register");
+      document.getElementById("login-form").style.display = (tab === "login") ? "block" : "none";
+      document.getElementById("register-form").style.display = (tab === "register") ? "block" : "none";
+    }
+
+    function showAuthMsg(text, color) {
+      const el = document.getElementById("auth-msg");
+      el.style.color = color;
+      el.innerText = text;
+    }
+
+    async function doRegister() {
+      const t = textDict[lang];
+      const name = document.getElementById("reg-name").value.trim();
+      const phone = document.getElementById("reg-phone").value.trim();
+      const pin = document.getElementById("reg-pin").value.trim();
+
+      if (!name || !phone || pin.length < 4) {
+        showAuthMsg(t.errRegFill, "#d93025");
+        return;
+      }
+
+      const key = sanitizePhoneKey(phone);
+      let existingCloud = null;
+      try {
+        existingCloud = await fbGet(`users/${key}`);
+      } catch (e) {}
+
+      if (existingCloud || db.users[phone]) {
+        showAuthMsg(t.errPhoneExists, "#d93025");
+        return;
+      }
+
+      const newUser = {
+        name: name,
+        phone: phone,
+        pin: pin,
+        points: INITIAL_POINTS,
+        logs: []
+      };
+
+      try {
+        await fbPut(`users/${key}`, newUser);
+      } catch (e) {}
+
+      db.users[phone] = newUser;
+      currentPhone = phone;
+      saveDB();
+
+      document.getElementById("reg-name").value = "";
+      document.getElementById("reg-phone").value = "";
+      document.getElementById("reg-pin").value = "";
+      showAuthMsg(t.regSuccess, "#0b5ed7");
+      syncScreens();
+    }
+
+    async function doLogin() {
+      const t = textDict[lang];
+      const phone = document.getElementById("login-phone").value.trim();
+      const pin = document.getElementById("login-pin").value.trim();
+
+      if (!phone || !pin) {
+        showAuthMsg(t.errAuthFill, "#d93025");
+        return;
+      }
+
+      const key = sanitizePhoneKey(phone);
+      let user = null;
+      try {
+        const cloudUser = await fbGet(`users/${key}`);
+        if (cloudUser) {
+          cloudUser.logs = Array.isArray(cloudUser.logs) ? cloudUser.logs : [];
+          cloudUser.points = Number(cloudUser.points ?? INITIAL_POINTS);
+          db.users[phone] = cloudUser;
+          user = cloudUser;
+        }
+      } catch (e) {}
+
+      if (!user) {
+        user = db.users[phone];
+      }
+
+      if (!user || user.pin !== pin) {
+        showAuthMsg(t.errLoginFail, "#d93025");
+        return;
+      }
+
+      currentPhone = phone;
+      saveDB();
+      document.getElementById("login-phone").value = "";
+      document.getElementById("login-pin").value = "";
+      document.getElementById("auth-msg").innerText = "";
+      syncScreens();
+    }
+
+    function doLogout() {
+      closePage();
+      currentPhone = null;
+      saveDB();
+      syncScreens();
+    }
+
+    function syncScreens() {
+      const user = getCurrentUser();
+      if (user) {
+        document.getElementById("auth-screen").style.display = "none";
+        document.getElementById("main-app").style.display = "block";
+        renderHome();
+        refreshCurrentUserFromCloud();
+      } else {
+        document.getElementById("main-app").style.display = "none";
+        document.getElementById("auth-screen").style.display = "flex";
+      }
+    }
+
+    function openPage(pageName) {
+      const t = textDict[lang];
+      activePage = pageName;
+      document.getElementById("page-msg").innerText = "";
+
+      document.getElementById("subpage-title").innerText = t[pageName];
+      document.getElementById("subpage-history-title").innerText = t.pageHistoryPrefix + t[pageName];
+
+      document.getElementById("page-std-form").style.display = "none";
+      document.getElementById("page-p2p-form").style.display = "none";
+      document.getElementById("page-shop-form").style.display = "none";
+
+      if (pageName === "send" || pageName === "withdraw" || pageName === "receive" || pageName === "topup") {
+        document.getElementById("page-std-form").style.display = "block";
+        document.getElementById("operator-select").style.display = (pageName === "topup") ? "block" : "none";
+        document.getElementById("std-submit-btn").innerText = t[pageName];
+      } else if (pageName === "p2p") {
+        document.getElementById("page-p2p-form").style.display = "block";
+        updateP2pDirText();
+      } else if (pageName === "shop") {
+        document.getElementById("page-shop-form").style.display = "block";
+      }
+
+      refreshCurrentUserFromCloud();
+      renderSubpageLogs();
+      document.getElementById("subpage-overlay").style.display = "block";
+    }
+
+    function closePage() {
+      document.getElementById("subpage-overlay").style.display = "none";
+    }
+
+    function updateP2pDirText() {
+      const dir = document.getElementById("p2p-dir").value;
+      const btn = document.getElementById("p2p-submit-btn");
+      if (dir === "buy") {
+        btn.innerText = lang === "mm" ? "P2P PT ဝယ်မည် (+PT)" : "Buy PT via P2P (+PT)";
+      } else {
+        btn.innerText = lang === "mm" ? "P2P PT ရောင်းမည် (-PT)" : "Sell PT via P2P (-PT)";
+      }
+    }
+
+    function showPageMsg(text, color) {
+      const el = document.getElementById("page-msg");
+      el.style.color = color;
+      el.innerText = text;
+    }
+
+    function nowTime() {
+      const now = new Date();
+      return now.toLocaleDateString() + " " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    async function submitStd() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const t = textDict[lang];
+
+      const name = document.getElementById("person-name").value.trim();
+      const phone = document.getElementById("phone-num").value.trim();
+      const operator = document.getElementById("operator-select").value;
+      const pts = Number(document.getElementById("amount-input").value);
+      const note = document.getElementById("note-input").value.trim();
+
+      if (!name || !phone || pts <= 0) {
+        showPageMsg(t.errFill, "#d93025");
+        return;
+      }
+
+      await refreshCurrentUserFromCloud();
+
+      const isPlus = (activePage === "receive");
+      if (!isPlus && pts > user.points) {
+        showPageMsg(t.errLowPoint, "#d93025");
+        return;
+      }
+
+      const timeStr = nowTime();
+
+      if (activePage === "send") {
+        if (sanitizePhoneKey(phone) === sanitizePhoneKey(user.phone)) {
+          showPageMsg(t.errSelfTransfer, "#d93025");
+          return;
+        }
+
+        const targetKey = sanitizePhoneKey(phone);
+        let recipient = null;
+        try {
+          recipient = await fbGet(`users/${targetKey}`);
+        } catch (e) {}
+
+        if (!recipient && db.users[phone]) {
+          recipient = db.users[phone];
+        }
+
+        if (!recipient) {
+          showPageMsg(t.errRecipientNotFound, "#d93025");
+          return;
+        }
+
+        recipient.logs = Array.isArray(recipient.logs) ? recipient.logs : [];
+        recipient.points = Number(recipient.points ?? 0) + pts;
+        recipient.logs.unshift({
+          category: "receive",
+          title: `${t.receive} • ${user.name}`,
+          phone: user.phone,
+          amountText: `+${pts.toLocaleString()} PT`,
+          isPlus: true,
+          note: note || `From ${user.phone}`,
+          time: timeStr
+        });
+
+        user.points -= pts;
+        user.logs.unshift({
+          category: "send",
+          title: `${t.send} • ${recipient.name || name}`,
+          phone: phone,
+          amountText: `-${pts.toLocaleString()} PT`,
+          isPlus: false,
+          note: note,
+          time: timeStr
+        });
+
+        db.users[phone] = recipient;
+        try {
+          await fbPut(`users/${targetKey}`, recipient);
+          await fbPut(`users/${sanitizePhoneKey(user.phone)}`, user);
+        } catch (e) {}
+      } else {
+        if (isPlus) user.points += pts;
+        else user.points -= pts;
+
+        user.logs.unshift({
+          category: activePage,
+          title: t[activePage] + (activePage === "topup" ? ` (${operator})` : "") + ` • ${name}`,
+          phone: phone,
+          amountText: (isPlus ? "+" : "-") + pts.toLocaleString() + " PT",
+          isPlus: isPlus,
+          note: note,
+          time: timeStr
+        });
+
+        try {
+          await fbPut(`users/${sanitizePhoneKey(user.phone)}`, user);
+        } catch (e) {}
+      }
+
+      saveDB();
+      renderHome();
+      renderSubpageLogs();
+      showPageMsg(t.savedMsg, "#0b5ed7");
+
+      document.getElementById("person-name").value = "";
+      document.getElementById("phone-num").value = "";
+      document.getElementById("amount-input").value = "";
+      document.getElementById("note-input").value = "";
+    }
+
+    async function submitP2p() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const t = textDict[lang];
+
+      const dir = document.getElementById("p2p-dir").value;
+      const channel = document.getElementById("p2p-channel").value;
+      const party = document.getElementById("p2p-user").value.trim();
+      const pts = Number(document.getElementById("p2p-pts").value);
+      const ref = document.getElementById("p2p-ref").value.trim();
+
+      if (!party || pts <= 0) {
+        showPageMsg(t.errFill, "#d93025");
+        return;
+      }
+
+      if (dir === "buy") {
+        user.points += pts;
+        user.logs.unshift({
+          category: "p2p",
+          title: `P2P Buy (${channel}) • ${party}`,
+          phone: "",
+          amountText: `+${pts.toLocaleString()} PT`,
+          isPlus: true,
+          note: ref || `Pay via ${channel}`,
+          time: nowTime()
+        });
+      } else {
+        if (pts > user.points) {
+          showPageMsg(t.errLowPoint, "#d93025");
+          return;
+        }
+        user.points -= pts;
+        user.logs.unshift({
+          category: "p2p",
+          title: `P2P Sell (${channel}) • ${party}`,
+          phone: "",
+          amountText: `-${pts.toLocaleString()} PT`,
+          isPlus: false,
+          note: ref || `Receive ${channel}`,
+          time: nowTime()
+        });
+      }
+
+      try {
+        await fbPut(`users/${sanitizePhoneKey(user.phone)}`, user);
+      } catch (e) {}
+
+      saveDB();
+      renderHome();
+      renderSubpageLogs();
+      showPageMsg(t.savedMsg, "#0b5ed7");
+
+      document.getElementById("p2p-user").value = "";
+      document.getElementById("p2p-pts").value = "";
+      document.getElementById("p2p-ref").value = "";
+    }
+
+    async function quickP2p(seller, channel, pts) {
+      const user = getCurrentUser();
+      if (!user) return;
+      const t = textDict[lang];
+
+      user.points += pts;
+      user.logs.unshift({
+        category: "p2p",
+        title: `P2P Buy (${channel}) • ${seller}`,
+        phone: "",
+        amountText: `+${pts.toLocaleString()} PT`,
+        isPlus: true,
+        note: "Demo P2P Offer",
+        time: nowTime()
+      });
+
+      try {
+        await fbPut(`users/${sanitizePhoneKey(user.phone)}`, user);
+      } catch (e) {}
+
+      saveDB();
+      renderHome();
+      renderSubpageLogs();
+      showPageMsg(t.savedMsg, "#0b5ed7");
+    }
+
+    async function submitShop() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const t = textDict[lang];
+
+      const shopName = document.getElementById("shop-select").value;
+      const pts = Number(document.getElementById("shop-pts").value);
+      const note = document.getElementById("shop-note").value.trim();
+
+      if (pts <= 0) {
+        showPageMsg(t.errFill, "#d93025");
+        return;
+      }
+      if (pts > user.points) {
+        showPageMsg(t.errLowPoint, "#d93025");
+        return;
+      }
+
+      user.points -= pts;
+      user.logs.unshift({
+        category: "shop",
+        title: `Shop • ${shopName}`,
+        phone: "",
+        amountText: `-${pts.toLocaleString()} PT`,
+        isPlus: false,
+        note: note || "Shop PT Payment",
+        time: nowTime()
+      });
+
+      try {
+        await fbPut(`users/${sanitizePhoneKey(user.phone)}`, user);
+      } catch (e) {}
+
+      saveDB();
+      renderHome();
+      renderSubpageLogs();
+      showPageMsg(t.savedMsg, "#0b5ed7");
+
+      document.getElementById("shop-pts").value = "";
+      document.getElementById("shop-note").value = "";
+    }
+
+    async function resetCurrentUserLogs() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const t = textDict[lang];
+
+      user.points = INITIAL_POINTS;
+      user.logs = [];
+
+      try {
+        await fbPut(`users/${sanitizePhoneKey(user.phone)}`, user);
+      } catch (e) {}
+
+      saveDB();
+      renderHome();
+      alert(t.resetMsg);
+    }
+
+    function renderSubpageLogs() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const t = textDict[lang];
+      const targetEl = document.getElementById("subpage-log-list");
+      const items = (user.logs || []).filter(item => item.category === activePage);
+      targetEl.innerHTML = "";
+
+      if (items.length === 0) {
+        targetEl.innerHTML = `<div class="empty">${t.emptyLog}</div>`;
+        return;
+      }
+
+      items.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "log-item";
+        div.innerHTML = `
+          <div>
+            <div class="log-main">${item.title}</div>
+            ${item.phone ? `<div class="log-sub">${t.phoneLabel}: ${item.phone}</div>` : ""}
+            ${item.note ? `<div class="log-note">${t.noteLabel}: ${item.note}</div>` : ""}
+            <div class="log-time">${item.time}</div>
+          </div>
+          <div class="${item.isPlus ? "amt-plus" : "amt-minus"}">${item.amountText}</div>
+        `;
+        targetEl.appendChild(div);
+      });
+    }
+
+    function renderHome() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const initialChar = user.name ? user.name.trim().charAt(0).toUpperCase() : "U";
+      document.getElementById("user-avatar").innerText = initialChar;
+      document.getElementById("user-display-name").innerText = user.name;
+      document.getElementById("user-display-phone").innerText = user.phone;
+      document.getElementById("point-balance").innerText = Number(user.points || 0).toLocaleString();
+
+      if (document.getElementById("subpage-overlay").style.display === "block") {
+        renderSubpageLogs();
+      }
+    }
+
+    applyLanguage();
+    syncScreens();
+  </script>
+</body>
+</html>
