@@ -661,7 +661,8 @@
         noteLabel: "မှတ်တမ်း",
         errAuthFill: "ဖုန်းနံပါတ်နှင့် PIN ကို ထည့်ပါ။",
         errRegFill: "အမည်၊ ဖုန်းနံပါတ်နှင့် PIN (၄ လုံးအထက်) ထည့်ပါ။",
-        errPhoneExists: "ဤဖုန်းနံပါတ်ဖြင့် အကောင့်ဖွင့်ပြီးသား ဖြစ်ပါသည်။",
+        errPhoneInvalid: "မှန်ကန်သော ဖုန်းနံပါတ် ထည့်ပါ။",
+        errPhoneExists: "ဤဖုန်းနံပါတ်ဖြင့် အကောင့်ဖွင့်ပြီးသား ဖြစ်ပါသည်။ နောက်ထပ် အကောင့်ဖွင့်၍ မရပါ။",
         errLoginFail: "ဖုန်းနံပါတ် သို့မဟုတ် PIN မှားနေပါသည်။",
         regSuccess: "အကောင့်ဖွင့်ပြီးပါပြီ။ 1,000 PT ရရှိထားပါသည်။",
         errFill: "လိုအပ်သော အချက်အလက်နှင့် PT ပမာဏကို ထည့်ပါ။",
@@ -708,7 +709,8 @@
         noteLabel: "Note",
         errAuthFill: "Please enter phone number and PIN.",
         errRegFill: "Please enter name, phone number, and PIN (min 4 digits).",
-        errPhoneExists: "An account with this phone number already exists.",
+        errPhoneInvalid: "Please enter a valid phone number.",
+        errPhoneExists: "An account with this phone number already exists. Multiple accounts are not allowed.",
         errLoginFail: "Invalid phone number or PIN.",
         regSuccess: "Account created with 1,000 PT.",
         errFill: "Please fill required details and PT amount.",
@@ -720,8 +722,19 @@
       }
     };
 
+    function normalizePhone(phone) {
+      let digits = String(phone || "").replace(/\D/g, "");
+      if (digits.startsWith("959") && digits.length >= 10) {
+        digits = "0" + digits.slice(2);
+      } else if (digits.startsWith("9") && digits.length === 9) {
+        digits = "0" + digits;
+      }
+      return digits;
+    }
+
     function sanitizePhoneKey(phone) {
-      return String(phone || "").trim().replace(/[^0-9A-Za-z_-]/g, "_");
+      const norm = normalizePhone(phone);
+      return norm || String(phone || "").trim().replace(/[^0-9A-Za-z_-]/g, "_");
     }
 
     async function fbGet(path) {
@@ -764,19 +777,23 @@
     }
 
     function getCurrentUser() {
-      if (!currentPhone || !db.users[currentPhone]) return null;
-      return db.users[currentPhone];
+      if (!currentPhone) return null;
+      const norm = normalizePhone(currentPhone);
+      return db.users[norm] || db.users[currentPhone] || null;
     }
 
     async function refreshCurrentUserFromCloud() {
       if (!currentPhone) return;
-      const key = sanitizePhoneKey(currentPhone);
+      const norm = normalizePhone(currentPhone);
+      const key = sanitizePhoneKey(norm);
       try {
         const cloudUser = await fbGet(`users/${key}`);
         if (cloudUser) {
           cloudUser.logs = Array.isArray(cloudUser.logs) ? cloudUser.logs : [];
           cloudUser.points = Number(cloudUser.points ?? INITIAL_POINTS);
-          db.users[currentPhone] = cloudUser;
+          cloudUser.phone = normalizePhone(cloudUser.phone || norm);
+          db.users[norm] = cloudUser;
+          currentPhone = norm;
           saveDB();
           renderHome();
         }
@@ -858,11 +875,17 @@
     async function doRegister() {
       const t = textDict[lang];
       const name = document.getElementById("reg-name").value.trim();
-      const phone = document.getElementById("reg-phone").value.trim();
+      const rawPhone = document.getElementById("reg-phone").value.trim();
+      const phone = normalizePhone(rawPhone);
       const pin = document.getElementById("reg-pin").value.trim();
 
-      if (!name || !phone || pin.length < 4) {
+      if (!name || !rawPhone || pin.length < 4) {
         showAuthMsg(t.errRegFill, "#d93025");
+        return;
+      }
+
+      if (!phone || phone.length < 7) {
+        showAuthMsg(t.errPhoneInvalid, "#d93025");
         return;
       }
 
@@ -902,10 +925,11 @@
 
     async function doLogin() {
       const t = textDict[lang];
-      const phone = document.getElementById("login-phone").value.trim();
+      const rawPhone = document.getElementById("login-phone").value.trim();
+      const phone = normalizePhone(rawPhone);
       const pin = document.getElementById("login-pin").value.trim();
 
-      if (!phone || !pin) {
+      if (!rawPhone || !pin) {
         showAuthMsg(t.errAuthFill, "#d93025");
         return;
       }
@@ -917,13 +941,14 @@
         if (cloudUser) {
           cloudUser.logs = Array.isArray(cloudUser.logs) ? cloudUser.logs : [];
           cloudUser.points = Number(cloudUser.points ?? INITIAL_POINTS);
+          cloudUser.phone = normalizePhone(cloudUser.phone || phone);
           db.users[phone] = cloudUser;
           user = cloudUser;
         }
       } catch (e) {}
 
       if (!user) {
-        user = db.users[phone];
+        user = db.users[phone] || db.users[rawPhone];
       }
 
       if (!user || user.pin !== pin) {
@@ -931,7 +956,7 @@
         return;
       }
 
-      currentPhone = phone;
+      currentPhone = phone || rawPhone;
       saveDB();
       document.getElementById("login-phone").value = "";
       document.getElementById("login-pin").value = "";
@@ -1018,12 +1043,13 @@
       const t = textDict[lang];
 
       const name = document.getElementById("person-name").value.trim();
-      const phone = document.getElementById("phone-num").value.trim();
+      const rawPhone = document.getElementById("phone-num").value.trim();
+      const phone = normalizePhone(rawPhone);
       const operator = document.getElementById("operator-select").value;
       const pts = Number(document.getElementById("amount-input").value);
       const note = document.getElementById("note-input").value.trim();
 
-      if (!name || !phone || pts <= 0) {
+      if (!name || !rawPhone || pts <= 0) {
         showPageMsg(t.errFill, "#d93025");
         return;
       }
@@ -1037,9 +1063,10 @@
       }
 
       const timeStr = nowTime();
+      const senderNorm = normalizePhone(user.phone);
 
       if (activePage === "send") {
-        if (sanitizePhoneKey(phone) === sanitizePhoneKey(user.phone)) {
+        if (phone === senderNorm) {
           showPageMsg(t.errSelfTransfer, "#d93025");
           return;
         }
@@ -1064,10 +1091,10 @@
         recipient.logs.unshift({
           category: "receive",
           title: `${t.receive} • ${user.name}`,
-          phone: user.phone,
+          phone: senderNorm,
           amountText: `+${pts.toLocaleString()} PT`,
           isPlus: true,
-          note: note || `From ${user.phone}`,
+          note: note || `From ${senderNorm}`,
           time: timeStr
         });
 
@@ -1085,7 +1112,7 @@
         db.users[phone] = recipient;
         try {
           await fbPut(`users/${targetKey}`, recipient);
-          await fbPut(`users/${sanitizePhoneKey(user.phone)}`, user);
+          await fbPut(`users/${sanitizePhoneKey(senderNorm)}`, user);
         } catch (e) {}
       } else {
         if (isPlus) user.points += pts;
@@ -1094,7 +1121,7 @@
         user.logs.unshift({
           category: activePage,
           title: t[activePage] + (activePage === "topup" ? ` (${operator})` : "") + ` • ${name}`,
-          phone: phone,
+          phone: phone || rawPhone,
           amountText: (isPlus ? "+" : "-") + pts.toLocaleString() + " PT",
           isPlus: isPlus,
           note: note,
@@ -1102,7 +1129,7 @@
         });
 
         try {
-          await fbPut(`users/${sanitizePhoneKey(user.phone)}`, user);
+          await fbPut(`users/${sanitizePhoneKey(senderNorm)}`, user);
         } catch (e) {}
       }
 
