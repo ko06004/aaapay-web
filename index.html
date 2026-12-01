@@ -18,6 +18,30 @@
       color: #111827;
     }
 
+    /* Loading Spinner */
+    .btn-spinner {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border: 2.5px solid rgba(255, 255, 255, 0.4);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      vertical-align: middle;
+      margin-right: 7px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .lookup-status {
+      font-size: 12px;
+      font-weight: bold;
+      margin-top: 5px;
+      min-height: 16px;
+    }
+
     /* Auth Screen (Login / Register) */
     .auth-screen {
       min-height: calc(100vh - 36px);
@@ -334,6 +358,12 @@
       background: #ffffff;
     }
 
+    input[readonly] {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: bold;
+    }
+
     .submit-btn {
       width: 100%;
       padding: 12px;
@@ -345,6 +375,11 @@
       font-size: 15px;
       font-weight: bold;
       cursor: pointer;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.75;
+      cursor: not-allowed;
     }
 
     #page-msg { margin-top: 8px; font-size: 13px; font-weight: bold; }
@@ -543,8 +578,9 @@
 
       <!-- Form A: PTလွှဲ / PTထုတ် / PTလက်ခံ / ဖုန်းဘေဖြည့် -->
       <div id="page-std-form" style="display:none;">
+        <input type="tel" id="phone-num" placeholder="ဖုန်းနံပါတ်" oninput="onRecipientPhoneInput()">
+        <div id="recipient-lookup-status" class="lookup-status"></div>
         <input type="text" id="person-name" placeholder="အမည်">
-        <input type="tel" id="phone-num" placeholder="ဖုန်းနံပါတ်">
         <select id="operator-select" style="display:none;">
           <option value="MPT">MPT</option>
           <option value="Atom">Atom</option>
@@ -622,6 +658,10 @@
     let activePage = "send";
     let authTab = "login";
     let currentPhone = null;
+    let isRegistering = false;
+    let isSendingPt = false;
+    let lookupTimer = null;
+    let resolvedRecipient = null;
 
     const textDict = {
       mm: {
@@ -634,6 +674,9 @@
         regPhonePh: "ဖုန်းနံပါတ်",
         regPinPh: "PIN / စကားဝှက် (၄ လုံးအထက်)",
         regBtn: "အကောင့်ဖွင့်မည်",
+        regLoading: "စစ်ဆေးနေပါသည်...",
+        regSuccess: "အကောင့်ဖွင့်တာ အောင်မြင်ပါသည်။ (1,000 PT ရရှိထားပါသည်။)",
+        errNetwork: "လိုင်းမကောင်းပါ သို့မဟုတ် ချိတ်ဆက်မှု နှေးနေပါသည်။ ထပ်မံကြိုးစားပါ။",
         logoutBtn: "Logout",
         pointLabel: "Point လက်ကျန်",
         send: "PTလွှဲ",
@@ -664,11 +707,16 @@
         errPhoneInvalid: "မှန်ကန်သော ဖုန်းနံပါတ် ထည့်ပါ။",
         errPhoneExists: "ဤဖုန်းနံပါတ်ဖြင့် အကောင့်ဖွင့်ပြီးသား ဖြစ်ပါသည်။ နောက်ထပ် အကောင့်ဖွင့်၍ မရပါ။",
         errLoginFail: "ဖုန်းနံပါတ် သို့မဟုတ် PIN မှားနေပါသည်။",
-        regSuccess: "အကောင့်ဖွင့်ပြီးပါပြီ။ 1,000 PT ရရှိထားပါသည်။",
         errFill: "လိုအပ်သော အချက်အလက်နှင့် PT ပမာဏကို ထည့်ပါ။",
-        errLowPoint: "PT လက်ကျန် မလုံလောက်ပါ။",
-        errRecipientNotFound: "လက်ခံသူ ဖုန်းနံပါတ် အကောင့် မရှိသေးပါ။",
+        errLowPoint: "PT ပမာဏ မလုံလောက်ပါ။",
+        errRecipientNotFound: "လက်ခံသူ ဖုန်းနံပါတ် အကောင့် မတွေ့ပါ။",
         errSelfTransfer: "မိမိအကောင့်ကိုယ်တိုင်သို့ PT လွှဲ၍ မရပါ။",
+        lookupSearching: "လက်ခံသူ အကောင့် ရှာနေပါသည်...",
+        lookupFoundPrefix: "လက်ခံသူ အမည်: ",
+        lookupNotFound: "ဤဖုန်းနံပါတ်ဖြင့် အကောင့် မရှိသေးပါ။",
+        lookupSelf: "မိမိ ဖုန်းနံပါတ် ဖြစ်နေပါသည်။",
+        sendingLoading: "PT လွှဲနေပါသည်...",
+        sendSuccess: "PT လွှဲခြင်း အောင်မြင်ပါသည်။",
         savedMsg: "မှတ်တမ်း သိမ်းပြီးပါပြီ။",
         resetMsg: "မူလ 1,000 PT နှင့် မှတ်တမ်းများ ပြန်သတ်မှတ်ပြီးပါပြီ။"
       },
@@ -682,6 +730,9 @@
         regPhonePh: "Phone Number",
         regPinPh: "PIN / Password (min 4 digits)",
         regBtn: "Create Account",
+        regLoading: "Checking connection...",
+        regSuccess: "Account registration succeeded. (1,000 PT added.)",
+        errNetwork: "Weak connection or timeout. Please try again.",
         logoutBtn: "Logout",
         pointLabel: "Point Balance",
         send: "Send PT",
@@ -712,11 +763,16 @@
         errPhoneInvalid: "Please enter a valid phone number.",
         errPhoneExists: "An account with this phone number already exists. Multiple accounts are not allowed.",
         errLoginFail: "Invalid phone number or PIN.",
-        regSuccess: "Account created with 1,000 PT.",
         errFill: "Please fill required details and PT amount.",
         errLowPoint: "Insufficient PT balance.",
-        errRecipientNotFound: "Recipient phone account not found.",
+        errRecipientNotFound: "Recipient account not found.",
         errSelfTransfer: "Cannot send PT to your own account.",
+        lookupSearching: "Looking up recipient...",
+        lookupFoundPrefix: "Recipient Name: ",
+        lookupNotFound: "No account found for this phone number.",
+        lookupSelf: "This is your own phone number.",
+        sendingLoading: "Sending PT...",
+        sendSuccess: "PT transfer succeeded.",
         savedMsg: "Record saved.",
         resetMsg: "Reset to 1,000 PT and cleared history."
       }
@@ -738,19 +794,56 @@
     }
 
     async function fbGet(path) {
-      const res = await fetch(`${FIREBASE_DB_URL}/${path}.json`);
-      if (!res.ok) throw new Error("Firebase GET failed");
-      return await res.json();
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/${path}.json`, { signal: controller.signal });
+        if (!res.ok) throw new Error("Firebase GET failed");
+        return await res.json();
+      } finally {
+        clearTimeout(timeoutId);
+      }
     }
 
     async function fbPut(path, data) {
-      const res = await fetch(`${FIREBASE_DB_URL}/${path}.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
-      });
-      if (!res.ok) throw new Error("Firebase PUT failed");
-      return await res.json();
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/${path}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+          signal: controller.signal
+        });
+        if (!res.ok) throw new Error("Firebase PUT failed");
+        return await res.json();
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
+    function setRegisterButtonLoading(loading) {
+      const t = textDict[lang];
+      const btn = document.getElementById("reg-submit-btn");
+      isRegistering = loading;
+      btn.disabled = loading;
+      if (loading) {
+        btn.innerHTML = `<span class="btn-spinner"></span>${t.regLoading}`;
+      } else {
+        btn.innerHTML = t.regBtn;
+      }
+    }
+
+    function setSendButtonLoading(loading) {
+      const t = textDict[lang];
+      const btn = document.getElementById("std-submit-btn");
+      isSendingPt = loading;
+      btn.disabled = loading;
+      if (loading) {
+        btn.innerHTML = `<span class="btn-spinner"></span>${t.sendingLoading}`;
+      } else {
+        btn.innerHTML = t[activePage];
+      }
     }
 
     function loadDB() {
@@ -797,9 +890,7 @@
           saveDB();
           renderHome();
         }
-      } catch (e) {
-        // Fallback to local cache if offline
-      }
+      } catch (e) {}
     }
 
     function setLang(newLang) {
@@ -825,7 +916,7 @@
       document.getElementById("reg-name").placeholder = t.regNamePh;
       document.getElementById("reg-phone").placeholder = t.regPhonePh;
       document.getElementById("reg-pin").placeholder = t.regPinPh;
-      document.getElementById("reg-submit-btn").innerText = t.regBtn;
+      setRegisterButtonLoading(isRegistering);
 
       document.getElementById("logout-btn").innerText = t.logoutBtn;
       document.getElementById("point-label").innerText = t.pointLabel;
@@ -855,6 +946,7 @@
 
       document.getElementById("subpage-title").innerText = t[activePage];
       document.getElementById("subpage-history-title").innerText = t.pageHistoryPrefix + t[activePage];
+      setSendButtonLoading(isSendingPt);
     }
 
     function switchAuthTab(tab) {
@@ -873,6 +965,7 @@
     }
 
     async function doRegister() {
+      if (isRegistering) return;
       const t = textDict[lang];
       const name = document.getElementById("reg-name").value.trim();
       const rawPhone = document.getElementById("reg-phone").value.trim();
@@ -889,13 +982,21 @@
         return;
       }
 
+      showAuthMsg("", "#0b5ed7");
+      setRegisterButtonLoading(true);
+
       const key = sanitizePhoneKey(phone);
       let existingCloud = null;
       try {
         existingCloud = await fbGet(`users/${key}`);
-      } catch (e) {}
+      } catch (e) {
+        setRegisterButtonLoading(false);
+        showAuthMsg(t.errNetwork, "#d93025");
+        return;
+      }
 
       if (existingCloud || db.users[phone]) {
+        setRegisterButtonLoading(false);
         showAuthMsg(t.errPhoneExists, "#d93025");
         return;
       }
@@ -910,7 +1011,11 @@
 
       try {
         await fbPut(`users/${key}`, newUser);
-      } catch (e) {}
+      } catch (e) {
+        setRegisterButtonLoading(false);
+        showAuthMsg(t.errNetwork, "#d93025");
+        return;
+      }
 
       db.users[phone] = newUser;
       currentPhone = phone;
@@ -919,6 +1024,7 @@
       document.getElementById("reg-name").value = "";
       document.getElementById("reg-phone").value = "";
       document.getElementById("reg-pin").value = "";
+      setRegisterButtonLoading(false);
       showAuthMsg(t.regSuccess, "#0b5ed7");
       syncScreens();
     }
@@ -984,6 +1090,94 @@
       }
     }
 
+    function resetStdFormFields() {
+      resolvedRecipient = null;
+      const nameInput = document.getElementById("person-name");
+      const phoneInput = document.getElementById("phone-num");
+      const statusEl = document.getElementById("recipient-lookup-status");
+
+      phoneInput.value = "";
+      nameInput.value = "";
+      document.getElementById("amount-input").value = "";
+      document.getElementById("note-input").value = "";
+      statusEl.innerText = "";
+
+      if (activePage === "send") {
+        nameInput.readOnly = true;
+        nameInput.placeholder = lang === "mm" ? "လက်ခံသူ အမည် (အလိုအလျောက် ပေါ်မည်)" : "Recipient Name (Auto-filled)";
+      } else {
+        nameInput.readOnly = false;
+        nameInput.placeholder = textDict[lang].namePh;
+      }
+    }
+
+    async function lookupRecipientByPhone(phoneNorm) {
+      const t = textDict[lang];
+      const statusEl = document.getElementById("recipient-lookup-status");
+      const nameInput = document.getElementById("person-name");
+      const currentUser = getCurrentUser();
+      const senderNorm = currentUser ? normalizePhone(currentUser.phone) : "";
+
+      if (!phoneNorm || phoneNorm.length < 7) {
+        resolvedRecipient = null;
+        nameInput.value = "";
+        statusEl.innerText = "";
+        return;
+      }
+
+      if (senderNorm && phoneNorm === senderNorm) {
+        resolvedRecipient = null;
+        nameInput.value = "";
+        statusEl.style.color = "#d93025";
+        statusEl.innerText = t.lookupSelf;
+        return;
+      }
+
+      statusEl.style.color = "#475569";
+      statusEl.innerText = t.lookupSearching;
+
+      const targetKey = sanitizePhoneKey(phoneNorm);
+      let found = null;
+      try {
+        const cloudUser = await fbGet(`users/${targetKey}`);
+        if (cloudUser && cloudUser.name) {
+          cloudUser.logs = Array.isArray(cloudUser.logs) ? cloudUser.logs : [];
+          cloudUser.points = Number(cloudUser.points ?? 0);
+          cloudUser.phone = normalizePhone(cloudUser.phone || phoneNorm);
+          db.users[phoneNorm] = cloudUser;
+          found = cloudUser;
+        }
+      } catch (e) {
+        if (db.users[phoneNorm]) found = db.users[phoneNorm];
+      }
+
+      if (normalizePhone(document.getElementById("phone-num").value) !== phoneNorm) {
+        return;
+      }
+
+      if (found) {
+        resolvedRecipient = found;
+        nameInput.value = found.name;
+        statusEl.style.color = "#0b5ed7";
+        statusEl.innerText = t.lookupFoundPrefix + found.name;
+      } else {
+        resolvedRecipient = null;
+        nameInput.value = "";
+        statusEl.style.color = "#d93025";
+        statusEl.innerText = t.lookupNotFound;
+      }
+    }
+
+    function onRecipientPhoneInput() {
+      if (activePage !== "send") return;
+      const rawPhone = document.getElementById("phone-num").value.trim();
+      const phoneNorm = normalizePhone(rawPhone);
+      clearTimeout(lookupTimer);
+      lookupTimer = setTimeout(() => {
+        lookupRecipientByPhone(phoneNorm);
+      }, 300);
+    }
+
     function openPage(pageName) {
       const t = textDict[lang];
       activePage = pageName;
@@ -999,7 +1193,8 @@
       if (pageName === "send" || pageName === "withdraw" || pageName === "receive" || pageName === "topup") {
         document.getElementById("page-std-form").style.display = "block";
         document.getElementById("operator-select").style.display = (pageName === "topup") ? "block" : "none";
-        document.getElementById("std-submit-btn").innerText = t[pageName];
+        setSendButtonLoading(false);
+        resetStdFormFields();
       } else if (pageName === "p2p") {
         document.getElementById("page-p2p-form").style.display = "block";
         updateP2pDirText();
@@ -1013,6 +1208,7 @@
     }
 
     function closePage() {
+      clearTimeout(lookupTimer);
       document.getElementById("subpage-overlay").style.display = "none";
     }
 
@@ -1038,35 +1234,46 @@
     }
 
     async function submitStd() {
+      if (isSendingPt) return;
       const user = getCurrentUser();
       if (!user) return;
       const t = textDict[lang];
 
-      const name = document.getElementById("person-name").value.trim();
       const rawPhone = document.getElementById("phone-num").value.trim();
       const phone = normalizePhone(rawPhone);
+      let name = document.getElementById("person-name").value.trim();
       const operator = document.getElementById("operator-select").value;
       const pts = Number(document.getElementById("amount-input").value);
       const note = document.getElementById("note-input").value.trim();
 
-      if (!name || !rawPhone || pts <= 0) {
+      if (activePage === "send") {
+        if (!phone || !Number.isFinite(pts) || pts <= 0) {
+          showPageMsg(t.errFill, "#d93025");
+          return;
+        }
+      } else if (!name || !rawPhone || !Number.isFinite(pts) || pts <= 0) {
         showPageMsg(t.errFill, "#d93025");
         return;
       }
 
+      setSendButtonLoading(true);
       await refreshCurrentUserFromCloud();
 
+      const senderNorm = normalizePhone(user.phone);
+      const currentPts = Number(user.points ?? 0);
       const isPlus = (activePage === "receive");
-      if (!isPlus && pts > user.points) {
+
+      if (!isPlus && pts > currentPts) {
+        setSendButtonLoading(false);
         showPageMsg(t.errLowPoint, "#d93025");
         return;
       }
 
       const timeStr = nowTime();
-      const senderNorm = normalizePhone(user.phone);
 
       if (activePage === "send") {
         if (phone === senderNorm) {
+          setSendButtonLoading(false);
           showPageMsg(t.errSelfTransfer, "#d93025");
           return;
         }
@@ -1074,19 +1281,32 @@
         const targetKey = sanitizePhoneKey(phone);
         let recipient = null;
         try {
-          recipient = await fbGet(`users/${targetKey}`);
-        } catch (e) {}
-
-        if (!recipient && db.users[phone]) {
-          recipient = db.users[phone];
+          const cloudRec = await fbGet(`users/${targetKey}`);
+          if (cloudRec) {
+            cloudRec.logs = Array.isArray(cloudRec.logs) ? cloudRec.logs : [];
+            cloudRec.points = Number(cloudRec.points ?? 0);
+            cloudRec.phone = normalizePhone(cloudRec.phone || phone);
+            recipient = cloudRec;
+          }
+        } catch (e) {
+          if (db.users[phone]) {
+            recipient = {
+              ...db.users[phone],
+              logs: Array.isArray(db.users[phone].logs) ? [...db.users[phone].logs] : [],
+              points: Number(db.users[phone].points ?? 0)
+            };
+          }
         }
 
         if (!recipient) {
+          setSendButtonLoading(false);
           showPageMsg(t.errRecipientNotFound, "#d93025");
           return;
         }
 
-        recipient.logs = Array.isArray(recipient.logs) ? recipient.logs : [];
+        name = recipient.name || name || phone;
+        document.getElementById("person-name").value = name;
+
         recipient.points = Number(recipient.points ?? 0) + pts;
         recipient.logs.unshift({
           category: "receive",
@@ -1098,10 +1318,10 @@
           time: timeStr
         });
 
-        user.points -= pts;
+        user.points = currentPts - pts;
         user.logs.unshift({
           category: "send",
-          title: `${t.send} • ${recipient.name || name}`,
+          title: `${t.send} • ${name}`,
           phone: phone,
           amountText: `-${pts.toLocaleString()} PT`,
           isPlus: false,
@@ -1110,38 +1330,49 @@
         });
 
         db.users[phone] = recipient;
+        db.users[senderNorm] = user;
+
         try {
           await fbPut(`users/${targetKey}`, recipient);
           await fbPut(`users/${sanitizePhoneKey(senderNorm)}`, user);
-        } catch (e) {}
-      } else {
-        if (isPlus) user.points += pts;
-        else user.points -= pts;
+        } catch (e) {
+          setSendButtonLoading(false);
+          showPageMsg(t.errNetwork, "#d93025");
+          return;
+        }
 
-        user.logs.unshift({
-          category: activePage,
-          title: t[activePage] + (activePage === "topup" ? ` (${operator})` : "") + ` • ${name}`,
-          phone: phone || rawPhone,
-          amountText: (isPlus ? "+" : "-") + pts.toLocaleString() + " PT",
-          isPlus: isPlus,
-          note: note,
-          time: timeStr
-        });
-
-        try {
-          await fbPut(`users/${sanitizePhoneKey(senderNorm)}`, user);
-        } catch (e) {}
+        saveDB();
+        renderHome();
+        renderSubpageLogs();
+        setSendButtonLoading(false);
+        showPageMsg(t.sendSuccess, "#0b5ed7");
+        resetStdFormFields();
+        return;
       }
+
+      if (isPlus) user.points = currentPts + pts;
+      else user.points = currentPts - pts;
+
+      user.logs.unshift({
+        category: activePage,
+        title: t[activePage] + (activePage === "topup" ? ` (${operator})` : "") + ` • ${name}`,
+        phone: phone || rawPhone,
+        amountText: (isPlus ? "+" : "-") + pts.toLocaleString() + " PT",
+        isPlus: isPlus,
+        note: note,
+        time: timeStr
+      });
+
+      try {
+        await fbPut(`users/${sanitizePhoneKey(senderNorm)}`, user);
+      } catch (e) {}
 
       saveDB();
       renderHome();
       renderSubpageLogs();
+      setSendButtonLoading(false);
       showPageMsg(t.savedMsg, "#0b5ed7");
-
-      document.getElementById("person-name").value = "";
-      document.getElementById("phone-num").value = "";
-      document.getElementById("amount-input").value = "";
-      document.getElementById("note-input").value = "";
+      resetStdFormFields();
     }
 
     async function submitP2p() {
@@ -1161,7 +1392,7 @@
       }
 
       if (dir === "buy") {
-        user.points += pts;
+        user.points = Number(user.points ?? 0) + pts;
         user.logs.unshift({
           category: "p2p",
           title: `P2P Buy (${channel}) • ${party}`,
@@ -1172,11 +1403,11 @@
           time: nowTime()
         });
       } else {
-        if (pts > user.points) {
+        if (pts > Number(user.points ?? 0)) {
           showPageMsg(t.errLowPoint, "#d93025");
           return;
         }
-        user.points -= pts;
+        user.points = Number(user.points ?? 0) - pts;
         user.logs.unshift({
           category: "p2p",
           title: `P2P Sell (${channel}) • ${party}`,
@@ -1207,7 +1438,7 @@
       if (!user) return;
       const t = textDict[lang];
 
-      user.points += pts;
+      user.points = Number(user.points ?? 0) + pts;
       user.logs.unshift({
         category: "p2p",
         title: `P2P Buy (${channel}) • ${seller}`,
@@ -1241,12 +1472,12 @@
         showPageMsg(t.errFill, "#d93025");
         return;
       }
-      if (pts > user.points) {
+      if (pts > Number(user.points ?? 0)) {
         showPageMsg(t.errLowPoint, "#d93025");
         return;
       }
 
-      user.points -= pts;
+      user.points = Number(user.points ?? 0) - pts;
       user.logs.unshift({
         category: "shop",
         title: `Shop • ${shopName}`,
