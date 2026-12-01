@@ -795,7 +795,7 @@
 
     async function fbGet(path) {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 12000);
+      const timeoutId = setTimeout(() => controller.abort(), 25000);
       try {
         const res = await fetch(`${FIREBASE_DB_URL}/${path}.json`, { signal: controller.signal });
         if (!res.ok) throw new Error("Firebase GET failed");
@@ -807,7 +807,7 @@
 
     async function fbPut(path, data) {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 12000);
+      const timeoutId = setTimeout(() => controller.abort(), 25000);
       try {
         const res = await fetch(`${FIREBASE_DB_URL}/${path}.json`, {
           method: "PUT",
