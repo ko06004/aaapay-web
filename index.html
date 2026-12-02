@@ -1337,7 +1337,8 @@
           await fbPut(`users/${sanitizePhoneKey(senderNorm)}`, user);
         } catch (e) {
           setSendButtonLoading(false);
-          showPageMsg(t.errNetwork, "#d93025");
+          showPageMsg(`${t.errNetwork} (${e.name || "Error"}: ${e.message || e})`, "#d93025");
+
           return;
         }
 
