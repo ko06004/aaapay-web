@@ -125,6 +125,103 @@
     }
     .fee-preview-row:first-child { margin-top: 0; }
 
+    /* KYC & Limit Badges */
+    .kyc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 4px;
+      cursor: pointer;
+    }
+
+    .kyc-pill.lv1 {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
+
+    .kyc-pill.lv2 {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #22c55e;
+    }
+
+    .limit-summary-box {
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 11.5px;
+      color: #334155;
+    }
+
+    .limit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+    }
+    .limit-row:first-child { margin-top: 0; }
+
+    .kyc-upgrade-btn {
+      margin-top: 8px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #93c5fd;
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      color: #1e3a8a;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .face-scan-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      text-align: center;
+    }
+
+    .face-video-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 240px;
+      height: 190px;
+      margin: 8px auto;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0f172a;
+      border: 2px solid #2563eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .face-video-wrap video,
+    .face-video-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .face-oval-guide {
+      position: absolute;
+      width: 118px;
+      height: 152px;
+      border: 2.5px dashed rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
     /* QR Receive & Scan Box */
     .qr-receive-box {
       margin-top: 6px;
@@ -382,6 +479,7 @@
       justify-content: center;
       font-size: 15px;
       box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+      flex-shrink: 0;
     }
 
     .profile-name { font-size: 14px; font-weight: 800; color: #0f172a; }
@@ -396,7 +494,7 @@
       background: #fee2e2;
       color: #b91c1c;
     }
-    .profile-actions { display: flex; align-items: center; gap: 6px; }
+    .profile-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     .lang-switch {
       display: flex;
@@ -835,15 +933,17 @@
       <!-- Login Form -->
       <div id="login-form">
         <input type="tel" id="login-phone" placeholder="ဖုန်းနံပါတ်">
-        <input type="password" inputmode="numeric" maxlength="8" id="login-pin" placeholder="PIN / စကားဝှက်">
+        <input type="password" inputmode="numeric" maxlength="16" id="login-pin" placeholder="PIN / စကားဝှက်">
         <button class="submit-btn" id="login-submit-btn" onclick="doLogin()">Login ဝင်မည်</button>
       </div>
 
-      <!-- Register Form -->
+      <!-- Register Form (KYC Level 1: Gmail + PIN + Password) -->
       <div id="register-form" style="display:none;">
         <input type="text" id="reg-name" placeholder="အမည်">
         <input type="tel" id="reg-phone" placeholder="ဖုန်းနံပါတ်">
-        <input type="password" inputmode="numeric" maxlength="8" id="reg-pin" placeholder="PIN / စကားဝှက် (၄ လုံးအထက်)">
+        <input type="email" id="reg-gmail" placeholder="Gmail (KYC Level 1)">
+        <input type="tel" inputmode="numeric" maxlength="6" id="reg-pin" placeholder="PIN (၄-၆ လုံး)">
+        <input type="password" id="reg-password" placeholder="Password (စကားဝှက်)">
         <button class="submit-btn" id="reg-submit-btn" onclick="doRegister()">အကောင့်ဖွင့်မည်</button>
       </div>
 
@@ -861,6 +961,8 @@
           <div>
             <div class="profile-name" id="user-display-name">User</div>
             <div class="profile-sub" id="user-display-phone">09...</div>
+            <div class="profile-sub" id="user-display-gmail" style="font-size:11px;"></div>
+            <span id="user-kyc-badge" class="kyc-pill lv1" onclick="openKycModal()">KYC Level 1</span>
             <div id="user-freeze-badge" class="freeze-badge" style="display:none;">Account Frozen</div>
           </div>
         </div>
@@ -874,10 +976,25 @@
       </div>
     </div>
 
-    <!-- Point Balance Only -->
+    <!-- Single Point Balance Box -->
     <div class="point-box">
       <div class="bal-label" id="point-label">Point လက်ကျန်</div>
       <div class="bal-amount"><span id="point-balance">0</span> PT</div>
+    </div>
+
+    <!-- Daily In / Out Limit Summary & KYC Level 2 Button -->
+    <div class="limit-summary-box" id="daily-limit-box">
+      <div class="limit-row">
+        <span id="daily-in-label">ယနေ့ အသွင်း (Daily In):</span>
+        <b id="daily-in-val">0 / 1,000,000 PT</b>
+      </div>
+      <div class="limit-row">
+        <span id="daily-out-label">ယနေ့ အထုတ် (Daily Out):</span>
+        <b id="daily-out-val">0 / 1,000,000 PT</b>
+      </div>
+      <button type="button" class="kyc-upgrade-btn" id="kyc-action-btn" onclick="openKycModal()">
+        KYC Level 2 တင်ရန် (မှတ်ပုံတင် + မျက်နှာစကန်)
+      </button>
     </div>
 
     <!-- 6 Buttons: PTလွှဲ / PTထုတ် / PTလက်ခံ / ဖုန်းဘေဖြည့် / P2P / Shop -->
@@ -936,6 +1053,45 @@
         <button class="back-btn" id="back-btn" onclick="closePage()">← ပြန်သွားရန်</button>
       </div>
 
+      <!-- KYC Level 2 & Face Scan Verification Box -->
+      <div id="page-kyc-form" style="display:none;">
+        <div class="claim-voucher-card" id="kyc-status-card">
+          <div class="claim-voucher-title" id="kyc-modal-heading">KYC Level 2 အတည်ပြုခြင်း</div>
+          <div class="claim-voucher-sub" id="kyc-modal-desc">
+            Level 1: Gmail + PIN + Password (တစ်ရက် အသွင်း ၁၀ သိန်း / အထုတ် ၁၀ သိန်း)<br>
+            Level 2: မှတ်ပုံတင် + မျက်နှာစကန် (တစ်ရက် အသွင်း ၁၀၀ သိန်း / အထုတ် ၁၀၀ သိန်း)
+          </div>
+        </div>
+
+        <input type="text" id="kyc-nrc-input" placeholder="မှတ်ပုံတင်နံပါတ် (ဥပမာ 12/MAKANA(N)123456)">
+        <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-top:8px;" id="kyc-nrc-photo-label">မှတ်ပုံတင် ဓာတ်ပုံ (ရွေးချယ်စရာ)</label>
+        <input type="file" id="kyc-nrc-file" accept="image/*" style="padding:7px; font-size:12px;">
+
+        <div class="face-scan-box">
+          <div style="font-size:13px; font-weight:800; color:#0f172a;" id="face-scan-title">မျက်နှာစကန် (Face Scan)</div>
+          <div style="font-size:11.5px; color:#64748b; margin-top:2px;" id="face-scan-sub">၁,၀၀၀,၀၀၀ အထက် လုပ်ဆောင်ရန် သို့မဟုတ် KYC Level 2 အတွက် မျက်နှာစကန်ဖတ်ပါ</div>
+
+          <div class="face-video-wrap" id="face-video-wrap">
+            <video id="face-video" playsinline muted></video>
+            <img id="face-captured-preview" alt="Face Scan" style="display:none;">
+            <div class="face-oval-guide" id="face-oval-guide"></div>
+          </div>
+
+          <canvas id="face-canvas" style="display:none;"></canvas>
+
+          <div class="qr-actions" style="margin-top:8px;">
+            <button type="button" class="qr-btn" id="face-start-cam-btn" onclick="startFaceCamera()">Camera ဖွင့်</button>
+            <button type="button" class="qr-btn primary" id="face-capture-btn" onclick="captureFaceScan()">မျက်နှာစကန်ဖတ်မည်</button>
+            <button type="button" class="qr-btn" id="face-sim-btn" onclick="simulateFaceScan()">Demo Scan</button>
+          </div>
+          <div id="face-scan-status" class="scan-status-text"></div>
+        </div>
+
+        <button type="button" class="submit-btn claim-btn" id="kyc-submit-btn" onclick="submitKycLevel2()">
+          KYC Level 2 အတည်ပြုမည်
+        </button>
+      </div>
+
       <!-- QR Code Receive & Scan Box (PTလက်ခံ မှတ်တမ်းအပေါ်တွင် ပြသရန်) -->
       <div id="page-receive-qr" class="qr-receive-box" style="display:none;">
         <div class="qr-mode-switch">
@@ -983,7 +1139,7 @@
         </div>
       </div>
 
-      <!-- Form A: PTလွှဲ / ဖုန်းဘေဖြည့် (PTထုတ် တွင် အပေါ်ပိုင်းဖုန်း/အမည်/ပမာဏ/မှတ်တမ်း ဖယ်ရှားထားသည်) -->
+      <!-- Form A: PTလွှဲ / ဖုန်းဘေဖြည့် -->
       <div id="page-std-form" style="display:none;">
         <div id="std-main-fields">
           <input type="tel" id="phone-num" placeholder="ဖုန်းနံပါတ်" oninput="onRecipientPhoneInput()">
@@ -1120,6 +1276,13 @@
     const INITIAL_POINTS = 1000;
     const SEND_FEE_RATE = 50 / 100000;
 
+    // KYC & Daily Limit Rules
+    const FACE_SCAN_THRESHOLD = 1000000;
+    const LEVEL1_DAILY_IN_LIMIT = 1000000;
+    const LEVEL1_DAILY_OUT_LIMIT = 1000000;
+    const LEVEL2_DAILY_IN_LIMIT = 10000000;
+    const LEVEL2_DAILY_OUT_LIMIT = 10000000;
+
     let lang = "mm";
     let activePage = "send";
     let activeQrTab = "my";
@@ -1135,24 +1298,63 @@
     let torchEnabled = false;
     let pendingSendPhone = null;
 
+    // Face scan state
+    let faceStream = null;
+    let faceScannedDataUrl = "";
+    let faceScannedVerified = false;
+    let pendingKycAction = null; // optional callback after KYC/Face scan succeeds
+
     const textDict = {
       mm: {
         tabLogin: "Login",
         tabRegister: "အကောင့်ဖွင့်ရန်",
         loginPhonePh: "ဖုန်းနံပါတ်",
-        loginPinPh: "PIN / စကားဝှက်",
+        loginPinPh: "PIN / Password (စကားဝှက်)",
         loginBtn: "Login ဝင်မည်",
         regNamePh: "အမည်",
         regPhonePh: "ဖုန်းနံပါတ်",
-        regPinPh: "PIN / စကားဝှက် (၄ လုံးအထက်)",
+        regGmailPh: "Gmail (KYC Level 1)",
+        regPinPh: "PIN (၄-၆ လုံး)",
+        regPasswordPh: "Password (စကားဝှက်)",
         regBtn: "အကောင့်ဖွင့်မည်",
         regLoading: "စစ်ဆေးနေပါသည်...",
-        regSuccess: "အကောင့်ဖွင့်တာ အောင်မြင်ပါသည်။ (1,000 PT ရရှိထားပါသည်။)",
+        regSuccess: "KYC Level 1 အကောင့်ဖွင့်တာ အောင်မြင်ပါသည်။ (1,000 PT ရရှိထားပါသည်။)",
         errNetwork: "လိုင်းမကောင်းပါ သို့မဟုတ် ချိတ်ဆက်မှု နှေးနေပါသည်။ ထပ်မံကြိုးစားပါ။",
         logoutBtn: "Logout",
         pointLabel: "Point လက်ကျန်",
         frozenBadge: "အကောင့် Freeze ဖြစ်နေပါသည်",
         errAccountFrozen: "ဤအကောင့်ကို Freeze လုပ်ထားသဖြင့် လုပ်ဆောင်၍ မရပါ။ Admin/Call Center သို့ ဆက်သွယ်ပါ။",
+        kycLv1Badge: "KYC Level 1 (၁၀ သိန်း/နေ့)",
+        kycLv2Badge: "KYC Level 2 Verified (၁၀၀ သိန်း/နေ့)",
+        dailyInLabel: "ယနေ့ အသွင်း (Daily In):",
+        dailyOutLabel: "ယနေ့ အထုတ် (Daily Out):",
+        kycUpgradeBtn: "KYC Level 2 တင်ရန် (မှတ်ပုံတင် + မျက်နှာစကန်)",
+        kycVerifiedBtn: "KYC Level 2 အချက်အလက် / မျက်နှာစကန် ပြန်စစ်ရန်",
+        kycTitle: "KYC Level 2 & မျက်နှာစကန်",
+        kycHeading: "KYC Level 2 (မှတ်ပုံတင် + မျက်နှာစကန်)",
+        kycDesc: "Level 1: Gmail + PIN + Password (တစ်ရက် အသွင်း ၁၀ သိန်း / အထုတ် ၁၀ သိန်း)<br>Level 2: မှတ်ပုံတင် + မျက်နှာစကန် (တစ်ရက် အသွင်း ၁၀၀ သိန်း / အထုတ် ၁၀၀ သိန်း)",
+        kycNrcPh: "မှတ်ပုံတင်နံပါတ် (ဥပမာ 12/MAKANA(N)123456)",
+        kycNrcPhotoLabel: "မှတ်ပုံတင် ဓာတ်ပုံ (ရွေးချယ်စရာ)",
+        faceScanTitle: "မျက်နှာစကန် (Face Scan)",
+        faceScanSub: "၁,၀၀၀,၀၀၀ အထက် လုပ်ဆောင်ရန် သို့မဟုတ် KYC Level 2 အတွက် မျက်နှာစကန်ဖတ်ပါ",
+        faceStartCamBtn: "Camera ဖွင့်",
+        faceCaptureBtn: "မျက်နှာစကန်ဖတ်မည်",
+        faceSimBtn: "Demo Scan",
+        kycSubmitBtn: "KYC Level 2 အတည်ပြုမည်",
+        errGmailInvalid: "မှန်ကန်သော Gmail လိပ်စာ ထည့်ပါ။",
+        errPinPasswordFill: "Gmail၊ PIN (၄ လုံးအထက်) နှင့် Password (၆ လုံးအထက်) ထည့်ပါ။",
+        errNrcRequired: "KYC Level 2 အတွက် မှတ်ပုံတင်နံပါတ် ထည့်ပါ။",
+        errFaceRequired: "ကျေးဇူးပြု၍ မျက်နှာစကန် (Face Scan) ကို အရင်ဖတ်ပေးပါ။",
+        faceScanning: "မျက်နှာစကန် ဖတ်နေပါသည်...",
+        faceScanDone: "မျက်နှာစကန် အောင်မြင်စွာ ဖတ်ပြီးပါပြီ။",
+        faceCamError: "ကင်မရာ ဖွင့်မရပါ။ Demo Scan ဖြင့် စမ်းသပ်နိုင်ပါသည်။",
+        kycApprovedMsg: "KYC Level 2 အတည်ပြုပြီးပါပြီ။ တစ်ရက် အသွင်း/အထုတ် ကန့်သတ်ချက်မှာ ၁၀,၀၀၀,၀၀၀ PT (၁၀၀ သိန်း) ဖြစ်ပါသည်။",
+        errOverMillionNeedLv2: "၁,၀၀၀,၀၀၀ (၁၀ သိန်း) အထက် လုပ်ဆောင်ရန် KYC Level 2 (မှတ်ပုံတင် + မျက်နှာစကန်) လိုအပ်ပါသည်။",
+        errOverMillionNeedFace: "၁,၀၀၀,၀၀၀ (၁၀ သိန်း) အထက် လုပ်ဆောင်ရန် မျက်နှာစကန် (Face Scan) ဖတ်ရန် လိုအပ်ပါသည်။",
+        errDailyInLimit: "Level 1 တစ်ရက် အသွင်းကန့်သတ်ချက် ၁,၀၀၀,၀၀၀ PT ကျော်လွန်နေပါသည်။ KYC Level 2 တင်ပါ။",
+        errDailyInLimitLv2: "Level 2 တစ်ရက် အသွင်းကန့်သတ်ချက် ၁၀,၀၀၀,၀၀၀ PT ကျော်လွန်နေပါသည်။",
+        errDailyOutLimit: "Level 1 တစ်ရက် အထုတ်ကန့်သတ်ချက် ၁,၀၀၀,၀၀၀ PT ကျော်လွန်နေပါသည်။ KYC Level 2 တင်ပါ။",
+        errDailyOutLimitLv2: "Level 2 တစ်ရက် အထုတ်ကန့်သတ်ချက် ၁၀,၀၀၀,၀၀၀ PT ကျော်လွန်နေပါသည်။",
         send: "PTလွှဲ",
         withdraw: "PTထုတ်",
         receive: "PTလက်ခံ",
@@ -1213,11 +1415,11 @@
         feeLabel: "ဝန်ဆောင်ခ",
         totalDeductLabel: "စုစုပေါင်း နုတ်ယူမည်",
         noteLabel: "မှတ်တမ်း",
-        errAuthFill: "ဖုန်းနံပါတ်နှင့် PIN ကို ထည့်ပါ။",
-        errRegFill: "အမည်၊ ဖုန်းနံပါတ်နှင့် PIN (၄ လုံးအထက်) ထည့်ပါ။",
+        errAuthFill: "ဖုန်းနံပါတ်နှင့် PIN / Password ကို ထည့်ပါ။",
+        errRegFill: "အမည်၊ ဖုန်းနံပါတ်၊ Gmail၊ PIN နှင့် Password ထည့်ပါ။",
         errPhoneInvalid: "မှန်ကန်သော ဖုန်းနံပါတ် ထည့်ပါ။",
         errPhoneExists: "ဤဖုန်းနံပါတ်ဖြင့် အကောင့်ဖွင့်ပြီးသား ဖြစ်ပါသည်။ နောက်ထပ် အကောင့်ဖွင့်၍ မရပါ။",
-        errLoginFail: "ဖုန်းနံပါတ် သို့မဟုတ် PIN မှားနေပါသည်။",
+        errLoginFail: "ဖုန်းနံပါတ် သို့မဟုတ် PIN / Password မှားနေပါသည်။",
         errFill: "လိုအပ်သော အချက်အလက်နှင့် PT ပမာဏကို ထည့်ပါ။",
         errLowPoint: "PT ပမာဏ မလုံလောက်ပါ။ (ဝန်ဆောင်ခ အပါအဝင် စစ်ဆေးပါ)",
         errRecipientNotFound: "လက်ခံသူ ဖုန်းနံပါတ် အကောင့် မတွေ့ပါ။",
@@ -1257,15 +1459,48 @@
         loginBtn: "Login",
         regNamePh: "Full Name",
         regPhonePh: "Phone Number",
-        regPinPh: "PIN / Password (min 4 digits)",
+        regGmailPh: "Gmail (KYC Level 1)",
+        regPinPh: "PIN (4-6 digits)",
+        regPasswordPh: "Password",
         regBtn: "Create Account",
         regLoading: "Checking connection...",
-        regSuccess: "Account registration succeeded. (1,000 PT added.)",
+        regSuccess: "KYC Level 1 account created. (1,000 PT added.)",
         errNetwork: "Weak connection or timeout. Please try again.",
         logoutBtn: "Logout",
         pointLabel: "Point Balance",
         frozenBadge: "Account Frozen",
         errAccountFrozen: "This account is frozen. Please contact Admin / Call Center.",
+        kycLv1Badge: "KYC Level 1 (1M/day)",
+        kycLv2Badge: "KYC Level 2 Verified (10M/day)",
+        dailyInLabel: "Daily In Today:",
+        dailyOutLabel: "Daily Out Today:",
+        kycUpgradeBtn: "Upgrade to KYC Level 2 (NRC + Face Scan)",
+        kycVerifiedBtn: "View KYC Level 2 / Re-scan Face",
+        kycTitle: "KYC Level 2 & Face Scan",
+        kycHeading: "KYC Level 2 (NRC + Face Scan)",
+        kycDesc: "Level 1: Gmail + PIN + Password (Daily In 1,000,000 / Out 1,000,000 PT)<br>Level 2: NRC + Face Scan (Daily In 10,000,000 / Out 10,000,000 PT)",
+        kycNrcPh: "NRC Number (e.g. 12/MAKANA(N)123456)",
+        kycNrcPhotoLabel: "NRC Photo (Optional)",
+        faceScanTitle: "Face Scan",
+        faceScanSub: "Required for transactions above 1,000,000 PT or KYC Level 2 verification",
+        faceStartCamBtn: "Open Camera",
+        faceCaptureBtn: "Scan Face",
+        faceSimBtn: "Demo Scan",
+        kycSubmitBtn: "Verify KYC Level 2",
+        errGmailInvalid: "Please enter a valid Gmail address.",
+        errPinPasswordFill: "Please enter Gmail, PIN (min 4 digits), and Password (min 6 chars).",
+        errNrcRequired: "Please enter an NRC number for KYC Level 2.",
+        errFaceRequired: "Please complete the Face Scan first.",
+        faceScanning: "Scanning face...",
+        faceScanDone: "Face scan completed.",
+        faceCamError: "Unable to open camera. You can use Demo Scan.",
+        kycApprovedMsg: "KYC Level 2 verified! Daily In/Out limit is now 10,000,000 PT.",
+        errOverMillionNeedLv2: "Transactions above 1,000,000 PT require KYC Level 2 (NRC + Face Scan).",
+        errOverMillionNeedFace: "Transactions above 1,000,000 PT require a Face Scan.",
+        errDailyInLimit: "Level 1 daily In limit (1,000,000 PT) exceeded. Upgrade to KYC Level 2.",
+        errDailyInLimitLv2: "Level 2 daily In limit (10,000,000 PT) exceeded.",
+        errDailyOutLimit: "Level 1 daily Out limit (1,000,000 PT) exceeded. Upgrade to KYC Level 2.",
+        errDailyOutLimitLv2: "Level 2 daily Out limit (10,000,000 PT) exceeded.",
         send: "Send PT",
         withdraw: "Withdraw PT",
         receive: "Receive PT",
@@ -1326,11 +1561,11 @@
         feeLabel: "Service Fee",
         totalDeductLabel: "Total Deduction",
         noteLabel: "Note",
-        errAuthFill: "Please enter phone number and PIN.",
-        errRegFill: "Please enter name, phone number, and PIN (min 4 digits).",
+        errAuthFill: "Please enter phone number and PIN / Password.",
+        errRegFill: "Please enter name, phone number, Gmail, PIN, and Password.",
         errPhoneInvalid: "Please enter a valid phone number.",
         errPhoneExists: "An account with this phone number already exists. Multiple accounts are not allowed.",
-        errLoginFail: "Invalid phone number or PIN.",
+        errLoginFail: "Invalid phone number or PIN / Password.",
         errFill: "Please fill required details and PT amount.",
         errLowPoint: "Insufficient PT balance (including service fee).",
         errRecipientNotFound: "Recipient account not found.",
@@ -1342,7 +1577,7 @@
         lookupSelf: "This is your own phone number.",
         sendingLoading: "Sending PT...",
         sendSuccess: "PT transfer succeeded.",
-        voucherSentTitle: "Sent with 6-Digit Password (Voucher Ready)",
+        voucherSentTitle: "Sent with 6-Digit Password (Pending Voucher)",
         voucherPinLabel: "6-Digit Password",
         claimTitle: "Add PT with TxID + 6-Digit Password",
         claimSub: "Enter the 10-digit Transaction ID and 6-digit Password to credit PT into your balance.",
@@ -1363,6 +1598,308 @@
         adminPtsOk: "Account PT balance updated."
       }
     };
+
+    function getTodayKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getUserDailyUsage(user) {
+      const todayKey = getTodayKey();
+      const usage = user && user.dailyUsage && user.dailyUsage.date === todayKey
+        ? user.dailyUsage
+        : { date: todayKey, inAmt: 0, outAmt: 0 };
+      return {
+        date: todayKey,
+        inAmt: Number(usage.inAmt) || 0,
+        outAmt: Number(usage.outAmt) || 0
+      };
+    }
+
+    async function recordUserDailyUsage(user, direction, amount) {
+      const amt = Number(amount) || 0;
+      if (!user || amt <= 0) return;
+      const usage = getUserDailyUsage(user);
+      if (direction === "in") {
+        usage.inAmt = Number((usage.inAmt + amt).toFixed(2));
+      } else if (direction === "out") {
+        usage.outAmt = Number((usage.outAmt + amt).toFixed(2));
+      }
+      user.dailyUsage = usage;
+      const norm = normalizePhone(user.phone);
+      if (norm) {
+        db.users[norm] = user;
+        try {
+          await fbPut(`users/${sanitizePhoneKey(norm)}`, user);
+        } catch (e) {}
+      }
+      saveDB();
+    }
+
+    function getUserKycLevel(user) {
+      return Number(user && user.kycLevel) === 2 ? 2 : 1;
+    }
+
+    function getDailyLimitsForUser(user) {
+      const lv = getUserKycLevel(user);
+      if (lv === 2) {
+        return {
+          level: 2,
+          inLimit: LEVEL2_DAILY_IN_LIMIT,
+          outLimit: LEVEL2_DAILY_OUT_LIMIT
+        };
+      }
+      return {
+        level: 1,
+        inLimit: LEVEL1_DAILY_IN_LIMIT,
+        outLimit: LEVEL1_DAILY_OUT_LIMIT
+      };
+    }
+
+    function checkAmountAndDailyLimit(user, direction, amount, onApproved) {
+      const t = textDict[lang];
+      const amt = Number(amount) || 0;
+      if (amt <= 0) return true;
+
+      const limits = getDailyLimitsForUser(user);
+      const usage = getUserDailyUsage(user);
+
+      // Above 1,000,000 requires KYC Level 2 + Face Scan
+      if (amt > FACE_SCAN_THRESHOLD) {
+        if (limits.level < 2) {
+          pendingKycAction = onApproved || null;
+          openKycModal(t.errOverMillionNeedLv2);
+          return false;
+        }
+        if (!faceScannedVerified) {
+          pendingKycAction = onApproved || null;
+          openKycModal(t.errOverMillionNeedFace);
+          return false;
+        }
+      }
+
+      if (direction === "in") {
+        if (usage.inAmt + amt > limits.inLimit) {
+          const msg = limits.level === 2 ? t.errDailyInLimitLv2 : t.errDailyInLimit;
+          if (limits.level < 2) {
+            pendingKycAction = onApproved || null;
+            openKycModal(msg);
+          } else {
+            showPageMsg(msg, "#dc2626");
+          }
+          return false;
+        }
+      } else if (direction === "out") {
+        if (usage.outAmt + amt > limits.outLimit) {
+          const msg = limits.level === 2 ? t.errDailyOutLimitLv2 : t.errDailyOutLimit;
+          if (limits.level < 2) {
+            pendingKycAction = onApproved || null;
+            openKycModal(msg);
+          } else {
+            showPageMsg(msg, "#dc2626");
+          }
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+    function stopFaceCamera() {
+      if (faceStream) {
+        faceStream.getTracks().forEach(track => track.stop());
+        faceStream = null;
+      }
+      const video = document.getElementById("face-video");
+      if (video) {
+        video.srcObject = null;
+      }
+    }
+
+    async function startFaceCamera() {
+      const t = textDict[lang];
+      const statusEl = document.getElementById("face-scan-status");
+      const video = document.getElementById("face-video");
+      const preview = document.getElementById("face-captured-preview");
+      const oval = document.getElementById("face-oval-guide");
+
+      stopFaceCamera();
+      preview.style.display = "none";
+      video.style.display = "block";
+      oval.style.display = "block";
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        statusEl.style.color = "#dc2626";
+        statusEl.innerText = t.faceCamError;
+        return;
+      }
+
+      statusEl.style.color = "#475569";
+      statusEl.innerText = t.qrStartingCam;
+
+      try {
+        faceStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user" },
+          audio: false
+        });
+        video.srcObject = faceStream;
+        await video.play();
+        statusEl.style.color = "#2563eb";
+        statusEl.innerText = t.faceScanning;
+      } catch (e) {
+        statusEl.style.color = "#dc2626";
+        statusEl.innerText = t.faceCamError;
+      }
+    }
+
+    function captureFaceScan() {
+      const t = textDict[lang];
+      const video = document.getElementById("face-video");
+      const canvas = document.getElementById("face-canvas");
+      const preview = document.getElementById("face-captured-preview");
+      const oval = document.getElementById("face-oval-guide");
+      const statusEl = document.getElementById("face-scan-status");
+
+      if (faceStream && video.videoWidth > 0 && video.videoHeight > 0) {
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        faceScannedDataUrl = canvas.toDataURL("image/jpeg", 0.7);
+        stopFaceCamera();
+        video.style.display = "none";
+        oval.style.display = "none";
+        preview.src = faceScannedDataUrl;
+        preview.style.display = "block";
+        faceScannedVerified = true;
+        statusEl.style.color = "#15803d";
+        statusEl.innerText = t.faceScanDone;
+      } else {
+        simulateFaceScan();
+      }
+    }
+
+    function simulateFaceScan() {
+      const t = textDict[lang];
+      const video = document.getElementById("face-video");
+      const canvas = document.getElementById("face-canvas");
+      const preview = document.getElementById("face-captured-preview");
+      const oval = document.getElementById("face-oval-guide");
+      const statusEl = document.getElementById("face-scan-status");
+
+      stopFaceCamera();
+      canvas.width = 240;
+      canvas.height = 190;
+      const ctx = canvas.getContext("2d");
+      const grad = ctx.createLinearGradient(0, 0, 240, 190);
+      grad.addColorStop(0, "#1d4ed8");
+      grad.addColorStop(1, "#0f172a");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 240, 190);
+      ctx.strokeStyle = "#22c55e";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(120, 95, 46, 62, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("FACE SCAN VERIFIED", 120, 174);
+
+      faceScannedDataUrl = canvas.toDataURL("image/jpeg", 0.7);
+      video.style.display = "none";
+      oval.style.display = "none";
+      preview.src = faceScannedDataUrl;
+      preview.style.display = "block";
+      faceScannedVerified = true;
+      statusEl.style.color = "#15803d";
+      statusEl.innerText = t.faceScanDone;
+    }
+
+    function openKycModal(alertText) {
+      stopQrCamera();
+      const user = getCurrentUser();
+      if (!user) return;
+      const t = textDict[lang];
+
+      activePage = "kyc";
+      document.getElementById("page-msg").innerText = "";
+      document.getElementById("subpage-title").innerText = t.kycTitle;
+      document.getElementById("kyc-modal-heading").innerText = t.kycHeading;
+      document.getElementById("kyc-modal-desc").innerHTML = t.kycDesc;
+      document.getElementById("kyc-nrc-input").placeholder = t.kycNrcPh;
+      document.getElementById("kyc-nrc-photo-label").innerText = t.kycNrcPhotoLabel;
+      document.getElementById("face-scan-title").innerText = t.faceScanTitle;
+      document.getElementById("face-scan-sub").innerText = t.faceScanSub;
+      document.getElementById("face-start-cam-btn").innerText = t.faceStartCamBtn;
+      document.getElementById("face-capture-btn").innerText = t.faceCaptureBtn;
+      document.getElementById("face-sim-btn").innerText = t.faceSimBtn;
+      document.getElementById("kyc-submit-btn").innerText = t.kycSubmitBtn;
+
+      document.getElementById("kyc-nrc-input").value = user.nrcNumber || "";
+      document.getElementById("face-scan-status").innerText = faceScannedVerified ? t.faceScanDone : "";
+      document.getElementById("face-scan-status").style.color = faceScannedVerified ? "#15803d" : "#334155";
+
+      document.getElementById("page-receive-qr").style.display = "none";
+      document.getElementById("page-std-form").style.display = "none";
+      document.getElementById("page-p2p-form").style.display = "none";
+      document.getElementById("page-shop-form").style.display = "none";
+      document.getElementById("page-admin-form").style.display = "none";
+      document.getElementById("subpage-history-wrapper").style.display = "none";
+      document.getElementById("page-kyc-form").style.display = "block";
+
+      if (alertText) {
+        showPageMsg(alertText, "#dc2626");
+      }
+
+      document.getElementById("subpage-overlay").style.display = "block";
+    }
+
+    async function submitKycLevel2() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const t = textDict[lang];
+      const nrc = document.getElementById("kyc-nrc-input").value.trim();
+
+      if (!nrc) {
+        showPageMsg(t.errNrcRequired, "#dc2626");
+        return;
+      }
+
+      if (!faceScannedVerified) {
+        showPageMsg(t.errFaceRequired, "#dc2626");
+        return;
+      }
+
+      const norm = normalizePhone(user.phone);
+      const key = sanitizePhoneKey(norm);
+
+      user.kycLevel = 2;
+      user.nrcNumber = nrc;
+      user.faceVerified = true;
+      user.kycVerifiedAt = nowTime();
+
+      db.users[norm] = user;
+      try {
+        await fbPut(`users/${key}`, user);
+      } catch (e) {}
+
+      saveDB();
+      renderHome();
+      showPageMsg(t.kycApprovedMsg, "#15803d");
+
+      const nextCb = pendingKycAction;
+      pendingKycAction = null;
+      if (typeof nextCb === "function") {
+        setTimeout(() => {
+          closePage();
+          nextCb();
+        }, 400);
+      }
+    }
 
     function getQrPayload() {
       const user = getCurrentUser();
@@ -1756,6 +2293,11 @@
 
       await refreshCurrentUserFromCloud();
       const creditPts = Number(voucher.amount) || 0;
+
+      if (!checkAmountAndDailyLimit(user, "in", creditPts, () => claimVoucherByTxAndPin())) {
+        return;
+      }
+
       const timeStr = nowTime();
       const userNorm = normalizePhone(user.phone);
 
@@ -1785,6 +2327,7 @@
         await fbPut(`transactions/${voucher.txId}`, voucher);
       } catch (e) {}
 
+      await recordUserDailyUsage(user, "in", creditPts);
       saveDB();
       renderHome();
       renderSubpageLogs();
@@ -1875,6 +2418,7 @@
       }
       const statusText = u.frozen ? "FROZEN (ပိတ်ထားသည်)" : "ACTIVE (ပုံမှန်)";
       const statusColor = u.frozen ? "#dc2626" : "#15803d";
+      const kycLv = getUserKycLevel(u);
       box.style.display = "block";
       box.innerHTML = `
         <div class="tx-res-row">
@@ -1884,6 +2428,14 @@
         <div class="tx-res-row">
           <span class="tx-res-label">Phone:</span>
           <span class="tx-res-val">${u.phone}</span>
+        </div>
+        <div class="tx-res-row">
+          <span class="tx-res-label">Gmail:</span>
+          <span class="tx-res-val">${u.gmail || "-"}</span>
+        </div>
+        <div class="tx-res-row">
+          <span class="tx-res-label">KYC Level:</span>
+          <span class="tx-res-val" style="color:#1d4ed8;">Level ${kycLv}${u.nrcNumber ? ` (${u.nrcNumber})` : ""}</span>
         </div>
         <div class="tx-res-row">
           <span class="tx-res-label">Balance:</span>
@@ -2013,6 +2565,9 @@
       const t = textDict[lang];
       const fee = calcSendFee(amt);
       const total = Number((amt + fee).toFixed(2));
+      const scanNote = amt > FACE_SCAN_THRESHOLD
+        ? `<div class="fee-preview-row" style="color:#b45309;"><span>KYC / Face Scan:</span><b>Level 2 + Face Scan Required</b></div>`
+        : "";
 
       box.style.display = "block";
       box.innerHTML = `
@@ -2024,6 +2579,7 @@
           <span>${t.totalDeductLabel}:</span>
           <b style="color:#2563eb;">${formatPt(total)} PT</b>
         </div>
+        ${scanNote}
       `;
     }
 
@@ -2135,6 +2691,7 @@
           cloudUser.points = Number(cloudUser.points ?? INITIAL_POINTS);
           cloudUser.phone = normalizePhone(cloudUser.phone || norm);
           cloudUser.frozen = Boolean(cloudUser.frozen);
+          cloudUser.kycLevel = Number(cloudUser.kycLevel) === 2 ? 2 : 1;
           db.users[norm] = cloudUser;
           currentPhone = norm;
           saveDB();
@@ -2173,12 +2730,16 @@
 
       document.getElementById("reg-name").placeholder = t.regNamePh;
       document.getElementById("reg-phone").placeholder = t.regPhonePh;
+      document.getElementById("reg-gmail").placeholder = t.regGmailPh;
       document.getElementById("reg-pin").placeholder = t.regPinPh;
+      document.getElementById("reg-password").placeholder = t.regPasswordPh;
       setRegisterButtonLoading(isRegistering);
 
       document.getElementById("logout-btn").innerText = t.logoutBtn;
       document.getElementById("point-label").innerText = t.pointLabel;
       document.getElementById("user-freeze-badge").innerText = t.frozenBadge;
+      document.getElementById("daily-in-label").innerText = t.dailyInLabel;
+      document.getElementById("daily-out-label").innerText = t.dailyOutLabel;
 
       document.getElementById("btn-send").innerText = t.send;
       document.getElementById("btn-withdraw").innerText = t.withdraw;
@@ -2220,8 +2781,10 @@
       document.getElementById("shop-note").placeholder = t.shopNotePh;
       document.getElementById("shop-submit-btn").innerText = t.shopSubmit;
 
-      document.getElementById("subpage-title").innerText = t[activePage] || t.send;
-      document.getElementById("subpage-history-title").innerText = t.pageHistoryPrefix + (t[activePage] || "");
+      if (activePage !== "kyc") {
+        document.getElementById("subpage-title").innerText = t[activePage] || t.send;
+        document.getElementById("subpage-history-title").innerText = t.pageHistoryPrefix + (t[activePage] || "");
+      }
       applyQrLabels();
       setSendButtonLoading(isSendingPt);
     }
@@ -2247,15 +2810,27 @@
       const name = document.getElementById("reg-name").value.trim();
       const rawPhone = document.getElementById("reg-phone").value.trim();
       const phone = normalizePhone(rawPhone);
+      const gmail = document.getElementById("reg-gmail").value.trim();
       const pin = document.getElementById("reg-pin").value.trim();
+      const password = document.getElementById("reg-password").value.trim();
 
-      if (!name || !rawPhone || pin.length < 4) {
+      if (!name || !rawPhone || !gmail || !pin || !password) {
         showAuthMsg(t.errRegFill, "#dc2626");
         return;
       }
 
       if (!phone || phone.length < 7) {
         showAuthMsg(t.errPhoneInvalid, "#dc2626");
+        return;
+      }
+
+      if (!/^[^\s@]+@gmail\.com$/i.test(gmail)) {
+        showAuthMsg(t.errGmailInvalid, "#dc2626");
+        return;
+      }
+
+      if (pin.length < 4 || password.length < 6) {
+        showAuthMsg(t.errPinPasswordFill, "#dc2626");
         return;
       }
 
@@ -2281,9 +2856,13 @@
       const newUser = {
         name: name,
         phone: phone,
+        gmail: gmail,
         pin: pin,
+        password: password,
+        kycLevel: 1,
         points: INITIAL_POINTS,
         frozen: false,
+        dailyUsage: { date: getTodayKey(), inAmt: 0, outAmt: 0 },
         logs: []
       };
 
@@ -2301,7 +2880,9 @@
 
       document.getElementById("reg-name").value = "";
       document.getElementById("reg-phone").value = "";
+      document.getElementById("reg-gmail").value = "";
       document.getElementById("reg-pin").value = "";
+      document.getElementById("reg-password").value = "";
       setRegisterButtonLoading(false);
       showAuthMsg(t.regSuccess, "#2563eb");
       syncScreens();
@@ -2311,9 +2892,9 @@
       const t = textDict[lang];
       const rawPhone = document.getElementById("login-phone").value.trim();
       const phone = normalizePhone(rawPhone);
-      const pin = document.getElementById("login-pin").value.trim();
+      const secret = document.getElementById("login-pin").value.trim();
 
-      if (!rawPhone || !pin) {
+      if (!rawPhone || !secret) {
         showAuthMsg(t.errAuthFill, "#dc2626");
         return;
       }
@@ -2327,6 +2908,7 @@
           cloudUser.points = Number(cloudUser.points ?? INITIAL_POINTS);
           cloudUser.phone = normalizePhone(cloudUser.phone || phone);
           cloudUser.frozen = Boolean(cloudUser.frozen);
+          cloudUser.kycLevel = Number(cloudUser.kycLevel) === 2 ? 2 : 1;
           db.users[phone] = cloudUser;
           user = cloudUser;
         }
@@ -2336,7 +2918,8 @@
         user = db.users[phone] || db.users[rawPhone];
       }
 
-      if (!user || user.pin !== pin) {
+      const validSecret = user && (user.pin === secret || (user.password && user.password === secret));
+      if (!user || !validSecret) {
         showAuthMsg(t.errLoginFail, "#dc2626");
         return;
       }
@@ -2476,6 +3059,7 @@
 
     function openPage(pageName) {
       stopQrCamera();
+      stopFaceCamera();
       const t = textDict[lang];
       activePage = pageName;
       document.getElementById("page-msg").innerText = "";
@@ -2485,6 +3069,7 @@
       document.getElementById("subpage-title").innerText = t[pageName] || t.send;
       document.getElementById("subpage-history-title").innerText = t.pageHistoryPrefix + (t[pageName] || "");
 
+      document.getElementById("page-kyc-form").style.display = "none";
       document.getElementById("page-receive-qr").style.display = "none";
       document.getElementById("page-std-form").style.display = "none";
       document.getElementById("std-main-fields").style.display = "block";
@@ -2532,6 +3117,7 @@
 
     function closePage() {
       stopQrCamera();
+      stopFaceCamera();
       clearTimeout(lookupTimer);
       document.getElementById("subpage-overlay").style.display = "none";
     }
@@ -2594,11 +3180,18 @@
         return;
       }
 
-      const senderNorm = normalizePhone(user.phone);
-      const currentPts = Number(user.points ?? 0);
       const isPlus = (activePage === "receive");
       const fee = (activePage === "send") ? calcSendFee(pts) : 0;
       const totalDeduct = Number((pts + fee).toFixed(2));
+      const checkAmt = isPlus ? pts : totalDeduct;
+
+      if (!checkAmountAndDailyLimit(user, isPlus ? "in" : "out", checkAmt, () => submitStd())) {
+        setSendButtonLoading(false);
+        return;
+      }
+
+      const senderNorm = normalizePhone(user.phone);
+      const currentPts = Number(user.points ?? 0);
       const txId = generateTxId();
 
       if (!isPlus && totalDeduct > currentPts) {
@@ -2636,7 +3229,6 @@
           }
         }
 
-        // Unregistered recipient -> 6-digit Password Voucher / Agent Transfer
         if (!recipient) {
           const pin6 = document.getElementById("voucher-pin-input").value.trim().replace(/\D/g, "") || generatePin6();
           if (pin6.length !== 6) {
@@ -2697,6 +3289,7 @@
             <div class="tx-res-row"><span class="tx-res-label">${t.txAmount}:</span><span class="tx-res-val">${formatPt(pts)} PT</span></div>
           `;
 
+          await recordUserDailyUsage(user, "out", totalDeduct);
           saveDB();
           renderHome();
           renderSubpageLogs();
@@ -2762,6 +3355,7 @@
           time: timeStr
         });
 
+        await recordUserDailyUsage(user, "out", totalDeduct);
         saveDB();
         renderHome();
         renderSubpageLogs();
@@ -2804,6 +3398,7 @@
         time: timeStr
       });
 
+      await recordUserDailyUsage(user, isPlus ? "in" : "out", pts);
       saveDB();
       renderHome();
       renderSubpageLogs();
@@ -2833,10 +3428,15 @@
         return;
       }
 
+      const isBuy = (dir === "buy");
+      if (!checkAmountAndDailyLimit(user, isBuy ? "in" : "out", pts, () => submitP2p())) {
+        return;
+      }
+
       const txId = generateTxId();
       const timeStr = nowTime();
 
-      if (dir === "buy") {
+      if (isBuy) {
         user.points = Number((Number(user.points ?? 0) + pts).toFixed(2));
         user.logs.unshift({
           category: "p2p",
@@ -2873,11 +3473,11 @@
       await saveTxRecordToCloud({
         txId: txId,
         category: "p2p",
-        typeLabel: dir === "buy" ? `P2P Buy (${channel})` : `P2P Sell (${channel})`,
-        senderName: dir === "buy" ? party : user.name,
-        senderPhone: dir === "buy" ? channel : user.phone,
-        recipientName: dir === "buy" ? user.name : party,
-        recipientPhone: dir === "buy" ? user.phone : channel,
+        typeLabel: isBuy ? `P2P Buy (${channel})` : `P2P Sell (${channel})`,
+        senderName: isBuy ? party : user.name,
+        senderPhone: isBuy ? channel : user.phone,
+        recipientName: isBuy ? user.name : party,
+        recipientPhone: isBuy ? user.phone : channel,
         amount: pts,
         fee: 0,
         totalDeduct: pts,
@@ -2885,6 +3485,7 @@
         time: timeStr
       });
 
+      await recordUserDailyUsage(user, isBuy ? "in" : "out", pts);
       saveDB();
       renderHome();
       renderSubpageLogs();
@@ -2902,6 +3503,10 @@
 
       if (user.frozen) {
         showPageMsg(t.errAccountFrozen, "#dc2626");
+        return;
+      }
+
+      if (!checkAmountAndDailyLimit(user, "in", pts, () => quickP2p(seller, channel, pts))) {
         return;
       }
 
@@ -2939,6 +3544,7 @@
         time: timeStr
       });
 
+      await recordUserDailyUsage(user, "in", pts);
       saveDB();
       renderHome();
       renderSubpageLogs();
@@ -2961,6 +3567,9 @@
 
       if (pts <= 0) {
         showPageMsg(t.errFill, "#dc2626");
+        return;
+      }
+      if (!checkAmountAndDailyLimit(user, "out", pts, () => submitShop())) {
         return;
       }
       if (pts > Number(user.points ?? 0)) {
@@ -3002,6 +3611,7 @@
         time: timeStr
       });
 
+      await recordUserDailyUsage(user, "out", pts);
       saveDB();
       renderHome();
       renderSubpageLogs();
@@ -3018,6 +3628,7 @@
 
       user.points = INITIAL_POINTS;
       user.logs = [];
+      user.dailyUsage = { date: getTodayKey(), inAmt: 0, outAmt: 0 };
 
       try {
         await fbPut(`users/${sanitizePhoneKey(user.phone)}`, user);
@@ -3062,15 +3673,35 @@
     function renderHome() {
       const user = getCurrentUser();
       if (!user) return;
+      const t = textDict[lang];
 
       const initialChar = user.name ? user.name.trim().charAt(0).toUpperCase() : "U";
       document.getElementById("user-avatar").innerText = initialChar;
       document.getElementById("user-display-name").innerText = user.name;
       document.getElementById("user-display-phone").innerText = user.phone;
+      document.getElementById("user-display-gmail").innerText = user.gmail || "";
       document.getElementById("point-balance").innerText = formatPt(user.points || 0);
       document.getElementById("user-freeze-badge").style.display = user.frozen ? "inline-block" : "none";
 
-      if (document.getElementById("subpage-overlay").style.display === "block") {
+      const limits = getDailyLimitsForUser(user);
+      const usage = getUserDailyUsage(user);
+      const kycBadge = document.getElementById("user-kyc-badge");
+      const kycBtn = document.getElementById("kyc-action-btn");
+
+      if (limits.level === 2) {
+        kycBadge.className = "kyc-pill lv2";
+        kycBadge.innerText = t.kycLv2Badge;
+        kycBtn.innerText = t.kycVerifiedBtn;
+      } else {
+        kycBadge.className = "kyc-pill lv1";
+        kycBadge.innerText = t.kycLv1Badge;
+        kycBtn.innerText = t.kycUpgradeBtn;
+      }
+
+      document.getElementById("daily-in-val").innerText = `${formatPt(usage.inAmt)} / ${formatPt(limits.inLimit)} PT`;
+      document.getElementById("daily-out-val").innerText = `${formatPt(usage.outAmt)} / ${formatPt(limits.outLimit)} PT`;
+
+      if (document.getElementById("subpage-overlay").style.display === "block" && activePage !== "kyc") {
         renderSubpageLogs();
       }
     }
