@@ -9,7 +9,7 @@
 
     body {
       margin: 0;
-      padding: 18px 14px;
+      padding: 16px 12px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       min-height: 100vh;
       background:
@@ -42,6 +42,7 @@
       font-weight: 700;
       margin-top: 6px;
       min-height: 16px;
+      word-break: break-word;
     }
 
     .voucher-send-box {
@@ -94,7 +95,7 @@
       font-size: 12px;
       color: #475569;
       margin-bottom: 8px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .voucher-receipt-box {
@@ -121,21 +122,21 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-top: 3px;
     }
     .fee-preview-row:first-child { margin-top: 0; }
 
     /* KYC & Limit Badges */
     .kyc-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      display: inline-block;
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
-      margin-top: 4px;
+      margin-top: 5px;
       cursor: pointer;
+      max-width: 100%;
     }
 
     .kyc-pill.lv1 {
@@ -151,8 +152,8 @@
     }
 
     .limit-summary-box {
-      margin-bottom: 12px;
-      padding: 10px 12px;
+      margin-bottom: 14px;
+      padding: 11px 12px;
       border-radius: 14px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -164,14 +165,15 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-top: 4px;
     }
     .limit-row:first-child { margin-top: 0; }
 
     .kyc-upgrade-btn {
-      margin-top: 8px;
+      margin-top: 9px;
       width: 100%;
-      padding: 8px 10px;
+      padding: 9px 10px;
       border-radius: 10px;
       border: 1px solid #93c5fd;
       background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
@@ -224,7 +226,7 @@
 
     /* QR Receive & Scan Box */
     .qr-receive-box {
-      margin-top: 6px;
+      margin-top: 4px;
       margin-bottom: 12px;
       padding: 16px 14px;
       border-radius: 16px;
@@ -271,6 +273,7 @@
       font-size: 12px;
       color: #64748b;
       margin-bottom: 12px;
+      line-height: 1.45;
     }
 
     .qr-frame {
@@ -300,11 +303,12 @@
       color: #0f172a;
     }
 
-    .qr-account-phone {
-      font-size: 13px;
+    .qr-account-gmail {
+      font-size: 12.5px;
       font-weight: 700;
       color: #1d4ed8;
-      margin-top: 2px;
+      margin-top: 3px;
+      word-break: break-all;
     }
 
     .qr-actions {
@@ -366,11 +370,12 @@
       color: #334155;
       min-height: 18px;
       margin-top: 6px;
+      word-break: break-word;
     }
 
     /* Auth Screen (Login / Register) */
     .auth-screen {
-      min-height: calc(100vh - 36px);
+      min-height: calc(100vh - 32px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -379,11 +384,11 @@
     .auth-card {
       width: 100%;
       max-width: 400px;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.7);
       border-radius: 22px;
-      padding: 24px 20px;
+      padding: 22px 18px;
       box-shadow: 0 20px 44px rgba(15, 23, 42, 0.35);
     }
 
@@ -391,6 +396,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 14px;
     }
 
@@ -413,13 +419,13 @@
     }
 
     .auth-tab-btn {
-      padding: 10px;
+      padding: 10px 8px;
       border-radius: 11px;
       border: 1.5px solid #2563eb;
       background: #ffffff;
       color: #2563eb;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12.5px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -436,36 +442,50 @@
       font-size: 13px;
       font-weight: 700;
       min-height: 18px;
+      line-height: 1.4;
     }
 
     .app-card {
       max-width: 440px;
       margin: auto;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.75);
       border-radius: 22px;
-      padding: 18px;
+      padding: 16px;
       box-shadow: 0 18px 40px rgba(15, 23, 42, 0.32);
     }
 
-    /* Profile Box */
+    /* Profile Box - Clean & Overflow Safe */
     .profile-box {
       background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
       border: 1px solid #dbeafe;
       padding: 12px;
       border-radius: 16px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .profile-top {
       display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .profile-header-bar {
+      display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .profile-left { display: flex; align-items: center; gap: 10px; }
+    .profile-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
 
     .profile-avatar {
       width: 40px;
@@ -482,8 +502,26 @@
       flex-shrink: 0;
     }
 
-    .profile-name { font-size: 14px; font-weight: 800; color: #0f172a; }
-    .profile-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; font-weight: 600; }
+    .profile-meta {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .profile-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+      word-break: break-word;
+    }
+
+    .profile-sub {
+      font-size: 11.5px;
+      color: #475569;
+      margin-top: 2px;
+      font-weight: 600;
+      word-break: break-all;
+    }
+
     .freeze-badge {
       display: inline-block;
       margin-top: 4px;
@@ -494,7 +532,15 @@
       background: #fee2e2;
       color: #b91c1c;
     }
-    .profile-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .profile-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+    }
 
     .lang-switch {
       display: flex;
@@ -502,6 +548,7 @@
       border-radius: 10px;
       padding: 2px;
       gap: 2px;
+      flex-shrink: 0;
     }
 
     .lang-btn {
@@ -525,10 +572,11 @@
       background: #fef2f2;
       color: #b91c1c;
       border-radius: 10px;
-      padding: 6px 9px;
-      font-size: 11px;
+      padding: 6px 11px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     /* Single Point Balance Box */
@@ -539,7 +587,7 @@
       color: #ffffff;
       padding: 18px 16px;
       border-radius: 16px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       box-shadow: 0 10px 24px rgba(29, 78, 216, 0.28);
     }
 
@@ -563,7 +611,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 9px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .menu-btn {
@@ -592,7 +640,7 @@
 
     /* Scrollable Ad / Spotlight Banner Below P2P & Shop */
     .ad-section {
-      margin-top: 8px;
+      margin-top: 6px;
       padding: 12px;
       border-radius: 16px;
       background: #f8fafc;
@@ -628,12 +676,12 @@
     }
 
     .ad-card {
-      flex: 0 0 135px;
+      flex: 0 0 142px;
       scroll-snap-align: start;
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 14px;
-      padding: 10px 8px;
+      padding: 11px 9px;
       text-align: center;
       box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
     }
@@ -642,16 +690,15 @@
       font-size: 12px;
       font-weight: 800;
       color: #0f172a;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.35;
+      word-break: break-word;
     }
 
     .ad-tag {
-      font-size: 10px;
+      font-size: 10.5px;
       color: #dc2626;
       font-weight: 800;
-      margin-top: 3px;
+      margin-top: 4px;
     }
 
     .home-footer-row {
@@ -679,16 +726,16 @@
       z-index: 500;
       background: rgba(15, 23, 42, 0.62);
       backdrop-filter: blur(4px);
-      padding: 18px 14px;
+      padding: 16px 12px;
       overflow-y: auto;
     }
 
     .subpage-card {
       max-width: 430px;
-      margin: 16px auto;
+      margin: 12px auto;
       background: #ffffff;
       border-radius: 20px;
-      padding: 18px;
+      padding: 16px;
       border: 1px solid #e2e8f0;
       box-shadow: 0 20px 44px rgba(15, 23, 42, 0.35);
     }
@@ -697,13 +744,14 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       padding-bottom: 12px;
       margin-bottom: 12px;
       border-bottom: 1px solid #e2e8f0;
     }
 
     .subpage-title {
-      font-size: 16.5px;
+      font-size: 16px;
       font-weight: 800;
       color: #0f172a;
     }
@@ -717,6 +765,7 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     input, select {
@@ -836,8 +885,8 @@
       gap: 8px;
     }
     .tx-res-row:last-child { border-bottom: none; }
-    .tx-res-label { color: #64748b; }
-    .tx-res-val { font-weight: 700; color: #0f172a; text-align: right; }
+    .tx-res-label { color: #64748b; flex-shrink: 0; }
+    .tx-res-val { font-weight: 700; color: #0f172a; text-align: right; word-break: break-all; }
 
     /* P2P Market Demo Box */
     .p2p-box {
@@ -901,8 +950,8 @@
     }
     .log-item:last-child { border-bottom: none; }
 
-    .log-main { font-size: 14px; font-weight: 700; color: #0f172a; }
-    .log-sub { font-size: 12px; color: #475569; margin-top: 2px; }
+    .log-main { font-size: 13.5px; font-weight: 700; color: #0f172a; word-break: break-word; }
+    .log-sub { font-size: 12px; color: #475569; margin-top: 2px; word-break: break-all; }
     .log-txid { font-size: 11.5px; color: #1d4ed8; font-weight: 700; margin-top: 2px; }
     .log-fee { font-size: 11.5px; color: #64748b; margin-top: 2px; }
     .log-note { font-size: 12px; color: #374151; margin-top: 2px; font-style: italic; }
@@ -914,7 +963,7 @@
   </style>
 </head>
 <body>
-  <!-- Login / Register Screen -->
+  <!-- Login / Register Screen (Gmail + PIN + Password) -->
   <div class="auth-screen" id="auth-screen">
     <div class="auth-card">
       <div class="auth-top-row">
@@ -930,17 +979,16 @@
         <button class="auth-tab-btn" id="tab-register" onclick="switchAuthTab('register')">အကောင့်ဖွင့်ရန်</button>
       </div>
 
-      <!-- Login Form -->
+      <!-- Login Form (Gmail + PIN / Password) -->
       <div id="login-form">
-        <input type="tel" id="login-phone" placeholder="ဖုန်းနံပါတ်">
-        <input type="password" inputmode="numeric" maxlength="16" id="login-pin" placeholder="PIN / စကားဝှက်">
+        <input type="email" id="login-gmail" placeholder="Gmail (ဥပမာ name@gmail.com)">
+        <input type="password" id="login-secret" placeholder="PIN / Password">
         <button class="submit-btn" id="login-submit-btn" onclick="doLogin()">Login ဝင်မည်</button>
       </div>
 
       <!-- Register Form (KYC Level 1: Gmail + PIN + Password) -->
       <div id="register-form" style="display:none;">
         <input type="text" id="reg-name" placeholder="အမည်">
-        <input type="tel" id="reg-phone" placeholder="ဖုန်းနံပါတ်">
         <input type="email" id="reg-gmail" placeholder="Gmail (KYC Level 1)">
         <input type="tel" inputmode="numeric" maxlength="6" id="reg-pin" placeholder="PIN (၄-၆ လုံး)">
         <input type="password" id="reg-password" placeholder="Password (စကားဝှက်)">
@@ -956,14 +1004,15 @@
     <!-- Profile & Language & Logout -->
     <div class="profile-box">
       <div class="profile-top">
-        <div class="profile-left">
-          <div class="profile-avatar" id="user-avatar">U</div>
-          <div>
-            <div class="profile-name" id="user-display-name">User</div>
-            <div class="profile-sub" id="user-display-phone">09...</div>
-            <div class="profile-sub" id="user-display-gmail" style="font-size:11px;"></div>
-            <span id="user-kyc-badge" class="kyc-pill lv1" onclick="openKycModal()">KYC Level 1</span>
-            <div id="user-freeze-badge" class="freeze-badge" style="display:none;">Account Frozen</div>
+        <div class="profile-header-bar">
+          <div class="profile-left">
+            <div class="profile-avatar" id="user-avatar">U</div>
+            <div class="profile-meta">
+              <div class="profile-name" id="user-display-name">User</div>
+              <div class="profile-sub" id="user-display-gmail">user@gmail.com</div>
+              <span id="user-kyc-badge" class="kyc-pill lv1" onclick="openKycModal()">KYC Level 1</span>
+              <div id="user-freeze-badge" class="freeze-badge" style="display:none;">Account Frozen</div>
+            </div>
           </div>
         </div>
         <div class="profile-actions">
@@ -1015,26 +1064,26 @@
       </div>
       <div class="ad-scroll-row">
         <div class="ad-card" style="background: linear-gradient(160deg, #eff6ff 0%, #ffffff 70%); border-color: #bfdbfe;">
-          <div style="width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 7px auto; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);">
+          <div style="width: 62px; height: 62px; border-radius: 50%; margin: 0 auto 7px auto; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 800; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);">
             P2P PT
           </div>
-          <div class="ad-name" style="color: #0f172a; font-size: 12.5px;">မြန်ဆန် P2P ဝယ်/ရောင်း</div>
+          <div class="ad-name">မြန်ဆန် P2P ဝယ်/ရောင်း</div>
           <div class="ad-tag" style="color: #2563eb;">24/7 Verified</div>
         </div>
 
         <div class="ad-card" style="background: linear-gradient(160deg, #fef2f2 0%, #ffffff 70%); border-color: #fecaca;">
-          <div style="width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 7px auto; background: linear-gradient(135deg, #dc2626, #991b1b); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(220, 38, 38, 0.25);">
+          <div style="width: 62px; height: 62px; border-radius: 50%; margin: 0 auto 7px auto; background: linear-gradient(135deg, #dc2626, #991b1b); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 800; box-shadow: 0 4px 10px rgba(220, 38, 38, 0.25);">
             SHOP
           </div>
-          <div class="ad-name" style="color: #0f172a; font-size: 12.5px;">PT ဖြင့် စျေးဝယ်မယ်</div>
+          <div class="ad-name">PT ဖြင့် ဈေးဝယ်မယ်</div>
           <div class="ad-tag" style="color: #dc2626;">Special Promo</div>
         </div>
 
         <div class="ad-card" style="background: linear-gradient(160deg, #f5f3ff 0%, #ffffff 70%); border-color: #ddd6fe;">
-          <div style="width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 7px auto; background: linear-gradient(135deg, #7c3aed, #4c1d95); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(124, 58, 237, 0.25);">
+          <div style="width: 62px; height: 62px; border-radius: 50%; margin: 0 auto 7px auto; background: linear-gradient(135deg, #7c3aed, #4c1d95); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; box-shadow: 0 4px 10px rgba(124, 58, 237, 0.25);">
             PARTNER
           </div>
-          <div class="ad-name" style="color: #0f172a; font-size: 12.5px;">Partner & Agent</div>
+          <div class="ad-name">Partner &amp; Agent</div>
           <div class="ad-tag" style="color: #7c3aed;">Join AAApay</div>
         </div>
       </div>
@@ -1092,7 +1141,7 @@
         </button>
       </div>
 
-      <!-- QR Code Receive & Scan Box (PTလက်ခံ မှတ်တမ်းအပေါ်တွင် ပြသရန်) -->
+      <!-- QR Code Receive & Scan Box (Gmail QR) -->
       <div id="page-receive-qr" class="qr-receive-box" style="display:none;">
         <div class="qr-mode-switch">
           <button type="button" class="qr-mode-btn active" id="qr-tab-my" onclick="switchQrTab('my')">ကျွန်ုပ်QR</button>
@@ -1102,12 +1151,12 @@
         <!-- ကျွန်ုပ်QR -->
         <div id="qr-panel-my">
           <div class="qr-receive-title" id="qr-receive-title">PT လက်ခံရန် QR Code</div>
-          <div class="qr-receive-sub" id="qr-receive-sub">ပေးပို့သူမှ ဤ QR Code ကို Scan ဖတ်၍ PT လွှဲနိုင်ပါသည်။</div>
+          <div class="qr-receive-sub" id="qr-receive-sub">ပေးပို့သူမှ ဤ QR Code ကို Scan ဖတ်၍ Gmail ဖြင့် PT လွှဲနိုင်ပါသည်။</div>
           <div class="qr-frame" id="qr-frame"></div>
           <div class="qr-account-name" id="qr-account-name"></div>
-          <div class="qr-account-phone" id="qr-account-phone"></div>
+          <div class="qr-account-gmail" id="qr-account-gmail"></div>
           <div class="qr-actions">
-            <button type="button" class="qr-btn" id="qr-copy-phone-btn" onclick="copyReceivePhone()">ဖုန်းနံပါတ် Copy</button>
+            <button type="button" class="qr-btn" id="qr-copy-gmail-btn" onclick="copyReceiveGmail()">Gmail Copy</button>
             <button type="button" class="qr-btn primary" id="qr-save-img-btn" onclick="downloadReceiveQr()">QR သိမ်းမည်</button>
           </div>
         </div>
@@ -1131,8 +1180,8 @@
           </div>
 
           <div class="inline-row" style="margin-top:10px;">
-            <input type="tel" id="qr-manual-phone" placeholder="ဖုန်းနံပါတ်ထည့်ပါ">
-            <button type="button" class="small-btn" id="qr-use-phone-btn" onclick="useScannedPhoneForSend(document.getElementById('qr-manual-phone').value)">PTလွှဲ</button>
+            <input type="email" id="qr-manual-gmail" placeholder="Gmail ထည့်ပါ">
+            <button type="button" class="small-btn" id="qr-use-gmail-btn" onclick="useScannedGmailForSend(document.getElementById('qr-manual-gmail').value)">PTလွှဲ</button>
           </div>
 
           <div id="qr-scan-status" class="scan-status-text"></div>
@@ -1142,10 +1191,11 @@
       <!-- Form A: PTလွှဲ / ဖုန်းဘေဖြည့် -->
       <div id="page-std-form" style="display:none;">
         <div id="std-main-fields">
-          <input type="tel" id="phone-num" placeholder="ဖုန်းနံပါတ်" oninput="onRecipientPhoneInput()">
+          <input type="email" id="target-gmail" placeholder="လက်ခံသူ Gmail (ဥပမာ user@gmail.com)" oninput="onRecipientGmailInput()">
+          <input type="tel" id="topup-phone" placeholder="ဖုန်းနံပါတ် (ဘေဖြည့်ရန်)" style="display:none;">
           <div id="recipient-lookup-status" class="lookup-status"></div>
 
-          <!-- Unregistered Phone 6-Digit PIN Voucher Box (for Send PT) -->
+          <!-- Unregistered Gmail 6-Digit PIN Voucher Box (for Send PT) -->
           <div id="voucher-pin-box" class="voucher-send-box">
             <div class="voucher-send-title" id="voucher-box-title">အကောင့်မရှိသေးပါ • ၆ လုံး Password ခံ၍ လွှဲမည်</div>
             <div class="voucher-send-sub" id="voucher-box-sub">လက်ခံသူသည် PTထုတ် နေရာတွင် လုပ်ငန်းစဉ်နံပါတ်နှင့် ဤ ၆ လုံး Password ကို ထည့်ပြီး လက်ကျန်ပေါင်းယူနိုင်ပါသည်။</div>
@@ -1217,7 +1267,7 @@
       <div id="page-shop-form" style="display:none;">
         <select id="shop-select">
           <option value="Mini Mart - ဆန်နှင့်စားသောက်ကုန်">Mini Mart - ဆန်နှင့်စားသောက်ကုန်</option>
-          <option value="Green Tea & Snack Shop">Green Tea & Snack Shop</option>
+          <option value="Green Tea & Snack Shop">Green Tea &amp; Snack Shop</option>
           <option value="General Store">General Store</option>
         </select>
         <input type="number" id="shop-pts" placeholder="ပေးချေမည့် PT ပမာဏ">
@@ -1239,7 +1289,7 @@
         <div class="admin-section">
           <div class="admin-sec-title" id="admin-acc-title">၂။ အကောင့် စစ်ဆေး / Freeze / လက်ကျန်ချိန်ညှိရန်</div>
           <div class="inline-row">
-            <input type="tel" id="admin-target-phone" placeholder="ဖုန်းနံပါတ် (ဥပမာ 09...)">
+            <input type="email" id="admin-target-gmail" placeholder="Gmail (ဥပမာ user@gmail.com)">
             <button class="small-btn" id="admin-find-btn" onclick="adminFindAccount()">အကောင့်ရှာ</button>
           </div>
           <div class="tx-result-card" id="admin-acc-info"></div>
@@ -1255,7 +1305,7 @@
 
         <div class="admin-section">
           <div class="admin-sec-title" id="admin-reset-title">၃။ လက်ရှိအကောင့် မှတ်တမ်း Reset</div>
-          <button class="small-btn danger" id="reset-btn" onclick="resetCurrentUserLogs()">Reset (1,000 PT & Clear Logs)</button>
+          <button class="small-btn danger" id="reset-btn" onclick="resetCurrentUserLogs()">Reset (1,000 PT &amp; Clear Logs)</button>
         </div>
       </div>
 
@@ -1271,7 +1321,7 @@
 
   <script>
     const FIREBASE_DB_URL = "https://aaapay-pt-default-rtdb.firebaseio.com";
-    const DB_KEY = "aaapay_accounts_db_v1";
+    const DB_KEY = "aaapay_accounts_gmail_v1";
     const TX_LOCAL_KEY = "aaapay_tx_records_v1";
     const INITIAL_POINTS = 1000;
     const SEND_FEE_RATE = 50 / 100000;
@@ -1287,7 +1337,7 @@
     let activePage = "send";
     let activeQrTab = "my";
     let authTab = "login";
-    let currentPhone = null;
+    let currentGmail = null;
     let isRegistering = false;
     let isSendingPt = false;
     let lookupTimer = null;
@@ -1296,23 +1346,22 @@
     let qrStream = null;
     let qrScanRaf = null;
     let torchEnabled = false;
-    let pendingSendPhone = null;
+    let pendingSendGmail = null;
 
     // Face scan state
     let faceStream = null;
     let faceScannedDataUrl = "";
     let faceScannedVerified = false;
-    let pendingKycAction = null; // optional callback after KYC/Face scan succeeds
+    let pendingKycAction = null;
 
     const textDict = {
       mm: {
         tabLogin: "Login",
         tabRegister: "အကောင့်ဖွင့်ရန်",
-        loginPhonePh: "ဖုန်းနံပါတ်",
-        loginPinPh: "PIN / Password (စကားဝှက်)",
+        loginGmailPh: "Gmail (ဥပမာ user@gmail.com)",
+        loginSecretPh: "PIN / Password",
         loginBtn: "Login ဝင်မည်",
         regNamePh: "အမည်",
-        regPhonePh: "ဖုန်းနံပါတ်",
         regGmailPh: "Gmail (KYC Level 1)",
         regPinPh: "PIN (၄-၆ လုံး)",
         regPasswordPh: "Password (စကားဝှက်)",
@@ -1324,12 +1373,12 @@
         pointLabel: "Point လက်ကျန်",
         frozenBadge: "အကောင့် Freeze ဖြစ်နေပါသည်",
         errAccountFrozen: "ဤအကောင့်ကို Freeze လုပ်ထားသဖြင့် လုပ်ဆောင်၍ မရပါ။ Admin/Call Center သို့ ဆက်သွယ်ပါ။",
-        kycLv1Badge: "KYC Level 1 (၁၀ သိန်း/နေ့)",
-        kycLv2Badge: "KYC Level 2 Verified (၁၀၀ သိန်း/နေ့)",
+        kycLv1Badge: "KYC Level 1 • ၁၀ သိန်း/နေ့",
+        kycLv2Badge: "KYC Level 2 Verified • ၁၀၀ သိန်း/နေ့",
         dailyInLabel: "ယနေ့ အသွင်း (Daily In):",
         dailyOutLabel: "ယနေ့ အထုတ် (Daily Out):",
         kycUpgradeBtn: "KYC Level 2 တင်ရန် (မှတ်ပုံတင် + မျက်နှာစကန်)",
-        kycVerifiedBtn: "KYC Level 2 အချက်အလက် / မျက်နှာစကန် ပြန်စစ်ရန်",
+        kycVerifiedBtn: "KYC Level 2 / မျက်နှာစကန် ပြန်စစ်ရန်",
         kycTitle: "KYC Level 2 & မျက်နှာစကန်",
         kycHeading: "KYC Level 2 (မှတ်ပုံတင် + မျက်နှာစကန်)",
         kycDesc: "Level 1: Gmail + PIN + Password (တစ်ရက် အသွင်း ၁၀ သိန်း / အထုတ် ၁၀ သိန်း)<br>Level 2: မှတ်ပုံတင် + မျက်နှာစကန် (တစ်ရက် အသွင်း ၁၀၀ သိန်း / အထုတ် ၁၀၀ သိန်း)",
@@ -1366,20 +1415,20 @@
         qrTabMy: "ကျွန်ုပ်QR",
         qrTabScan: "ဖတ်",
         qrReceiveTitle: "PT လက်ခံရန် QR Code",
-        qrReceiveSub: "ပေးပို့သူမှ ဤ QR Code ကို Scan ဖတ်၍ PT လွှဲနိုင်ပါသည်။",
-        qrCopyPhoneBtn: "ဖုန်းနံပါတ် Copy",
+        qrReceiveSub: "ပေးပို့သူမှ ဤ QR Code ကို Scan ဖတ်၍ Gmail ဖြင့် PT လွှဲနိုင်ပါသည်။",
+        qrCopyGmailBtn: "Gmail Copy",
         qrSaveImgBtn: "QR သိမ်းမည်",
-        qrCopiedMsg: "ဖုန်းနံပါတ် ကူးယူပြီးပါပြီ။",
+        qrCopiedMsg: "Gmail ကူးယူပြီးပါပြီ။",
         qrScanTitle: "QR ဖတ်ပါ",
         qrScanSub: "QR ကုဒ်ကို ဘောင်အတွင်း ချိန်ပါ",
         qrTorchBtn: "မီး",
         qrGalleryBtn: "ဓာတ်ပုံ",
         qrRestartCamBtn: "Camera ပြန်ဖွင့်",
-        qrManualPhonePh: "ဖုန်းနံပါတ်ထည့်ပါ",
-        qrUsePhoneBtn: "PTလွှဲ",
+        qrManualGmailPh: "Gmail ထည့်ပါ",
+        qrUseGmailBtn: "PTလွှဲ",
         qrStartingCam: "ကင်မရာ ဖွင့်နေပါသည်...",
         qrCamReady: "QR Code ကို ဘောင်အတွင်း ချိန်ထားပါ။",
-        qrCamError: "ကင်မရာ ဖွင့်မရပါ။ ဓာတ်ပုံရွေးပါ သို့မဟုတ် ဖုန်းနံပါတ် ထည့်ပါ။",
+        qrCamError: "ကင်မရာ ဖွင့်မရပါ။ ဓာတ်ပုံရွေးပါ သို့မဟုတ် Gmail ထည့်ပါ။",
         qrDetectedPrefix: "QR ဖတ်ရရှိပါပြီ: ",
         qrNoCodeInImg: "ဓာတ်ပုံထဲတွင် QR Code ရှာမတွေ့ပါ။",
         adminTxTitle: "၁။ လုပ်ငန်းစဉ်နံပါတ် စစ်ဆေးရန်",
@@ -1398,7 +1447,8 @@
         adTitle: "ကြော်ညာ / Partner စာရင်း",
         backBtn: "← ပြန်သွားရန်",
         namePh: "အမည်",
-        phonePh: "ဖုန်းနံပါတ်",
+        targetGmailPh: "လက်ခံသူ Gmail (ဥပမာ user@gmail.com)",
+        topupPhonePh: "ဘေဖြည့်မည့် ဖုန်းနံပါတ်",
         amountPh: "PT ပမာဏ",
         notePh: "မှတ်တမ်း",
         p2pUserPh: "ရောင်းသူ/ဝယ်သူ အမည်",
@@ -1410,31 +1460,29 @@
         shopSubmit: "Shop PT ဖြင့် ငွေရှင်းမည်",
         pageHistoryPrefix: "မှတ်တမ်း - ",
         emptyLog: "ဤစာမျက်နှာတွင် မှတ်တမ်း မရှိသေးပါ။",
-        phoneLabel: "ဖုန်း",
+        gmailLabel: "Gmail",
         txIdLabel: "လုပ်ငန်းစဉ်အမှတ်",
         feeLabel: "ဝန်ဆောင်ခ",
         totalDeductLabel: "စုစုပေါင်း နုတ်ယူမည်",
         noteLabel: "မှတ်တမ်း",
-        errAuthFill: "ဖုန်းနံပါတ်နှင့် PIN / Password ကို ထည့်ပါ။",
-        errRegFill: "အမည်၊ ဖုန်းနံပါတ်၊ Gmail၊ PIN နှင့် Password ထည့်ပါ။",
-        errPhoneInvalid: "မှန်ကန်သော ဖုန်းနံပါတ် ထည့်ပါ။",
-        errPhoneExists: "ဤဖုန်းနံပါတ်ဖြင့် အကောင့်ဖွင့်ပြီးသား ဖြစ်ပါသည်။ နောက်ထပ် အကောင့်ဖွင့်၍ မရပါ။",
-        errLoginFail: "ဖုန်းနံပါတ် သို့မဟုတ် PIN / Password မှားနေပါသည်။",
+        errAuthFill: "Gmail နှင့် PIN / Password ကို ထည့်ပါ။",
+        errRegFill: "အမည်၊ Gmail၊ PIN နှင့် Password ထည့်ပါ။",
+        errGmailExists: "ဤ Gmail ဖြင့် အကောင့်ဖွင့်ပြီးသား ဖြစ်ပါသည်။ နောက်ထပ် အကောင့်ဖွင့်၍ မရပါ။",
+        errLoginFail: "Gmail သို့မဟုတ် PIN / Password မှားနေပါသည်။",
         errFill: "လိုအပ်သော အချက်အလက်နှင့် PT ပမာဏကို ထည့်ပါ။",
         errLowPoint: "PT ပမာဏ မလုံလောက်ပါ။ (ဝန်ဆောင်ခ အပါအဝင် စစ်ဆေးပါ)",
-        errRecipientNotFound: "လက်ခံသူ ဖုန်းနံပါတ် အကောင့် မတွေ့ပါ။",
         errSelfTransfer: "မိမိအကောင့်ကိုယ်တိုင်သို့ PT လွှဲ၍ မရပါ။",
         errPin6Invalid: "၆ လုံး Password ကို ဂဏန်း ၆ လုံး မှန်ကန်စွာ ထည့်ပါ။",
         lookupSearching: "လက်ခံသူ အကောင့် ရှာနေပါသည်...",
         lookupFoundPrefix: "လက်ခံသူ အမည်: ",
-        lookupNotFound: "ဤဖုန်းနံပါတ်ဖြင့် အကောင့် မရှိသေးပါ • ၆ လုံး Password ခံ၍ လွှဲနိုင်ပါသည်။",
-        lookupSelf: "မိမိ ဖုန်းနံပါတ် ဖြစ်နေပါသည်။",
+        lookupNotFound: "ဤ Gmail ဖြင့် အကောင့် မရှိသေးပါ • ၆ လုံး Password ခံ၍ လွှဲနိုင်ပါသည်။",
+        lookupSelf: "မိမိ Gmail ဖြစ်နေပါသည်။",
         sendingLoading: "PT လွှဲနေပါသည်...",
         sendSuccess: "PT လွှဲခြင်း အောင်မြင်ပါသည်။",
         voucherSentTitle: "၆ လုံး Password ခံ၍ လွှဲပြီးပါပြီ (Pending Voucher)",
         voucherPinLabel: "၆ လုံး Password",
         claimTitle: "လုပ်ငန်းစဉ်နံပါတ် + ၆ လုံး Password ဖြင့် PT ပေါင်းထည့်ရန်",
-        claimSub: "အကောင့်မရှိစဉ် ၆ လုံး Password ခံပြီး လွှဲထားသော လုပ်ငန်းစဉ်နံပါတ်နှင့် Password ကို ထည့်ပြီး လက်ကျန်ပေါင်းပါ။",
+        claimSub: "၆ လုံး Password ခံပြီး လွှဲထားသော လုပ်ငန်းစဉ်နံပါတ်နှင့် Password ကို ထည့်ပြီး လက်ကျန်ပေါင်းပါ။",
         claimTxPh: "လုပ်ငန်းစဉ်နံပါတ် (၁၀ လုံး)",
         claimPinPh: "၆ လုံး Password",
         claimBtn: "လုပ်ငန်းစဉ်နံပါတ်နှင့် Password ထည့်ပြီး PT ပေါင်းမည်",
@@ -1445,8 +1493,8 @@
         claimSuccessPrefix: "PT ပေါင်းထည့်ပြီးပါပြီ: +",
         savedMsg: "မှတ်တမ်း သိမ်းပြီးပါပြီ။",
         resetMsg: "မူလ 1,000 PT နှင့် မှတ်တမ်းများ ပြန်သတ်မှတ်ပြီးပါပြီ။",
-        adminAccNotFound: "ဤဖုန်းနံပါတ်ဖြင့် အကောင့် မတွေ့ပါ။",
-        adminSelectAccFirst: "အရင်ဆုံး ဖုန်းနံပါတ်ထည့်ပြီး အကောင့်ရှာပါ။",
+        adminAccNotFound: "ဤ Gmail ဖြင့် အကောင့် မတွေ့ပါ။",
+        adminSelectAccFirst: "အရင်ဆုံး Gmail ထည့်ပြီး အကောင့်ရှာပါ။",
         adminFrozenOk: "အကောင့်ကို Freeze (ပိတ်) လိုက်ပါပြီ။",
         adminUnfrozenOk: "အကောင့်ကို Unfreeze (ပြန်ဖွင့်) လိုက်ပါပြီ။",
         adminPtsOk: "လက်ကျန် PT ကို ချိန်ညှိပြီးပါပြီ။"
@@ -1454,11 +1502,10 @@
       en: {
         tabLogin: "Login",
         tabRegister: "Register",
-        loginPhonePh: "Phone Number",
-        loginPinPh: "PIN / Password",
+        loginGmailPh: "Gmail (e.g. user@gmail.com)",
+        loginSecretPh: "PIN / Password",
         loginBtn: "Login",
         regNamePh: "Full Name",
-        regPhonePh: "Phone Number",
         regGmailPh: "Gmail (KYC Level 1)",
         regPinPh: "PIN (4-6 digits)",
         regPasswordPh: "Password",
@@ -1470,8 +1517,8 @@
         pointLabel: "Point Balance",
         frozenBadge: "Account Frozen",
         errAccountFrozen: "This account is frozen. Please contact Admin / Call Center.",
-        kycLv1Badge: "KYC Level 1 (1M/day)",
-        kycLv2Badge: "KYC Level 2 Verified (10M/day)",
+        kycLv1Badge: "KYC Level 1 • 1M/day",
+        kycLv2Badge: "KYC Level 2 Verified • 10M/day",
         dailyInLabel: "Daily In Today:",
         dailyOutLabel: "Daily Out Today:",
         kycUpgradeBtn: "Upgrade to KYC Level 2 (NRC + Face Scan)",
@@ -1512,20 +1559,20 @@
         qrTabMy: "My QR",
         qrTabScan: "Scan",
         qrReceiveTitle: "Receive PT QR Code",
-        qrReceiveSub: "Scan this QR code to send PT to this account.",
-        qrCopyPhoneBtn: "Copy Phone",
+        qrReceiveSub: "Scan this QR code to send PT via Gmail to this account.",
+        qrCopyGmailBtn: "Copy Gmail",
         qrSaveImgBtn: "Save QR",
-        qrCopiedMsg: "Phone number copied.",
+        qrCopiedMsg: "Gmail copied.",
         qrScanTitle: "Scan QR",
         qrScanSub: "Align QR code inside the frame",
         qrTorchBtn: "Torch",
         qrGalleryBtn: "Photo",
         qrRestartCamBtn: "Restart Camera",
-        qrManualPhonePh: "Enter phone number",
-        qrUsePhoneBtn: "Send PT",
+        qrManualGmailPh: "Enter Gmail",
+        qrUseGmailBtn: "Send PT",
         qrStartingCam: "Starting camera...",
         qrCamReady: "Align QR code inside the frame.",
-        qrCamError: "Camera unavailable. Choose a photo or enter phone number.",
+        qrCamError: "Camera unavailable. Choose a photo or enter Gmail.",
         qrDetectedPrefix: "QR detected: ",
         qrNoCodeInImg: "No QR code found in the selected photo.",
         adminTxTitle: "1. Check Transaction ID",
@@ -1544,7 +1591,8 @@
         adTitle: "Ads / Partners",
         backBtn: "← Back",
         namePh: "Name",
-        phonePh: "Phone Number",
+        targetGmailPh: "Recipient Gmail (e.g. user@gmail.com)",
+        topupPhonePh: "Mobile Number for Top-up",
         amountPh: "PT Amount",
         notePh: "Note",
         p2pUserPh: "Counterparty Name",
@@ -1556,25 +1604,23 @@
         shopSubmit: "Pay Shop with PT",
         pageHistoryPrefix: "History - ",
         emptyLog: "No history in this page yet.",
-        phoneLabel: "Phone",
+        gmailLabel: "Gmail",
         txIdLabel: "Transaction ID",
         feeLabel: "Service Fee",
         totalDeductLabel: "Total Deduction",
         noteLabel: "Note",
-        errAuthFill: "Please enter phone number and PIN / Password.",
-        errRegFill: "Please enter name, phone number, Gmail, PIN, and Password.",
-        errPhoneInvalid: "Please enter a valid phone number.",
-        errPhoneExists: "An account with this phone number already exists. Multiple accounts are not allowed.",
-        errLoginFail: "Invalid phone number or PIN / Password.",
+        errAuthFill: "Please enter Gmail and PIN / Password.",
+        errRegFill: "Please enter name, Gmail, PIN, and Password.",
+        errGmailExists: "An account with this Gmail already exists. Multiple accounts are not allowed.",
+        errLoginFail: "Invalid Gmail or PIN / Password.",
         errFill: "Please fill required details and PT amount.",
         errLowPoint: "Insufficient PT balance (including service fee).",
-        errRecipientNotFound: "Recipient account not found.",
         errSelfTransfer: "Cannot send PT to your own account.",
         errPin6Invalid: "Please enter a valid 6-digit Password.",
         lookupSearching: "Looking up recipient...",
         lookupFoundPrefix: "Recipient Name: ",
         lookupNotFound: "Not registered yet • Send with a 6-digit Password.",
-        lookupSelf: "This is your own phone number.",
+        lookupSelf: "This is your own Gmail.",
         sendingLoading: "Sending PT...",
         sendSuccess: "PT transfer succeeded.",
         voucherSentTitle: "Sent with 6-Digit Password (Pending Voucher)",
@@ -1591,13 +1637,25 @@
         claimSuccessPrefix: "PT credited to balance: +",
         savedMsg: "Record saved.",
         resetMsg: "Reset to 1,000 PT and cleared history.",
-        adminAccNotFound: "Account not found for this phone number.",
-        adminSelectAccFirst: "Please search an account first.",
+        adminAccNotFound: "Account not found for this Gmail.",
+        adminSelectAccFirst: "Please search a Gmail first.",
         adminFrozenOk: "Account has been frozen.",
         adminUnfrozenOk: "Account has been unfrozen.",
         adminPtsOk: "Account PT balance updated."
       }
     };
+
+    function normalizeGmail(email) {
+      return String(email || "").trim().toLowerCase();
+    }
+
+    function isValidGmail(email) {
+      return /^[^\s@]+@gmail\.com$/i.test(normalizeGmail(email));
+    }
+
+    function sanitizeGmailKey(email) {
+      return normalizeGmail(email).replace(/[^a-z0-9]/g, "_");
+    }
 
     function getTodayKey() {
       const now = new Date();
@@ -1629,11 +1687,11 @@
         usage.outAmt = Number((usage.outAmt + amt).toFixed(2));
       }
       user.dailyUsage = usage;
-      const norm = normalizePhone(user.phone);
-      if (norm) {
-        db.users[norm] = user;
+      const gKey = normalizeGmail(user.gmail);
+      if (gKey) {
+        db.users[gKey] = user;
         try {
-          await fbPut(`users/${sanitizePhoneKey(norm)}`, user);
+          await fbPut(`users/${sanitizeGmailKey(gKey)}`, user);
         } catch (e) {}
       }
       saveDB();
@@ -1874,17 +1932,15 @@
         return;
       }
 
-      const norm = normalizePhone(user.phone);
-      const key = sanitizePhoneKey(norm);
-
+      const gKey = normalizeGmail(user.gmail);
       user.kycLevel = 2;
       user.nrcNumber = nrc;
       user.faceVerified = true;
       user.kycVerifiedAt = nowTime();
 
-      db.users[norm] = user;
+      db.users[gKey] = user;
       try {
-        await fbPut(`users/${key}`, user);
+        await fbPut(`users/${sanitizeGmailKey(gKey)}`, user);
       } catch (e) {}
 
       saveDB();
@@ -1903,9 +1959,9 @@
 
     function getQrPayload() {
       const user = getCurrentUser();
-      const phone = normalizePhone(user ? user.phone : currentPhone || "");
+      const gmail = normalizeGmail(user ? user.gmail : currentGmail || "");
       const name = user ? user.name : "";
-      return JSON.stringify({ app: "AAApay", phone: phone, name: name });
+      return JSON.stringify({ app: "AAApay", gmail: gmail, name: name });
     }
 
     function drawFallbackQrCanvas(container, text) {
@@ -1963,31 +2019,31 @@
       document.getElementById("qr-tab-scan").innerText = t.qrTabScan;
       document.getElementById("qr-receive-title").innerText = t.qrReceiveTitle;
       document.getElementById("qr-receive-sub").innerText = t.qrReceiveSub;
-      document.getElementById("qr-copy-phone-btn").innerText = t.qrCopyPhoneBtn;
+      document.getElementById("qr-copy-gmail-btn").innerText = t.qrCopyGmailBtn;
       document.getElementById("qr-save-img-btn").innerText = t.qrSaveImgBtn;
       document.getElementById("qr-scan-title").innerText = t.qrScanTitle;
       document.getElementById("qr-scan-sub").innerText = t.qrScanSub;
       document.getElementById("qr-torch-btn").innerText = t.qrTorchBtn;
       document.getElementById("qr-gallery-btn").innerText = t.qrGalleryBtn;
       document.getElementById("qr-restart-cam-btn").innerText = t.qrRestartCamBtn;
-      document.getElementById("qr-manual-phone").placeholder = t.qrManualPhonePh;
-      document.getElementById("qr-use-phone-btn").innerText = t.qrUsePhoneBtn;
+      document.getElementById("qr-manual-gmail").placeholder = t.qrManualGmailPh;
+      document.getElementById("qr-use-gmail-btn").innerText = t.qrUseGmailBtn;
     }
 
     function renderReceiveQr() {
       const user = getCurrentUser();
       if (!user) return;
       applyQrLabels();
-      const phone = normalizePhone(user.phone);
+      const gmail = normalizeGmail(user.gmail);
       const payload = getQrPayload();
 
       document.getElementById("qr-account-name").innerText = user.name || "";
-      document.getElementById("qr-account-phone").innerText = phone;
+      document.getElementById("qr-account-gmail").innerText = gmail;
 
       const frame = document.getElementById("qr-frame");
       frame.innerHTML = "";
       const img = document.createElement("img");
-      img.alt = "AAApay QR Code";
+      img.alt = "AAApay Gmail QR Code";
       img.crossOrigin = "anonymous";
       img.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(payload)}`;
       img.onerror = function() {
@@ -2012,32 +2068,32 @@
       }
     }
 
-    function extractPhoneFromQrText(rawText) {
+    function extractGmailFromQrText(rawText) {
       if (!rawText) return "";
       const trimmed = String(rawText).trim();
       try {
         const parsed = JSON.parse(trimmed);
-        if (parsed && parsed.phone) {
-          return normalizePhone(parsed.phone);
+        if (parsed && parsed.gmail) {
+          return normalizeGmail(parsed.gmail);
         }
       } catch (e) {}
-      const match = trimmed.match(/(?:\+?959|09)\d{6,10}/);
+      const match = trimmed.match(/[a-zA-Z0-9._%+-]+@gmail\.com/i);
       if (match) {
-        return normalizePhone(match[0]);
+        return normalizeGmail(match[0]);
       }
-      return normalizePhone(trimmed);
+      return normalizeGmail(trimmed);
     }
 
-    function useScannedPhoneForSend(rawVal) {
+    function useScannedGmailForSend(rawVal) {
       const t = textDict[lang];
-      const phoneNorm = extractPhoneFromQrText(rawVal);
-      if (!phoneNorm || phoneNorm.length < 7) {
+      const emailNorm = extractGmailFromQrText(rawVal);
+      if (!emailNorm || !emailNorm.includes("@")) {
         document.getElementById("qr-scan-status").style.color = "#dc2626";
-        document.getElementById("qr-scan-status").innerText = t.errPhoneInvalid;
+        document.getElementById("qr-scan-status").innerText = t.errGmailInvalid;
         return;
       }
       stopQrCamera();
-      pendingSendPhone = phoneNorm;
+      pendingSendGmail = emailNorm;
       openPage("send");
     }
 
@@ -2057,11 +2113,11 @@
         });
         if (code && code.data) {
           const t = textDict[lang];
-          const detectedPhone = extractPhoneFromQrText(code.data);
+          const detectedGmail = extractGmailFromQrText(code.data);
           document.getElementById("qr-scan-status").style.color = "#2563eb";
-          document.getElementById("qr-scan-status").innerText = t.qrDetectedPrefix + (detectedPhone || code.data);
-          if (detectedPhone && detectedPhone.length >= 7) {
-            useScannedPhoneForSend(detectedPhone);
+          document.getElementById("qr-scan-status").innerText = t.qrDetectedPrefix + (detectedGmail || code.data);
+          if (detectedGmail && detectedGmail.includes("@")) {
+            useScannedGmailForSend(detectedGmail);
             return;
           }
         }
@@ -2134,11 +2190,11 @@
               inversionAttempts: "attemptBoth"
             });
             if (code && code.data) {
-              const detectedPhone = extractPhoneFromQrText(code.data);
+              const detectedGmail = extractGmailFromQrText(code.data);
               statusEl.style.color = "#2563eb";
-              statusEl.innerText = t.qrDetectedPrefix + (detectedPhone || code.data);
-              if (detectedPhone && detectedPhone.length >= 7) {
-                useScannedPhoneForSend(detectedPhone);
+              statusEl.innerText = t.qrDetectedPrefix + (detectedGmail || code.data);
+              if (detectedGmail && detectedGmail.includes("@")) {
+                useScannedGmailForSend(detectedGmail);
               }
               return;
             }
@@ -2167,28 +2223,28 @@
       }
     }
 
-    function copyReceivePhone() {
+    function copyReceiveGmail() {
       const user = getCurrentUser();
       if (!user) return;
       const t = textDict[lang];
-      const phone = normalizePhone(user.phone);
+      const gmail = normalizeGmail(user.gmail);
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(phone).catch(() => {});
+        navigator.clipboard.writeText(gmail).catch(() => {});
       }
-      showPageMsg(`${t.qrCopiedMsg} (${phone})`, "#2563eb");
+      showPageMsg(`${t.qrCopiedMsg} (${gmail})`, "#2563eb");
     }
 
     function downloadReceiveQr() {
       const user = getCurrentUser();
       if (!user) return;
-      const phone = normalizePhone(user.phone);
+      const safeName = sanitizeGmailKey(user.gmail);
       const frame = document.getElementById("qr-frame");
       const canvas = frame.querySelector("canvas");
       const img = frame.querySelector("img");
 
       if (canvas) {
         const link = document.createElement("a");
-        link.download = `AAApay-QR-${phone}.png`;
+        link.download = `AAApay-QR-${safeName}.png`;
         link.href = canvas.toDataURL("image/png");
         link.click();
         return;
@@ -2196,7 +2252,7 @@
 
       if (img && img.src) {
         const link = document.createElement("a");
-        link.download = `AAApay-QR-${phone}.png`;
+        link.download = `AAApay-QR-${safeName}.png`;
         link.href = img.src;
         link.target = "_blank";
         link.click();
@@ -2299,30 +2355,30 @@
       }
 
       const timeStr = nowTime();
-      const userNorm = normalizePhone(user.phone);
+      const userGmail = normalizeGmail(user.gmail);
 
       user.points = Number((Number(user.points ?? 0) + creditPts).toFixed(2));
       user.logs.unshift({
         category: "withdraw",
         txId: voucher.txId,
-        title: `${t.receive} (Voucher) • ${voucher.senderName || voucher.senderPhone}`,
-        phone: voucher.senderPhone || "",
+        title: `${t.receive} (Voucher) • ${voucher.senderName || voucher.senderGmail}`,
+        gmail: voucher.senderGmail || "",
         amountText: `+${formatPt(creditPts)} PT`,
         isPlus: true,
-        note: `Claimed with 6-digit PIN (${voucher.targetPhone || userNorm})`,
+        note: `Claimed with 6-digit PIN (${voucher.targetGmail || userGmail})`,
         time: timeStr
       });
 
       voucher.claimed = true;
-      voucher.claimedByPhone = userNorm;
+      voucher.claimedByGmail = userGmail;
       voucher.claimedByName = user.name;
       voucher.claimedAt = timeStr;
 
-      db.users[userNorm] = user;
+      db.users[userGmail] = user;
       saveLocalTxRecord(voucher);
 
       try {
-        await fbPut(`users/${sanitizePhoneKey(userNorm)}`, user);
+        await fbPut(`users/${sanitizeGmailKey(userGmail)}`, user);
         await fbPut(`vouchers/${voucher.txId}`, voucher);
         await fbPut(`transactions/${voucher.txId}`, voucher);
       } catch (e) {}
@@ -2364,8 +2420,8 @@
         return;
       }
 
-      const senderStr = tx.senderName ? `${tx.senderName} (${tx.senderPhone || "-"})` : (tx.senderPhone || "-");
-      const recipientStr = tx.recipientName ? `${tx.recipientName} (${tx.recipientPhone || "-"})` : (tx.recipientPhone || "-");
+      const senderStr = tx.senderName ? `${tx.senderName} (${tx.senderGmail || "-"})` : (tx.senderGmail || "-");
+      const recipientStr = tx.recipientName ? `${tx.recipientName} (${tx.recipientGmail || "-"})` : (tx.recipientGmail || "-");
 
       resBox.innerHTML = `
         <div class="tx-res-row">
@@ -2426,10 +2482,6 @@
           <span class="tx-res-val">${u.name}</span>
         </div>
         <div class="tx-res-row">
-          <span class="tx-res-label">Phone:</span>
-          <span class="tx-res-val">${u.phone}</span>
-        </div>
-        <div class="tx-res-row">
           <span class="tx-res-label">Gmail:</span>
           <span class="tx-res-val">${u.gmail || "-"}</span>
         </div>
@@ -2450,30 +2502,30 @@
 
     async function adminFindAccount() {
       const t = textDict[lang];
-      const rawPhone = document.getElementById("admin-target-phone").value.trim();
-      const phoneNorm = normalizePhone(rawPhone);
-      if (!phoneNorm) {
-        showPageMsg(t.errPhoneInvalid, "#dc2626");
+      const rawGmail = document.getElementById("admin-target-gmail").value.trim();
+      const emailNorm = normalizeGmail(rawGmail);
+      if (!emailNorm || !emailNorm.includes("@")) {
+        showPageMsg(t.errGmailInvalid, "#dc2626");
         return;
       }
 
       let found = null;
-      const key = sanitizePhoneKey(phoneNorm);
+      const key = sanitizeGmailKey(emailNorm);
       try {
         const cloudU = await fbGet(`users/${key}`);
         if (cloudU) {
-          cloudU.phone = normalizePhone(cloudU.phone || phoneNorm);
+          cloudU.gmail = normalizeGmail(cloudU.gmail || emailNorm);
           cloudU.points = Number(cloudU.points ?? INITIAL_POINTS);
           cloudU.logs = Array.isArray(cloudU.logs) ? cloudU.logs : [];
           cloudU.frozen = Boolean(cloudU.frozen);
           found = cloudU;
-          db.users[phoneNorm] = found;
+          db.users[emailNorm] = found;
           saveDB();
         }
       } catch (e) {}
 
-      if (!found && db.users[phoneNorm]) {
-        found = db.users[phoneNorm];
+      if (!found && db.users[emailNorm]) {
+        found = db.users[emailNorm];
       }
 
       if (!found) {
@@ -2495,8 +2547,8 @@
         showPageMsg(t.adminSelectAccFirst, "#dc2626");
         return;
       }
-      const norm = normalizePhone(adminLoadedUser.phone);
-      const key = sanitizePhoneKey(norm);
+      const norm = normalizeGmail(adminLoadedUser.gmail);
+      const key = sanitizeGmailKey(norm);
       adminLoadedUser.frozen = Boolean(shouldFreeze);
       db.users[norm] = adminLoadedUser;
 
@@ -2522,8 +2574,8 @@
         return;
       }
 
-      const norm = normalizePhone(adminLoadedUser.phone);
-      const key = sanitizePhoneKey(norm);
+      const norm = normalizeGmail(adminLoadedUser.gmail);
+      const key = sanitizeGmailKey(norm);
       adminLoadedUser.points = Number(newPts.toFixed(2));
       db.users[norm] = adminLoadedUser;
 
@@ -2581,21 +2633,6 @@
         </div>
         ${scanNote}
       `;
-    }
-
-    function normalizePhone(phone) {
-      let digits = String(phone || "").replace(/\D/g, "");
-      if (digits.startsWith("959") && digits.length >= 10) {
-        digits = "0" + digits.slice(2);
-      } else if (digits.startsWith("9") && digits.length === 9) {
-        digits = "0" + digits;
-      }
-      return digits;
-    }
-
-    function sanitizePhoneKey(phone) {
-      const norm = normalizePhone(phone);
-      return norm || String(phone || "").trim().replace(/[^0-9A-Za-z_-]/g, "_");
     }
 
     async function fbGet(path) {
@@ -2657,43 +2694,43 @@
         const parsed = JSON.parse(raw);
         return {
           users: parsed.users || {},
-          loggedInPhone: parsed.loggedInPhone || null,
+          loggedInGmail: parsed.loggedInGmail || null,
           lang: parsed.lang === "en" ? "en" : "mm"
         };
       }
-      return { users: {}, loggedInPhone: null, lang: "mm" };
+      return { users: {}, loggedInGmail: null, lang: "mm" };
     }
 
     let db = loadDB();
     lang = db.lang;
-    currentPhone = db.loggedInPhone;
+    currentGmail = db.loggedInGmail;
 
     function saveDB() {
       db.lang = lang;
-      db.loggedInPhone = currentPhone;
+      db.loggedInGmail = currentGmail;
       localStorage.setItem(DB_KEY, JSON.stringify(db));
     }
 
     function getCurrentUser() {
-      if (!currentPhone) return null;
-      const norm = normalizePhone(currentPhone);
-      return db.users[norm] || db.users[currentPhone] || null;
+      if (!currentGmail) return null;
+      const norm = normalizeGmail(currentGmail);
+      return db.users[norm] || db.users[currentGmail] || null;
     }
 
     async function refreshCurrentUserFromCloud() {
-      if (!currentPhone) return;
-      const norm = normalizePhone(currentPhone);
-      const key = sanitizePhoneKey(norm);
+      if (!currentGmail) return;
+      const norm = normalizeGmail(currentGmail);
+      const key = sanitizeGmailKey(norm);
       try {
         const cloudUser = await fbGet(`users/${key}`);
         if (cloudUser) {
           cloudUser.logs = Array.isArray(cloudUser.logs) ? cloudUser.logs : [];
           cloudUser.points = Number(cloudUser.points ?? INITIAL_POINTS);
-          cloudUser.phone = normalizePhone(cloudUser.phone || norm);
+          cloudUser.gmail = normalizeGmail(cloudUser.gmail || norm);
           cloudUser.frozen = Boolean(cloudUser.frozen);
           cloudUser.kycLevel = Number(cloudUser.kycLevel) === 2 ? 2 : 1;
           db.users[norm] = cloudUser;
-          currentPhone = norm;
+          currentGmail = norm;
           saveDB();
           renderHome();
           if (activePage === "receive" && document.getElementById("subpage-overlay").style.display === "block" && activeQrTab === "my") {
@@ -2724,12 +2761,11 @@
 
       document.getElementById("tab-login").innerText = t.tabLogin;
       document.getElementById("tab-register").innerText = t.tabRegister;
-      document.getElementById("login-phone").placeholder = t.loginPhonePh;
-      document.getElementById("login-pin").placeholder = t.loginPinPh;
+      document.getElementById("login-gmail").placeholder = t.loginGmailPh;
+      document.getElementById("login-secret").placeholder = t.loginSecretPh;
       document.getElementById("login-submit-btn").innerText = t.loginBtn;
 
       document.getElementById("reg-name").placeholder = t.regNamePh;
-      document.getElementById("reg-phone").placeholder = t.regPhonePh;
       document.getElementById("reg-gmail").placeholder = t.regGmailPh;
       document.getElementById("reg-pin").placeholder = t.regPinPh;
       document.getElementById("reg-password").placeholder = t.regPasswordPh;
@@ -2752,6 +2788,7 @@
       document.getElementById("admin-tx-title").innerText = t.adminTxTitle;
       document.getElementById("admin-acc-title").innerText = t.adminAccTitle;
       document.getElementById("admin-reset-title").innerText = t.adminResetTitle;
+      document.getElementById("admin-target-gmail").placeholder = t.loginGmailPh;
       document.getElementById("tx-search-input").placeholder = t.txSearchPh;
       document.getElementById("tx-search-btn").innerText = t.txSearchBtn;
 
@@ -2759,7 +2796,8 @@
 
       document.getElementById("back-btn").innerText = t.backBtn;
       document.getElementById("person-name").placeholder = t.namePh;
-      document.getElementById("phone-num").placeholder = t.phonePh;
+      document.getElementById("target-gmail").placeholder = t.targetGmailPh;
+      document.getElementById("topup-phone").placeholder = t.topupPhonePh;
       document.getElementById("amount-input").placeholder = t.amountPh;
       document.getElementById("note-input").placeholder = t.notePh;
 
@@ -2808,23 +2846,16 @@
       if (isRegistering) return;
       const t = textDict[lang];
       const name = document.getElementById("reg-name").value.trim();
-      const rawPhone = document.getElementById("reg-phone").value.trim();
-      const phone = normalizePhone(rawPhone);
-      const gmail = document.getElementById("reg-gmail").value.trim();
+      const gmail = normalizeGmail(document.getElementById("reg-gmail").value);
       const pin = document.getElementById("reg-pin").value.trim();
       const password = document.getElementById("reg-password").value.trim();
 
-      if (!name || !rawPhone || !gmail || !pin || !password) {
+      if (!name || !gmail || !pin || !password) {
         showAuthMsg(t.errRegFill, "#dc2626");
         return;
       }
 
-      if (!phone || phone.length < 7) {
-        showAuthMsg(t.errPhoneInvalid, "#dc2626");
-        return;
-      }
-
-      if (!/^[^\s@]+@gmail\.com$/i.test(gmail)) {
+      if (!isValidGmail(gmail)) {
         showAuthMsg(t.errGmailInvalid, "#dc2626");
         return;
       }
@@ -2837,7 +2868,7 @@
       showAuthMsg("", "#2563eb");
       setRegisterButtonLoading(true);
 
-      const key = sanitizePhoneKey(phone);
+      const key = sanitizeGmailKey(gmail);
       let existingCloud = null;
       try {
         existingCloud = await fbGet(`users/${key}`);
@@ -2847,15 +2878,14 @@
         return;
       }
 
-      if (existingCloud || db.users[phone]) {
+      if (existingCloud || db.users[gmail]) {
         setRegisterButtonLoading(false);
-        showAuthMsg(t.errPhoneExists, "#dc2626");
+        showAuthMsg(t.errGmailExists, "#dc2626");
         return;
       }
 
       const newUser = {
         name: name,
-        phone: phone,
         gmail: gmail,
         pin: pin,
         password: password,
@@ -2874,12 +2904,11 @@
         return;
       }
 
-      db.users[phone] = newUser;
-      currentPhone = phone;
+      db.users[gmail] = newUser;
+      currentGmail = gmail;
       saveDB();
 
       document.getElementById("reg-name").value = "";
-      document.getElementById("reg-phone").value = "";
       document.getElementById("reg-gmail").value = "";
       document.getElementById("reg-pin").value = "";
       document.getElementById("reg-password").value = "";
@@ -2890,32 +2919,31 @@
 
     async function doLogin() {
       const t = textDict[lang];
-      const rawPhone = document.getElementById("login-phone").value.trim();
-      const phone = normalizePhone(rawPhone);
-      const secret = document.getElementById("login-pin").value.trim();
+      const gmail = normalizeGmail(document.getElementById("login-gmail").value);
+      const secret = document.getElementById("login-secret").value.trim();
 
-      if (!rawPhone || !secret) {
+      if (!gmail || !secret) {
         showAuthMsg(t.errAuthFill, "#dc2626");
         return;
       }
 
-      const key = sanitizePhoneKey(phone);
+      const key = sanitizeGmailKey(gmail);
       let user = null;
       try {
         const cloudUser = await fbGet(`users/${key}`);
         if (cloudUser) {
           cloudUser.logs = Array.isArray(cloudUser.logs) ? cloudUser.logs : [];
           cloudUser.points = Number(cloudUser.points ?? INITIAL_POINTS);
-          cloudUser.phone = normalizePhone(cloudUser.phone || phone);
+          cloudUser.gmail = normalizeGmail(cloudUser.gmail || gmail);
           cloudUser.frozen = Boolean(cloudUser.frozen);
           cloudUser.kycLevel = Number(cloudUser.kycLevel) === 2 ? 2 : 1;
-          db.users[phone] = cloudUser;
+          db.users[gmail] = cloudUser;
           user = cloudUser;
         }
       } catch (e) {}
 
       if (!user) {
-        user = db.users[phone] || db.users[rawPhone];
+        user = db.users[gmail];
       }
 
       const validSecret = user && (user.pin === secret || (user.password && user.password === secret));
@@ -2924,17 +2952,17 @@
         return;
       }
 
-      currentPhone = phone || rawPhone;
+      currentGmail = gmail;
       saveDB();
-      document.getElementById("login-phone").value = "";
-      document.getElementById("login-pin").value = "";
+      document.getElementById("login-gmail").value = "";
+      document.getElementById("login-secret").value = "";
       document.getElementById("auth-msg").innerText = "";
       syncScreens();
     }
 
     function doLogout() {
       closePage();
-      currentPhone = null;
+      currentGmail = null;
       saveDB();
       syncScreens();
     }
@@ -2955,12 +2983,14 @@
     function resetStdFormFields() {
       resolvedRecipient = null;
       const nameInput = document.getElementById("person-name");
-      const phoneInput = document.getElementById("phone-num");
+      const gmailInput = document.getElementById("target-gmail");
+      const phoneInput = document.getElementById("topup-phone");
       const statusEl = document.getElementById("recipient-lookup-status");
       const feeBox = document.getElementById("send-fee-preview");
       const voucherBox = document.getElementById("voucher-pin-box");
       const voucherPinInput = document.getElementById("voucher-pin-input");
 
+      gmailInput.value = "";
       phoneInput.value = "";
       nameInput.value = "";
       document.getElementById("amount-input").value = "";
@@ -2972,24 +3002,33 @@
       voucherPinInput.value = "";
 
       if (activePage === "send") {
+        gmailInput.style.display = "block";
+        phoneInput.style.display = "none";
         nameInput.readOnly = false;
         nameInput.placeholder = lang === "mm" ? "လက်ခံသူ အမည် (မရှိသေးလျှင် ထည့်နိုင်သည်)" : "Recipient Name (Optional if unregistered)";
+      } else if (activePage === "topup") {
+        gmailInput.style.display = "none";
+        phoneInput.style.display = "block";
+        nameInput.readOnly = false;
+        nameInput.placeholder = textDict[lang].namePh;
       } else {
+        gmailInput.style.display = "block";
+        phoneInput.style.display = "none";
         nameInput.readOnly = false;
         nameInput.placeholder = textDict[lang].namePh;
       }
     }
 
-    async function lookupRecipientByPhone(phoneNorm) {
+    async function lookupRecipientByGmail(emailNorm) {
       const t = textDict[lang];
       const statusEl = document.getElementById("recipient-lookup-status");
       const nameInput = document.getElementById("person-name");
       const voucherBox = document.getElementById("voucher-pin-box");
       const voucherPinInput = document.getElementById("voucher-pin-input");
       const currentUser = getCurrentUser();
-      const senderNorm = currentUser ? normalizePhone(currentUser.phone) : "";
+      const senderGmail = currentUser ? normalizeGmail(currentUser.gmail) : "";
 
-      if (!phoneNorm || phoneNorm.length < 7) {
+      if (!emailNorm || !emailNorm.includes("@")) {
         resolvedRecipient = null;
         nameInput.value = "";
         statusEl.innerText = "";
@@ -2997,7 +3036,7 @@
         return;
       }
 
-      if (senderNorm && phoneNorm === senderNorm) {
+      if (senderGmail && emailNorm === senderGmail) {
         resolvedRecipient = null;
         nameInput.value = "";
         voucherBox.style.display = "none";
@@ -3009,22 +3048,22 @@
       statusEl.style.color = "#475569";
       statusEl.innerText = t.lookupSearching;
 
-      const targetKey = sanitizePhoneKey(phoneNorm);
+      const targetKey = sanitizeGmailKey(emailNorm);
       let found = null;
       try {
         const cloudUser = await fbGet(`users/${targetKey}`);
         if (cloudUser && cloudUser.name) {
           cloudUser.logs = Array.isArray(cloudUser.logs) ? cloudUser.logs : [];
           cloudUser.points = Number(cloudUser.points ?? 0);
-          cloudUser.phone = normalizePhone(cloudUser.phone || phoneNorm);
-          db.users[phoneNorm] = cloudUser;
+          cloudUser.gmail = normalizeGmail(cloudUser.gmail || emailNorm);
+          db.users[emailNorm] = cloudUser;
           found = cloudUser;
         }
       } catch (e) {
-        if (db.users[phoneNorm]) found = db.users[phoneNorm];
+        if (db.users[emailNorm]) found = db.users[emailNorm];
       }
 
-      if (normalizePhone(document.getElementById("phone-num").value) !== phoneNorm) {
+      if (normalizeGmail(document.getElementById("target-gmail").value) !== emailNorm) {
         return;
       }
 
@@ -3047,13 +3086,12 @@
       }
     }
 
-    function onRecipientPhoneInput() {
+    function onRecipientGmailInput() {
       if (activePage !== "send") return;
-      const rawPhone = document.getElementById("phone-num").value.trim();
-      const phoneNorm = normalizePhone(rawPhone);
+      const emailNorm = normalizeGmail(document.getElementById("target-gmail").value);
       clearTimeout(lookupTimer);
       lookupTimer = setTimeout(() => {
-        lookupRecipientByPhone(phoneNorm);
+        lookupRecipientByGmail(emailNorm);
       }, 300);
     }
 
@@ -3094,11 +3132,11 @@
         setSendButtonLoading(false);
         resetStdFormFields();
 
-        if (pageName === "send" && pendingSendPhone) {
-          const prefill = pendingSendPhone;
-          pendingSendPhone = null;
-          document.getElementById("phone-num").value = prefill;
-          lookupRecipientByPhone(prefill);
+        if (pageName === "send" && pendingSendGmail) {
+          const prefill = pendingSendGmail;
+          pendingSendGmail = null;
+          document.getElementById("target-gmail").value = prefill;
+          lookupRecipientByGmail(prefill);
         }
       } else if (pageName === "p2p") {
         document.getElementById("page-p2p-form").style.display = "block";
@@ -3154,19 +3192,19 @@
         return;
       }
 
-      const rawPhone = document.getElementById("phone-num").value.trim();
-      const phone = normalizePhone(rawPhone);
+      const targetEmail = normalizeGmail(document.getElementById("target-gmail").value);
+      const topupPhone = document.getElementById("topup-phone").value.trim();
       let name = document.getElementById("person-name").value.trim();
       const operator = document.getElementById("operator-select").value;
       const pts = Number(document.getElementById("amount-input").value);
       const note = document.getElementById("note-input").value.trim();
 
       if (activePage === "send") {
-        if (!phone || phone.length < 7 || !Number.isFinite(pts) || pts <= 0) {
+        if (!targetEmail || !targetEmail.includes("@") || !Number.isFinite(pts) || pts <= 0) {
           showPageMsg(t.errFill, "#dc2626");
           return;
         }
-      } else if (!name || !rawPhone || !Number.isFinite(pts) || pts <= 0) {
+      } else if (!name || !topupPhone || !Number.isFinite(pts) || pts <= 0) {
         showPageMsg(t.errFill, "#dc2626");
         return;
       }
@@ -3190,7 +3228,7 @@
         return;
       }
 
-      const senderNorm = normalizePhone(user.phone);
+      const senderGmail = normalizeGmail(user.gmail);
       const currentPts = Number(user.points ?? 0);
       const txId = generateTxId();
 
@@ -3203,28 +3241,28 @@
       const timeStr = nowTime();
 
       if (activePage === "send") {
-        if (phone === senderNorm) {
+        if (targetEmail === senderGmail) {
           setSendButtonLoading(false);
           showPageMsg(t.errSelfTransfer, "#dc2626");
           return;
         }
 
-        const targetKey = sanitizePhoneKey(phone);
+        const targetKey = sanitizeGmailKey(targetEmail);
         let recipient = null;
         try {
           const cloudRec = await fbGet(`users/${targetKey}`);
           if (cloudRec && cloudRec.name) {
             cloudRec.logs = Array.isArray(cloudRec.logs) ? cloudRec.logs : [];
             cloudRec.points = Number(cloudRec.points ?? 0);
-            cloudRec.phone = normalizePhone(cloudRec.phone || phone);
+            cloudRec.gmail = normalizeGmail(cloudRec.gmail || targetEmail);
             recipient = cloudRec;
           }
         } catch (e) {
-          if (db.users[phone] && db.users[phone].name) {
+          if (db.users[targetEmail] && db.users[targetEmail].name) {
             recipient = {
-              ...db.users[phone],
-              logs: Array.isArray(db.users[phone].logs) ? [...db.users[phone].logs] : [],
-              points: Number(db.users[phone].points ?? 0)
+              ...db.users[targetEmail],
+              logs: Array.isArray(db.users[targetEmail].logs) ? [...db.users[targetEmail].logs] : [],
+              points: Number(db.users[targetEmail].points ?? 0)
             };
           }
         }
@@ -3237,13 +3275,13 @@
             return;
           }
 
-          name = name || phone;
+          name = name || targetEmail;
           user.points = Number((currentPts - totalDeduct).toFixed(2));
           user.logs.unshift({
             category: "send",
             txId: txId,
             title: `${t.send} (PIN) • ${name}`,
-            phone: phone,
+            gmail: targetEmail,
             amountText: `-${formatPt(pts)} PT`,
             feeText: `${formatPt(fee)} PT`,
             isPlus: false,
@@ -3251,10 +3289,10 @@
             time: timeStr
           });
 
-          db.users[senderNorm] = user;
+          db.users[senderGmail] = user;
 
           try {
-            await fbPut(`users/${sanitizePhoneKey(senderNorm)}`, user);
+            await fbPut(`users/${sanitizeGmailKey(senderGmail)}`, user);
           } catch (e) {
             setSendButtonLoading(false);
             showPageMsg(`${t.errNetwork} (${e.name || "Error"}: ${e.message || e})`, "#dc2626");
@@ -3268,10 +3306,10 @@
             category: "send",
             typeLabel: `${t.send} (6-PIN Voucher)`,
             senderName: user.name,
-            senderPhone: senderNorm,
+            senderGmail: senderGmail,
             recipientName: name,
-            recipientPhone: phone,
-            targetPhone: phone,
+            recipientGmail: targetEmail,
+            targetGmail: targetEmail,
             amount: pts,
             fee: fee,
             totalDeduct: totalDeduct,
@@ -3283,7 +3321,7 @@
           receiptBox.style.display = "block";
           receiptBox.innerHTML = `
             <div style="font-size:13px; font-weight:800; color:#065f46; margin-bottom:6px;">${t.voucherSentTitle}</div>
-            <div class="tx-res-row"><span class="tx-res-label">${t.phoneLabel}:</span><span class="tx-res-val">${phone}</span></div>
+            <div class="tx-res-row"><span class="tx-res-label">${t.gmailLabel}:</span><span class="tx-res-val">${targetEmail}</span></div>
             <div class="tx-res-row"><span class="tx-res-label">${t.txIdLabel}:</span><span class="tx-res-val" style="color:#1d4ed8;">${txId}</span></div>
             <div class="tx-res-row"><span class="tx-res-label">${t.voucherPinLabel}:</span><span class="tx-res-val" style="color:#b45309; font-size:14px; letter-spacing:2px;">${pin6}</span></div>
             <div class="tx-res-row"><span class="tx-res-label">${t.txAmount}:</span><span class="tx-res-val">${formatPt(pts)} PT</span></div>
@@ -3299,7 +3337,7 @@
           return;
         }
 
-        name = recipient.name || name || phone;
+        name = recipient.name || name || targetEmail;
         document.getElementById("person-name").value = name;
 
         recipient.points = Number((Number(recipient.points ?? 0) + pts).toFixed(2));
@@ -3307,11 +3345,11 @@
           category: "receive",
           txId: txId,
           title: `${t.receive} • ${user.name}`,
-          phone: senderNorm,
+          gmail: senderGmail,
           amountText: `+${formatPt(pts)} PT`,
           feeText: "0 PT",
           isPlus: true,
-          note: note || `From ${senderNorm}`,
+          note: note || `From ${senderGmail}`,
           time: timeStr
         });
 
@@ -3320,7 +3358,7 @@
           category: "send",
           txId: txId,
           title: `${t.send} • ${name}`,
-          phone: phone,
+          gmail: targetEmail,
           amountText: `-${formatPt(pts)} PT`,
           feeText: `${formatPt(fee)} PT`,
           isPlus: false,
@@ -3328,12 +3366,12 @@
           time: timeStr
         });
 
-        db.users[phone] = recipient;
-        db.users[senderNorm] = user;
+        db.users[targetEmail] = recipient;
+        db.users[senderGmail] = user;
 
         try {
           await fbPut(`users/${targetKey}`, recipient);
-          await fbPut(`users/${sanitizePhoneKey(senderNorm)}`, user);
+          await fbPut(`users/${sanitizeGmailKey(senderGmail)}`, user);
         } catch (e) {
           setSendButtonLoading(false);
           showPageMsg(`${t.errNetwork} (${e.name || "Error"}: ${e.message || e})`, "#dc2626");
@@ -3345,9 +3383,9 @@
           category: "send",
           typeLabel: t.send,
           senderName: user.name,
-          senderPhone: senderNorm,
+          senderGmail: senderGmail,
           recipientName: name,
-          recipientPhone: phone,
+          recipientGmail: targetEmail,
           amount: pts,
           fee: fee,
           totalDeduct: totalDeduct,
@@ -3372,7 +3410,7 @@
         category: activePage,
         txId: txId,
         title: t[activePage] + (activePage === "topup" ? ` (${operator})` : "") + ` • ${name}`,
-        phone: phone || rawPhone,
+        gmail: topupPhone ? `${topupPhone} • ${senderGmail}` : senderGmail,
         amountText: (isPlus ? "+" : "-") + formatPt(pts) + " PT",
         isPlus: isPlus,
         note: note,
@@ -3380,17 +3418,17 @@
       });
 
       try {
-        await fbPut(`users/${sanitizePhoneKey(senderNorm)}`, user);
+        await fbPut(`users/${sanitizeGmailKey(senderGmail)}`, user);
       } catch (e) {}
 
       await saveTxRecordToCloud({
         txId: txId,
         category: activePage,
         typeLabel: t[activePage],
-        senderName: isPlus ? name : user.name,
-        senderPhone: isPlus ? (phone || rawPhone) : senderNorm,
-        recipientName: isPlus ? user.name : name,
-        recipientPhone: isPlus ? senderNorm : (phone || rawPhone),
+        senderName: user.name,
+        senderGmail: senderGmail,
+        recipientName: name,
+        recipientGmail: topupPhone || senderGmail,
         amount: pts,
         fee: 0,
         totalDeduct: pts,
@@ -3442,7 +3480,7 @@
           category: "p2p",
           txId: txId,
           title: `P2P Buy (${channel}) • ${party}`,
-          phone: "",
+          gmail: "",
           amountText: `+${formatPt(pts)} PT`,
           isPlus: true,
           note: ref || `Pay via ${channel}`,
@@ -3458,7 +3496,7 @@
           category: "p2p",
           txId: txId,
           title: `P2P Sell (${channel}) • ${party}`,
-          phone: "",
+          gmail: "",
           amountText: `-${formatPt(pts)} PT`,
           isPlus: false,
           note: ref || `Receive ${channel}`,
@@ -3467,7 +3505,7 @@
       }
 
       try {
-        await fbPut(`users/${sanitizePhoneKey(user.phone)}`, user);
+        await fbPut(`users/${sanitizeGmailKey(user.gmail)}`, user);
       } catch (e) {}
 
       await saveTxRecordToCloud({
@@ -3475,9 +3513,9 @@
         category: "p2p",
         typeLabel: isBuy ? `P2P Buy (${channel})` : `P2P Sell (${channel})`,
         senderName: isBuy ? party : user.name,
-        senderPhone: isBuy ? channel : user.phone,
+        senderGmail: isBuy ? channel : user.gmail,
         recipientName: isBuy ? user.name : party,
-        recipientPhone: isBuy ? user.phone : channel,
+        recipientGmail: isBuy ? user.gmail : channel,
         amount: pts,
         fee: 0,
         totalDeduct: pts,
@@ -3518,7 +3556,7 @@
         category: "p2p",
         txId: txId,
         title: `P2P Buy (${channel}) • ${seller}`,
-        phone: "",
+        gmail: "",
         amountText: `+${formatPt(pts)} PT`,
         isPlus: true,
         note: "Demo P2P Offer",
@@ -3526,7 +3564,7 @@
       });
 
       try {
-        await fbPut(`users/${sanitizePhoneKey(user.phone)}`, user);
+        await fbPut(`users/${sanitizeGmailKey(user.gmail)}`, user);
       } catch (e) {}
 
       await saveTxRecordToCloud({
@@ -3534,9 +3572,9 @@
         category: "p2p",
         typeLabel: `P2P Buy (${channel})`,
         senderName: seller,
-        senderPhone: channel,
+        senderGmail: channel,
         recipientName: user.name,
-        recipientPhone: user.phone,
+        recipientGmail: user.gmail,
         amount: pts,
         fee: 0,
         totalDeduct: pts,
@@ -3585,7 +3623,7 @@
         category: "shop",
         txId: txId,
         title: `Shop • ${shopName}`,
-        phone: "",
+        gmail: "",
         amountText: `-${formatPt(pts)} PT`,
         isPlus: false,
         note: note || "Shop PT Payment",
@@ -3593,7 +3631,7 @@
       });
 
       try {
-        await fbPut(`users/${sanitizePhoneKey(user.phone)}`, user);
+        await fbPut(`users/${sanitizeGmailKey(user.gmail)}`, user);
       } catch (e) {}
 
       await saveTxRecordToCloud({
@@ -3601,9 +3639,9 @@
         category: "shop",
         typeLabel: "Shop",
         senderName: user.name,
-        senderPhone: user.phone,
+        senderGmail: user.gmail,
         recipientName: shopName,
-        recipientPhone: "Shop",
+        recipientGmail: "Shop",
         amount: pts,
         fee: 0,
         totalDeduct: pts,
@@ -3631,7 +3669,7 @@
       user.dailyUsage = { date: getTodayKey(), inAmt: 0, outAmt: 0 };
 
       try {
-        await fbPut(`users/${sanitizePhoneKey(user.phone)}`, user);
+        await fbPut(`users/${sanitizeGmailKey(user.gmail)}`, user);
       } catch (e) {}
 
       saveDB();
@@ -3659,7 +3697,7 @@
           <div>
             <div class="log-main">${item.title}</div>
             ${item.txId ? `<div class="log-txid">${t.txIdLabel}: ${item.txId}</div>` : ""}
-            ${item.phone ? `<div class="log-sub">${t.phoneLabel}: ${item.phone}</div>` : ""}
+            ${item.gmail ? `<div class="log-sub">${t.gmailLabel}: ${item.gmail}</div>` : ""}
             ${item.feeText ? `<div class="log-fee">${t.feeLabel}: ${item.feeText}</div>` : ""}
             ${item.note ? `<div class="log-note">${t.noteLabel}: ${item.note}</div>` : ""}
             <div class="log-time">${item.time}</div>
@@ -3678,7 +3716,6 @@
       const initialChar = user.name ? user.name.trim().charAt(0).toUpperCase() : "U";
       document.getElementById("user-avatar").innerText = initialChar;
       document.getElementById("user-display-name").innerText = user.name;
-      document.getElementById("user-display-phone").innerText = user.phone;
       document.getElementById("user-display-gmail").innerText = user.gmail || "";
       document.getElementById("point-balance").innerText = formatPt(user.points || 0);
       document.getElementById("user-freeze-badge").style.display = user.frozen ? "inline-block" : "none";
