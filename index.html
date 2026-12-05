@@ -10,13 +10,14 @@
     body {
       margin: 0;
       padding: 18px 14px;
-      font-family: sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       min-height: 100vh;
       background:
-        radial-gradient(circle at 12% 15%, rgba(217, 48, 37, 0.45), transparent 45%),
-        radial-gradient(circle at 88% 20%, rgba(11, 94, 215, 0.50), transparent 45%),
-        linear-gradient(135deg, #b91c1c 0%, #5b21b6 50%, #0b5ed7 100%);
-      color: #111827;
+        radial-gradient(circle at 12% 14%, rgba(239, 68, 68, 0.45), transparent 46%),
+        radial-gradient(circle at 88% 18%, rgba(59, 130, 246, 0.50), transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(139, 92, 246, 0.35), transparent 50%),
+        linear-gradient(145deg, #991b1b 0%, #4c1d95 52%, #1d4ed8 100%);
+      color: #0f172a;
     }
 
     /* Loading Spinner */
@@ -38,15 +39,77 @@
 
     .lookup-status {
       font-size: 12px;
-      font-weight: bold;
-      margin-top: 5px;
+      font-weight: 700;
+      margin-top: 6px;
       min-height: 16px;
     }
 
+    .voucher-send-box {
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #f59e0b;
+      display: none;
+    }
+
+    .voucher-send-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+
+    .voucher-send-sub {
+      font-size: 11.5px;
+      color: #78350f;
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+
+    .voucher-send-box input {
+      margin-top: 0;
+      background: #ffffff;
+      border-color: #fbbf24;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .claim-voucher-card {
+      margin-top: 4px;
+      padding: 14px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #eff6ff 0%, #f5f3ff 100%);
+      border: 1.5px solid #93c5fd;
+    }
+
+    .claim-voucher-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin-bottom: 4px;
+    }
+
+    .claim-voucher-sub {
+      font-size: 12px;
+      color: #475569;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .voucher-receipt-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+      border: 1.5px solid #34d399;
+      display: none;
+    }
+
     .fee-preview-box {
-      margin-top: 6px;
-      padding: 8px 10px;
-      border-radius: 9px;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       font-size: 12px;
@@ -58,7 +121,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 2px;
+      margin-top: 3px;
     }
     .fee-preview-row:first-child { margin-top: 0; }
 
@@ -68,7 +131,7 @@
       margin-bottom: 12px;
       padding: 16px 14px;
       border-radius: 16px;
-      background: #f8fafc;
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
       border: 1px solid #e2e8f0;
       text-align: center;
     }
@@ -97,7 +160,7 @@
     .qr-mode-btn.active {
       background: #ffffff;
       color: #0f172a;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
     }
 
     .qr-receive-title {
@@ -118,13 +181,13 @@
       height: 196px;
       margin: 0 auto 10px auto;
       padding: 10px;
-      border-radius: 14px;
+      border-radius: 16px;
       background: #ffffff;
       border: 1.5px solid #cbd5e1;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
     }
 
     .qr-frame img,
@@ -137,13 +200,13 @@
     .qr-account-name {
       font-size: 14px;
       font-weight: 800;
-      color: #111827;
+      color: #0f172a;
     }
 
     .qr-account-phone {
       font-size: 13px;
-      font-weight: bold;
-      color: #0b5ed7;
+      font-weight: 700;
+      color: #1d4ed8;
       margin-top: 2px;
     }
 
@@ -157,18 +220,18 @@
 
     .qr-btn {
       padding: 8px 12px;
-      border-radius: 9px;
+      border-radius: 10px;
       border: 1px solid #cbd5e1;
       background: #ffffff;
       color: #0f172a;
       font-size: 12px;
-      font-weight: bold;
+      font-weight: 700;
       cursor: pointer;
     }
 
     .qr-btn.primary {
       border: none;
-      background: linear-gradient(135deg, #0b5ed7, #d93025);
+      background: linear-gradient(135deg, #2563eb, #dc2626);
       color: #ffffff;
     }
 
@@ -202,7 +265,7 @@
 
     .scan-status-text {
       font-size: 12px;
-      font-weight: bold;
+      font-weight: 700;
       color: #334155;
       min-height: 18px;
       margin-top: 6px;
@@ -219,76 +282,83 @@
     .auth-card {
       width: 100%;
       max-width: 400px;
-      background: rgba(255, 255, 255, 0.97);
-      border-radius: 20px;
-      padding: 22px 18px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.35);
     }
 
     .auth-top-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .auth-badge {
       display: inline-block;
-      padding: 5px 12px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: bold;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
       color: white;
-      background: linear-gradient(135deg, #d93025, #0b5ed7);
+      background: linear-gradient(135deg, #dc2626, #2563eb);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
     }
 
     .auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .auth-tab-btn {
       padding: 10px;
-      border-radius: 10px;
-      border: 1.5px solid #0b5ed7;
-      background: white;
-      color: #0b5ed7;
-      font-weight: bold;
+      border-radius: 11px;
+      border: 1.5px solid #2563eb;
+      background: #ffffff;
+      color: #2563eb;
+      font-weight: 800;
       font-size: 13px;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
     .auth-tab-btn.active {
-      background: linear-gradient(135deg, #d93025, #0b5ed7);
+      background: linear-gradient(135deg, #dc2626, #2563eb);
       color: white;
       border-color: transparent;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
     }
 
     #auth-msg {
-      margin-top: 8px;
+      margin-top: 10px;
       font-size: 13px;
-      font-weight: bold;
+      font-weight: 700;
       min-height: 18px;
     }
 
     .app-card {
       max-width: 440px;
       margin: auto;
-      background: rgba(255, 255, 255, 0.97);
-      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 22px;
       padding: 18px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.32);
     }
 
     /* Profile Box */
     .profile-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1px solid #dbeafe;
       padding: 12px;
-      border-radius: 14px;
-      margin-bottom: 12px;
+      border-radius: 16px;
+      margin-bottom: 14px;
     }
 
     .profile-top {
@@ -301,27 +371,28 @@
     .profile-left { display: flex; align-items: center; gap: 10px; }
 
     .profile-avatar {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #d93025, #0b5ed7);
+      background: linear-gradient(135deg, #dc2626, #2563eb);
       color: white;
-      font-weight: bold;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 15px;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
     }
 
-    .profile-name { font-size: 14px; font-weight: bold; }
-    .profile-sub { font-size: 11px; color: #64748b; margin-top: 2px; }
+    .profile-name { font-size: 14px; font-weight: 800; color: #0f172a; }
+    .profile-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; font-weight: 600; }
     .freeze-badge {
       display: inline-block;
       margin-top: 4px;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 6px;
       font-size: 10.5px;
-      font-weight: bold;
+      font-weight: 800;
       background: #fee2e2;
       color: #b91c1c;
     }
@@ -341,13 +412,13 @@
       padding: 5px 8px;
       border-radius: 8px;
       font-size: 11px;
-      font-weight: bold;
+      font-weight: 700;
       color: #334155;
       cursor: pointer;
     }
 
     .lang-btn.active {
-      background: linear-gradient(135deg, #d93025, #0b5ed7);
+      background: linear-gradient(135deg, #dc2626, #2563eb);
       color: #ffffff;
     }
 
@@ -358,52 +429,74 @@
       border-radius: 10px;
       padding: 6px 9px;
       font-size: 11px;
-      font-weight: bold;
+      font-weight: 700;
       cursor: pointer;
     }
 
     /* Single Point Balance Box */
     .point-box {
-      background: linear-gradient(135deg, #d93025 0%, #6d28d9 50%, #0b5ed7 100%);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #dc2626 0%, #6d28d9 52%, #1d4ed8 100%);
       color: #ffffff;
-      padding: 16px;
-      border-radius: 14px;
+      padding: 18px 16px;
+      border-radius: 16px;
       margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(29, 78, 216, 0.28);
     }
 
-    .bal-label { font-size: 13px; opacity: 0.92; }
-    .bal-amount { font-size: 26px; font-weight: 800; margin-top: 4px; }
+    .point-box::after {
+      content: "";
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      right: -30px;
+      top: -35px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+
+    .bal-label { font-size: 12.5px; opacity: 0.94; font-weight: 600; }
+    .bal-amount { font-size: 28px; font-weight: 800; margin-top: 4px; letter-spacing: 0.3px; }
 
     /* 6 Action Buttons Grid */
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 9px;
+      margin-bottom: 14px;
     }
 
     .menu-btn {
-      padding: 12px 8px;
-      border: 1.5px solid #0b5ed7;
-      background: #ffffff;
-      color: #0b5ed7;
-      border-radius: 12px;
+      padding: 12px 10px;
+      border: 1.5px solid #bfdbfe;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      color: #1d4ed8;
+      border-radius: 13px;
       font-size: 13px;
-      font-weight: bold;
+      font-weight: 800;
       cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .menu-btn:active {
+      transform: scale(0.98);
     }
 
     .menu-btn.special-btn {
-      background: linear-gradient(135deg, #d93025, #0b5ed7);
+      background: linear-gradient(135deg, #dc2626, #2563eb);
       color: #ffffff;
       border: none;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
     }
 
     /* Scrollable Ad / Spotlight Banner Below P2P & Shop */
     .ad-section {
       margin-top: 8px;
-      padding: 10px;
-      border-radius: 14px;
+      padding: 12px;
+      border-radius: 16px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
     }
@@ -414,7 +507,7 @@
       align-items: center;
       margin-bottom: 8px;
       font-size: 12px;
-      font-weight: bold;
+      font-weight: 800;
       color: #334155;
     }
 
@@ -441,16 +534,16 @@
       scroll-snap-align: start;
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 8px;
+      border-radius: 14px;
+      padding: 10px 8px;
       text-align: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
     }
 
     .ad-name {
       font-size: 12px;
-      font-weight: bold;
-      color: #111827;
+      font-weight: 800;
+      color: #0f172a;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -458,9 +551,9 @@
 
     .ad-tag {
       font-size: 10px;
-      color: #d93025;
-      font-weight: bold;
-      margin-top: 2px;
+      color: #dc2626;
+      font-weight: 800;
+      margin-top: 3px;
     }
 
     .home-footer-row {
@@ -474,9 +567,9 @@
       border: 1px solid #cbd5e1;
       color: #1e293b;
       font-size: 12px;
-      font-weight: bold;
-      padding: 6px 12px;
-      border-radius: 9px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
       cursor: pointer;
     }
 
@@ -486,43 +579,45 @@
       position: fixed;
       inset: 0;
       z-index: 500;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
       padding: 18px 14px;
       overflow-y: auto;
     }
 
     .subpage-card {
       max-width: 430px;
-      margin: 20px auto;
+      margin: 16px auto;
       background: #ffffff;
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 18px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.35);
     }
 
     .subpage-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 10px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
     }
 
     .subpage-title {
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 800;
-      color: #111827;
+      color: #0f172a;
     }
 
     .back-btn {
       border: 1px solid #cbd5e1;
       background: #f8fafc;
       color: #1e293b;
-      border-radius: 9px;
-      padding: 6px 10px;
+      border-radius: 10px;
+      padding: 6px 11px;
       font-size: 12px;
-      font-weight: bold;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -530,16 +625,24 @@
       width: 100%;
       padding: 11px 12px;
       margin-top: 8px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
       font-size: 14px;
       background: #ffffff;
+      color: #0f172a;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
     input[readonly] {
       background: #f1f5f9;
       color: #0f172a;
-      font-weight: bold;
+      font-weight: 700;
     }
 
     .submit-btn {
@@ -547,26 +650,32 @@
       padding: 12px;
       margin-top: 12px;
       border: none;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #0b5ed7, #d93025);
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #dc2626);
       color: #ffffff;
       font-size: 15px;
-      font-weight: bold;
+      font-weight: 800;
       cursor: pointer;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+    }
+
+    .submit-btn.claim-btn {
+      background: linear-gradient(135deg, #059669, #2563eb);
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.22);
     }
 
     .submit-btn:disabled {
-      opacity: 0.75;
+      opacity: 0.72;
       cursor: not-allowed;
     }
 
-    #page-msg { margin-top: 8px; font-size: 13px; font-weight: bold; }
+    #page-msg { margin-top: 10px; font-size: 13px; font-weight: 700; line-height: 1.45; }
 
     /* Admin Sections */
     .admin-section {
       margin-top: 12px;
       padding: 12px;
-      border-radius: 12px;
+      border-radius: 14px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
     }
@@ -593,17 +702,17 @@
     .small-btn {
       padding: 9px 12px;
       border: none;
-      border-radius: 9px;
-      background: #0b5ed7;
+      border-radius: 10px;
+      background: #2563eb;
       color: #ffffff;
       font-size: 12px;
-      font-weight: bold;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
 
     .small-btn.danger {
-      background: #d93025;
+      background: #dc2626;
     }
 
     .small-btn.success {
@@ -613,7 +722,7 @@
     .tx-result-card {
       margin-top: 9px;
       padding: 10px;
-      border-radius: 10px;
+      border-radius: 11px;
       background: #ffffff;
       border: 1px solid #bfdbfe;
       font-size: 12.5px;
@@ -630,23 +739,23 @@
     }
     .tx-res-row:last-child { border-bottom: none; }
     .tx-res-label { color: #64748b; }
-    .tx-res-val { font-weight: bold; color: #0f172a; text-align: right; }
+    .tx-res-val { font-weight: 700; color: #0f172a; text-align: right; }
 
     /* P2P Market Demo Box */
     .p2p-box {
       margin-top: 14px;
       padding: 12px;
-      border-radius: 12px;
+      border-radius: 14px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
     }
 
-    .p2p-title { font-size: 13px; font-weight: bold; margin-bottom: 8px; color: #1e293b; }
+    .p2p-title { font-size: 13px; font-weight: 800; margin-bottom: 8px; color: #1e293b; }
 
     .p2p-offer {
       background: white;
       border: 1px solid #e2e8f0;
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 10px;
       margin-bottom: 8px;
       display: flex;
@@ -655,17 +764,17 @@
       gap: 8px;
     }
 
-    .p2p-seller { font-size: 13px; font-weight: bold; }
+    .p2p-seller { font-size: 13px; font-weight: 700; }
     .p2p-meta { font-size: 11px; color: #64748b; margin-top: 2px; }
 
     .p2p-take-btn {
-      background: linear-gradient(135deg, #0b5ed7, #d93025);
+      background: linear-gradient(135deg, #2563eb, #dc2626);
       color: white;
       border: none;
-      border-radius: 8px;
-      padding: 7px 10px;
+      border-radius: 9px;
+      padding: 7px 11px;
       font-size: 12px;
-      font-weight: bold;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -674,7 +783,7 @@
     .subpage-history-box {
       margin-top: 16px;
       padding-top: 12px;
-      border-top: 1px solid #e5e7eb;
+      border-top: 1px solid #e2e8f0;
     }
 
     .subpage-history-title {
@@ -694,16 +803,16 @@
     }
     .log-item:last-child { border-bottom: none; }
 
-    .log-main { font-size: 14px; font-weight: bold; color: #111827; }
-    .log-sub { font-size: 12px; color: #4b5563; margin-top: 2px; }
-    .log-txid { font-size: 11.5px; color: #0f172a; font-weight: bold; margin-top: 2px; }
+    .log-main { font-size: 14px; font-weight: 700; color: #0f172a; }
+    .log-sub { font-size: 12px; color: #475569; margin-top: 2px; }
+    .log-txid { font-size: 11.5px; color: #1d4ed8; font-weight: 700; margin-top: 2px; }
     .log-fee { font-size: 11.5px; color: #64748b; margin-top: 2px; }
     .log-note { font-size: 12px; color: #374151; margin-top: 2px; font-style: italic; }
-    .log-time { font-size: 11px; color: #9ca3af; margin-top: 2px; }
+    .log-time { font-size: 11px; color: #94a3b8; margin-top: 2px; }
 
-    .amt-plus { font-size: 13px; font-weight: bold; color: #0b5ed7; white-space: nowrap; }
-    .amt-minus { font-size: 13px; font-weight: bold; color: #d93025; white-space: nowrap; }
-    .empty { text-align: center; color: #6b7280; font-size: 13px; padding: 14px 0; }
+    .amt-plus { font-size: 13px; font-weight: 800; color: #059669; white-space: nowrap; }
+    .amt-minus { font-size: 13px; font-weight: 800; color: #dc2626; white-space: nowrap; }
+    .empty { text-align: center; color: #64748b; font-size: 13px; padding: 14px 0; }
   </style>
 </head>
 <body>
@@ -789,27 +898,27 @@
       </div>
       <div class="ad-scroll-row">
         <div class="ad-card" style="background: linear-gradient(160deg, #eff6ff 0%, #ffffff 70%); border-color: #bfdbfe;">
-          <div style="width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 7px auto; background: linear-gradient(135deg, #0b5ed7, #1d4ed8); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(11, 94, 215, 0.25);">
+          <div style="width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 7px auto; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);">
             P2P PT
           </div>
           <div class="ad-name" style="color: #0f172a; font-size: 12.5px;">မြန်ဆန် P2P ဝယ်/ရောင်း</div>
-          <div class="ad-tag" style="color: #0b5ed7;">24/7 Verified</div>
+          <div class="ad-tag" style="color: #2563eb;">24/7 Verified</div>
         </div>
 
         <div class="ad-card" style="background: linear-gradient(160deg, #fef2f2 0%, #ffffff 70%); border-color: #fecaca;">
-          <div style="width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 7px auto; background: linear-gradient(135deg, #d93025, #991b1b); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(217, 48, 37, 0.25);">
+          <div style="width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 7px auto; background: linear-gradient(135deg, #dc2626, #991b1b); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(220, 38, 38, 0.25);">
             SHOP
           </div>
           <div class="ad-name" style="color: #0f172a; font-size: 12.5px;">PT ဖြင့် စျေးဝယ်မယ်</div>
-          <div class="ad-tag" style="color: #d93025;">Special Promo</div>
+          <div class="ad-tag" style="color: #dc2626;">Special Promo</div>
         </div>
 
         <div class="ad-card" style="background: linear-gradient(160deg, #f5f3ff 0%, #ffffff 70%); border-color: #ddd6fe;">
-          <div style="width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 7px auto; background: linear-gradient(135deg, #6d28d9, #4c1d95); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(109, 40, 217, 0.25);">
+          <div style="width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 7px auto; background: linear-gradient(135deg, #7c3aed, #4c1d95); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(124, 58, 237, 0.25);">
             PARTNER
           </div>
           <div class="ad-name" style="color: #0f172a; font-size: 12.5px;">Partner & Agent</div>
-          <div class="ad-tag" style="color: #6d28d9;">Join AAApay</div>
+          <div class="ad-tag" style="color: #7c3aed;">Join AAApay</div>
         </div>
       </div>
     </div>
@@ -874,21 +983,43 @@
         </div>
       </div>
 
-      <!-- Form A: PTလွှဲ / PTထုတ် / ဖုန်းဘေဖြည့် -->
+      <!-- Form A: PTလွှဲ / ဖုန်းဘေဖြည့် (PTထုတ် တွင် အပေါ်ပိုင်းဖုန်း/အမည်/ပမာဏ/မှတ်တမ်း ဖယ်ရှားထားသည်) -->
       <div id="page-std-form" style="display:none;">
-        <input type="tel" id="phone-num" placeholder="ဖုန်းနံပါတ်" oninput="onRecipientPhoneInput()">
-        <div id="recipient-lookup-status" class="lookup-status"></div>
-        <input type="text" id="person-name" placeholder="အမည်">
-        <select id="operator-select" style="display:none;">
-          <option value="MPT">MPT</option>
-          <option value="Atom">Atom</option>
-          <option value="U9">U9</option>
-          <option value="Mytel">Mytel</option>
-        </select>
-        <input type="number" id="amount-input" placeholder="PT ပမာဏ" oninput="updateSendFeePreview()">
-        <div id="send-fee-preview" class="fee-preview-box"></div>
-        <input type="text" id="note-input" placeholder="မှတ်တမ်း">
-        <button class="submit-btn" id="std-submit-btn" onclick="submitStd()">အတည်ပြုမည်</button>
+        <div id="std-main-fields">
+          <input type="tel" id="phone-num" placeholder="ဖုန်းနံပါတ်" oninput="onRecipientPhoneInput()">
+          <div id="recipient-lookup-status" class="lookup-status"></div>
+
+          <!-- Unregistered Phone 6-Digit PIN Voucher Box (for Send PT) -->
+          <div id="voucher-pin-box" class="voucher-send-box">
+            <div class="voucher-send-title" id="voucher-box-title">အကောင့်မရှိသေးပါ • ၆ လုံး Password ခံ၍ လွှဲမည်</div>
+            <div class="voucher-send-sub" id="voucher-box-sub">လက်ခံသူသည် PTထုတ် နေရာတွင် လုပ်ငန်းစဉ်နံပါတ်နှင့် ဤ ၆ လုံး Password ကို ထည့်ပြီး လက်ကျန်ပေါင်းယူနိုင်ပါသည်။</div>
+            <input type="tel" inputmode="numeric" maxlength="6" id="voucher-pin-input" placeholder="၆ လုံး Password (ဥပမာ 123456)">
+          </div>
+
+          <input type="text" id="person-name" placeholder="အမည်">
+          <select id="operator-select" style="display:none;">
+            <option value="MPT">MPT</option>
+            <option value="Atom">Atom</option>
+            <option value="U9">U9</option>
+            <option value="Mytel">Mytel</option>
+          </select>
+          <input type="number" id="amount-input" placeholder="PT ပမာဏ" oninput="updateSendFeePreview()">
+          <div id="send-fee-preview" class="fee-preview-box"></div>
+          <input type="text" id="note-input" placeholder="မှတ်တမ်း">
+          <button class="submit-btn" id="std-submit-btn" onclick="submitStd()">အတည်ပြုမည်</button>
+        </div>
+
+        <!-- Generated Voucher Receipt Card (after sending with 6-digit PIN) -->
+        <div id="voucher-receipt-box" class="voucher-receipt-box"></div>
+
+        <!-- Claim Voucher by TxID + 6-Digit PIN (inside PTထုတ် page) -->
+        <div id="claim-voucher-section" class="claim-voucher-card" style="display:none;">
+          <div class="claim-voucher-title" id="claim-voucher-title">လုပ်ငန်းစဉ်နံပါတ် + ၆ လုံး Password ဖြင့် PT ပေါင်းထည့်ရန်</div>
+          <div class="claim-voucher-sub" id="claim-voucher-sub">အကောင့်မရှိစဉ် ၆ လုံး Password ခံပြီး လွှဲထားသော လုပ်ငန်းစဉ်နံပါတ်နှင့် Password ကို ထည့်ပြီး လက်ကျန်ပေါင်းပါ။</div>
+          <input type="tel" inputmode="numeric" maxlength="12" id="claim-tx-id" placeholder="လုပ်ငန်းစဉ်နံပါတ် (၁၀ လုံး)">
+          <input type="tel" inputmode="numeric" maxlength="6" id="claim-pin-6" placeholder="၆ လုံး Password">
+          <button type="button" class="submit-btn claim-btn" id="claim-voucher-btn" onclick="claimVoucherByTxAndPin()">လုပ်ငန်းစဉ်နံပါတ်နှင့် Password ထည့်ပြီး PT ပေါင်းမည်</button>
+        </div>
       </div>
 
       <!-- Form B: P2P -->
@@ -1091,12 +1222,25 @@
         errLowPoint: "PT ပမာဏ မလုံလောက်ပါ။ (ဝန်ဆောင်ခ အပါအဝင် စစ်ဆေးပါ)",
         errRecipientNotFound: "လက်ခံသူ ဖုန်းနံပါတ် အကောင့် မတွေ့ပါ။",
         errSelfTransfer: "မိမိအကောင့်ကိုယ်တိုင်သို့ PT လွှဲ၍ မရပါ။",
+        errPin6Invalid: "၆ လုံး Password ကို ဂဏန်း ၆ လုံး မှန်ကန်စွာ ထည့်ပါ။",
         lookupSearching: "လက်ခံသူ အကောင့် ရှာနေပါသည်...",
         lookupFoundPrefix: "လက်ခံသူ အမည်: ",
-        lookupNotFound: "ဤဖုန်းနံပါတ်ဖြင့် အကောင့် မရှိသေးပါ။",
+        lookupNotFound: "ဤဖုန်းနံပါတ်ဖြင့် အကောင့် မရှိသေးပါ • ၆ လုံး Password ခံ၍ လွှဲနိုင်ပါသည်။",
         lookupSelf: "မိမိ ဖုန်းနံပါတ် ဖြစ်နေပါသည်။",
         sendingLoading: "PT လွှဲနေပါသည်...",
         sendSuccess: "PT လွှဲခြင်း အောင်မြင်ပါသည်။",
+        voucherSentTitle: "၆ လုံး Password ခံ၍ လွှဲပြီးပါပြီ (Pending Voucher)",
+        voucherPinLabel: "၆ လုံး Password",
+        claimTitle: "လုပ်ငန်းစဉ်နံပါတ် + ၆ လုံး Password ဖြင့် PT ပေါင်းထည့်ရန်",
+        claimSub: "အကောင့်မရှိစဉ် ၆ လုံး Password ခံပြီး လွှဲထားသော လုပ်ငန်းစဉ်နံပါတ်နှင့် Password ကို ထည့်ပြီး လက်ကျန်ပေါင်းပါ။",
+        claimTxPh: "လုပ်ငန်းစဉ်နံပါတ် (၁၀ လုံး)",
+        claimPinPh: "၆ လုံး Password",
+        claimBtn: "လုပ်ငန်းစဉ်နံပါတ်နှင့် Password ထည့်ပြီး PT ပေါင်းမည်",
+        claimNeedBoth: "လုပ်ငန်းစဉ်နံပါတ်နှင့် ၆ လုံး Password နှစ်ခုလုံး ထည့်ပါ။",
+        claimNotFound: "လုပ်ငန်းစဉ်နံပါတ် မှားနေပါသည် သို့မဟုတ် မှတ်တမ်း မရှိပါ။",
+        claimWrongPin: "၆ လုံး Password မှားနေပါသည်။",
+        claimAlreadyUsed: "ဤလုပ်ငန်းစဉ်နံပါတ်ဖြင့် PT ထုတ်ယူပြီးသား ဖြစ်ပါသည်။",
+        claimSuccessPrefix: "PT ပေါင်းထည့်ပြီးပါပြီ: +",
         savedMsg: "မှတ်တမ်း သိမ်းပြီးပါပြီ။",
         resetMsg: "မူလ 1,000 PT နှင့် မှတ်တမ်းများ ပြန်သတ်မှတ်ပြီးပါပြီ။",
         adminAccNotFound: "ဤဖုန်းနံပါတ်ဖြင့် အကောင့် မတွေ့ပါ။",
@@ -1191,12 +1335,25 @@
         errLowPoint: "Insufficient PT balance (including service fee).",
         errRecipientNotFound: "Recipient account not found.",
         errSelfTransfer: "Cannot send PT to your own account.",
+        errPin6Invalid: "Please enter a valid 6-digit Password.",
         lookupSearching: "Looking up recipient...",
         lookupFoundPrefix: "Recipient Name: ",
-        lookupNotFound: "No account found for this phone number.",
+        lookupNotFound: "Not registered yet • Send with a 6-digit Password.",
         lookupSelf: "This is your own phone number.",
         sendingLoading: "Sending PT...",
         sendSuccess: "PT transfer succeeded.",
+        voucherSentTitle: "Sent with 6-Digit Password (Voucher Ready)",
+        voucherPinLabel: "6-Digit Password",
+        claimTitle: "Add PT with TxID + 6-Digit Password",
+        claimSub: "Enter the 10-digit Transaction ID and 6-digit Password to credit PT into your balance.",
+        claimTxPh: "Transaction ID (10 digits)",
+        claimPinPh: "6-Digit Password",
+        claimBtn: "Enter TxID & Password to Add PT",
+        claimNeedBoth: "Please enter both Transaction ID and 6-digit Password.",
+        claimNotFound: "Transaction ID not found.",
+        claimWrongPin: "Incorrect 6-digit Password.",
+        claimAlreadyUsed: "This voucher has already been claimed.",
+        claimSuccessPrefix: "PT credited to balance: +",
         savedMsg: "Record saved.",
         resetMsg: "Reset to 1,000 PT and cleared history.",
         adminAccNotFound: "Account not found for this phone number.",
@@ -1338,7 +1495,7 @@
       const t = textDict[lang];
       const phoneNorm = extractPhoneFromQrText(rawVal);
       if (!phoneNorm || phoneNorm.length < 7) {
-        document.getElementById("qr-scan-status").style.color = "#d93025";
+        document.getElementById("qr-scan-status").style.color = "#dc2626";
         document.getElementById("qr-scan-status").innerText = t.errPhoneInvalid;
         return;
       }
@@ -1364,7 +1521,7 @@
         if (code && code.data) {
           const t = textDict[lang];
           const detectedPhone = extractPhoneFromQrText(code.data);
-          document.getElementById("qr-scan-status").style.color = "#0b5ed7";
+          document.getElementById("qr-scan-status").style.color = "#2563eb";
           document.getElementById("qr-scan-status").innerText = t.qrDetectedPrefix + (detectedPhone || code.data);
           if (detectedPhone && detectedPhone.length >= 7) {
             useScannedPhoneForSend(detectedPhone);
@@ -1381,7 +1538,7 @@
       stopQrCamera();
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        statusEl.style.color = "#d93025";
+        statusEl.style.color = "#dc2626";
         statusEl.innerText = t.qrCamError;
         return;
       }
@@ -1397,11 +1554,11 @@
         const video = document.getElementById("qr-video");
         video.srcObject = qrStream;
         await video.play();
-        statusEl.style.color = "#0b5ed7";
+        statusEl.style.color = "#2563eb";
         statusEl.innerText = t.qrCamReady;
         qrScanRaf = requestAnimationFrame(scanFrameLoop);
       } catch (e) {
-        statusEl.style.color = "#d93025";
+        statusEl.style.color = "#dc2626";
         statusEl.innerText = t.qrCamError;
       }
     }
@@ -1441,7 +1598,7 @@
             });
             if (code && code.data) {
               const detectedPhone = extractPhoneFromQrText(code.data);
-              statusEl.style.color = "#0b5ed7";
+              statusEl.style.color = "#2563eb";
               statusEl.innerText = t.qrDetectedPrefix + (detectedPhone || code.data);
               if (detectedPhone && detectedPhone.length >= 7) {
                 useScannedPhoneForSend(detectedPhone);
@@ -1449,7 +1606,7 @@
               return;
             }
           }
-          statusEl.style.color = "#d93025";
+          statusEl.style.color = "#dc2626";
           statusEl.innerText = t.qrNoCodeInImg;
         };
         img.src = e.target.result;
@@ -1481,7 +1638,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(phone).catch(() => {});
       }
-      showPageMsg(`${t.qrCopiedMsg} (${phone})`, "#0b5ed7");
+      showPageMsg(`${t.qrCopiedMsg} (${phone})`, "#2563eb");
     }
 
     function downloadReceiveQr() {
@@ -1513,6 +1670,10 @@
       return String(Math.floor(1000000000 + Math.random() * 9000000000));
     }
 
+    function generatePin6() {
+      return String(Math.floor(100000 + Math.random() * 900000));
+    }
+
     function saveLocalTxRecord(txRecord) {
       try {
         const raw = localStorage.getItem(TX_LOCAL_KEY);
@@ -1539,6 +1700,99 @@
       } catch (e) {}
     }
 
+    async function saveVoucherToCloud(voucherRecord) {
+      saveLocalTxRecord(voucherRecord);
+      try {
+        await fbPut(`vouchers/${voucherRecord.txId}`, voucherRecord);
+        await fbPut(`transactions/${voucherRecord.txId}`, voucherRecord);
+      } catch (e) {}
+    }
+
+    async function getVoucherById(txId) {
+      try {
+        const cloudVoucher = await fbGet(`vouchers/${txId}`);
+        if (cloudVoucher) return cloudVoucher;
+      } catch (e) {}
+      const localRec = getLocalTxRecord(txId);
+      if (localRec && typeof localRec.passcode === "string") {
+        return localRec;
+      }
+      return null;
+    }
+
+    async function claimVoucherByTxAndPin() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const t = textDict[lang];
+
+      if (user.frozen) {
+        showPageMsg(t.errAccountFrozen, "#dc2626");
+        return;
+      }
+
+      const rawTxId = document.getElementById("claim-tx-id").value.trim().replace(/\D/g, "");
+      const rawPin6 = document.getElementById("claim-pin-6").value.trim().replace(/\D/g, "");
+
+      if (!rawTxId || !rawPin6) {
+        showPageMsg(t.claimNeedBoth, "#dc2626");
+        return;
+      }
+
+      const voucher = await getVoucherById(rawTxId);
+      if (!voucher) {
+        showPageMsg(t.claimNotFound, "#dc2626");
+        return;
+      }
+
+      if (voucher.claimed) {
+        showPageMsg(t.claimAlreadyUsed, "#dc2626");
+        return;
+      }
+
+      if (String(voucher.passcode || "").trim() !== rawPin6) {
+        showPageMsg(t.claimWrongPin, "#dc2626");
+        return;
+      }
+
+      await refreshCurrentUserFromCloud();
+      const creditPts = Number(voucher.amount) || 0;
+      const timeStr = nowTime();
+      const userNorm = normalizePhone(user.phone);
+
+      user.points = Number((Number(user.points ?? 0) + creditPts).toFixed(2));
+      user.logs.unshift({
+        category: "withdraw",
+        txId: voucher.txId,
+        title: `${t.receive} (Voucher) • ${voucher.senderName || voucher.senderPhone}`,
+        phone: voucher.senderPhone || "",
+        amountText: `+${formatPt(creditPts)} PT`,
+        isPlus: true,
+        note: `Claimed with 6-digit PIN (${voucher.targetPhone || userNorm})`,
+        time: timeStr
+      });
+
+      voucher.claimed = true;
+      voucher.claimedByPhone = userNorm;
+      voucher.claimedByName = user.name;
+      voucher.claimedAt = timeStr;
+
+      db.users[userNorm] = user;
+      saveLocalTxRecord(voucher);
+
+      try {
+        await fbPut(`users/${sanitizePhoneKey(userNorm)}`, user);
+        await fbPut(`vouchers/${voucher.txId}`, voucher);
+        await fbPut(`transactions/${voucher.txId}`, voucher);
+      } catch (e) {}
+
+      saveDB();
+      renderHome();
+      renderSubpageLogs();
+      document.getElementById("claim-tx-id").value = "";
+      document.getElementById("claim-pin-6").value = "";
+      showPageMsg(`${t.claimSuccessPrefix}${formatPt(creditPts)} PT (${t.txIdLabel}: ${voucher.txId})`, "#059669");
+    }
+
     async function searchTransactionById() {
       const t = textDict[lang];
       const rawId = document.getElementById("tx-search-input").value.trim().replace(/\D/g, "");
@@ -1546,7 +1800,7 @@
 
       if (!rawId) {
         resBox.style.display = "block";
-        resBox.innerHTML = `<span style="color:#d93025; font-weight:bold;">${t.txEnterId}</span>`;
+        resBox.innerHTML = `<span style="color:#dc2626; font-weight:bold;">${t.txEnterId}</span>`;
         return;
       }
 
@@ -1563,7 +1817,7 @@
       }
 
       if (!tx) {
-        resBox.innerHTML = `<span style="color:#d93025; font-weight:bold;">${t.txNotFound}</span>`;
+        resBox.innerHTML = `<span style="color:#dc2626; font-weight:bold;">${t.txNotFound}</span>`;
         return;
       }
 
@@ -1573,7 +1827,7 @@
       resBox.innerHTML = `
         <div class="tx-res-row">
           <span class="tx-res-label">${t.txIdLabel}:</span>
-          <span class="tx-res-val" style="color:#0b5ed7;">${tx.txId}</span>
+          <span class="tx-res-val" style="color:#2563eb;">${tx.txId}</span>
         </div>
         <div class="tx-res-row">
           <span class="tx-res-label">${t.txType}:</span>
@@ -1589,12 +1843,17 @@
         </div>
         <div class="tx-res-row">
           <span class="tx-res-label">${t.txAmount}:</span>
-          <span class="tx-res-val" style="color:#d93025;">${formatPt(tx.amount)} PT</span>
+          <span class="tx-res-val" style="color:#dc2626;">${formatPt(tx.amount)} PT</span>
         </div>
         <div class="tx-res-row">
           <span class="tx-res-label">${t.feeLabel}:</span>
           <span class="tx-res-val">${formatPt(tx.fee || 0)} PT</span>
         </div>
+        ${tx.passcode ? `
+        <div class="tx-res-row">
+          <span class="tx-res-label">${t.voucherPinLabel}:</span>
+          <span class="tx-res-val" style="color:#b45309;">${tx.passcode} (${tx.claimed ? "Claimed" : "Pending"})</span>
+        </div>` : ""}
         <div class="tx-res-row">
           <span class="tx-res-label">${t.txTime}:</span>
           <span class="tx-res-val">${tx.time || "-"}</span>
@@ -1615,7 +1874,7 @@
         return;
       }
       const statusText = u.frozen ? "FROZEN (ပိတ်ထားသည်)" : "ACTIVE (ပုံမှန်)";
-      const statusColor = u.frozen ? "#d93025" : "#15803d";
+      const statusColor = u.frozen ? "#dc2626" : "#15803d";
       box.style.display = "block";
       box.innerHTML = `
         <div class="tx-res-row">
@@ -1628,7 +1887,7 @@
         </div>
         <div class="tx-res-row">
           <span class="tx-res-label">Balance:</span>
-          <span class="tx-res-val" style="color:#0b5ed7;">${formatPt(u.points || 0)} PT</span>
+          <span class="tx-res-val" style="color:#2563eb;">${formatPt(u.points || 0)} PT</span>
         </div>
         <div class="tx-res-row">
           <span class="tx-res-label">Status:</span>
@@ -1642,7 +1901,7 @@
       const rawPhone = document.getElementById("admin-target-phone").value.trim();
       const phoneNorm = normalizePhone(rawPhone);
       if (!phoneNorm) {
-        showPageMsg(t.errPhoneInvalid, "#d93025");
+        showPageMsg(t.errPhoneInvalid, "#dc2626");
         return;
       }
 
@@ -1668,20 +1927,20 @@
       if (!found) {
         adminLoadedUser = null;
         renderAdminAccountCard(null);
-        showPageMsg(t.adminAccNotFound, "#d93025");
+        showPageMsg(t.adminAccNotFound, "#dc2626");
         return;
       }
 
       adminLoadedUser = found;
       document.getElementById("admin-set-pts").value = Number(found.points ?? 0);
       renderAdminAccountCard(found);
-      showPageMsg("", "#0b5ed7");
+      showPageMsg("", "#2563eb");
     }
 
     async function adminToggleFreeze(shouldFreeze) {
       const t = textDict[lang];
       if (!adminLoadedUser) {
-        showPageMsg(t.adminSelectAccFirst, "#d93025");
+        showPageMsg(t.adminSelectAccFirst, "#dc2626");
         return;
       }
       const norm = normalizePhone(adminLoadedUser.phone);
@@ -1696,18 +1955,18 @@
       saveDB();
       renderAdminAccountCard(adminLoadedUser);
       renderHome();
-      showPageMsg(shouldFreeze ? t.adminFrozenOk : t.adminUnfrozenOk, shouldFreeze ? "#d93025" : "#15803d");
+      showPageMsg(shouldFreeze ? t.adminFrozenOk : t.adminUnfrozenOk, shouldFreeze ? "#dc2626" : "#15803d");
     }
 
     async function adminUpdatePoints() {
       const t = textDict[lang];
       if (!adminLoadedUser) {
-        showPageMsg(t.adminSelectAccFirst, "#d93025");
+        showPageMsg(t.adminSelectAccFirst, "#dc2626");
         return;
       }
       const newPts = Number(document.getElementById("admin-set-pts").value);
       if (!Number.isFinite(newPts) || newPts < 0) {
-        showPageMsg(t.errFill, "#d93025");
+        showPageMsg(t.errFill, "#dc2626");
         return;
       }
 
@@ -1723,7 +1982,7 @@
       saveDB();
       renderAdminAccountCard(adminLoadedUser);
       renderHome();
-      showPageMsg(t.adminPtsOk, "#0b5ed7");
+      showPageMsg(t.adminPtsOk, "#2563eb");
     }
 
     function calcSendFee(pts) {
@@ -1759,11 +2018,11 @@
       box.innerHTML = `
         <div class="fee-preview-row">
           <span>${t.feeLabel} (50 / 100,000):</span>
-          <b style="color:#d93025;">${formatPt(fee)} PT</b>
+          <b style="color:#dc2626;">${formatPt(fee)} PT</b>
         </div>
         <div class="fee-preview-row">
           <span>${t.totalDeductLabel}:</span>
-          <b style="color:#0b5ed7;">${formatPt(total)} PT</b>
+          <b style="color:#2563eb;">${formatPt(total)} PT</b>
         </div>
       `;
     }
@@ -1943,6 +2202,15 @@
       document.getElementById("amount-input").placeholder = t.amountPh;
       document.getElementById("note-input").placeholder = t.notePh;
 
+      document.getElementById("voucher-box-title").innerText = t.voucherSentTitle;
+      document.getElementById("voucher-pin-input").placeholder = t.claimPinPh;
+
+      document.getElementById("claim-voucher-title").innerText = t.claimTitle;
+      document.getElementById("claim-voucher-sub").innerText = t.claimSub;
+      document.getElementById("claim-tx-id").placeholder = t.claimTxPh;
+      document.getElementById("claim-pin-6").placeholder = t.claimPinPh;
+      document.getElementById("claim-voucher-btn").innerText = t.claimBtn;
+
       document.getElementById("p2p-user").placeholder = t.p2pUserPh;
       document.getElementById("p2p-pts").placeholder = t.p2pPtsPh;
       document.getElementById("p2p-ref").placeholder = t.p2pRefPh;
@@ -1982,16 +2250,16 @@
       const pin = document.getElementById("reg-pin").value.trim();
 
       if (!name || !rawPhone || pin.length < 4) {
-        showAuthMsg(t.errRegFill, "#d93025");
+        showAuthMsg(t.errRegFill, "#dc2626");
         return;
       }
 
       if (!phone || phone.length < 7) {
-        showAuthMsg(t.errPhoneInvalid, "#d93025");
+        showAuthMsg(t.errPhoneInvalid, "#dc2626");
         return;
       }
 
-      showAuthMsg("", "#0b5ed7");
+      showAuthMsg("", "#2563eb");
       setRegisterButtonLoading(true);
 
       const key = sanitizePhoneKey(phone);
@@ -2000,13 +2268,13 @@
         existingCloud = await fbGet(`users/${key}`);
       } catch (e) {
         setRegisterButtonLoading(false);
-        showAuthMsg(t.errNetwork, "#d93025");
+        showAuthMsg(t.errNetwork, "#dc2626");
         return;
       }
 
       if (existingCloud || db.users[phone]) {
         setRegisterButtonLoading(false);
-        showAuthMsg(t.errPhoneExists, "#d93025");
+        showAuthMsg(t.errPhoneExists, "#dc2626");
         return;
       }
 
@@ -2023,7 +2291,7 @@
         await fbPut(`users/${key}`, newUser);
       } catch (e) {
         setRegisterButtonLoading(false);
-        showAuthMsg(t.errNetwork, "#d93025");
+        showAuthMsg(t.errNetwork, "#dc2626");
         return;
       }
 
@@ -2035,7 +2303,7 @@
       document.getElementById("reg-phone").value = "";
       document.getElementById("reg-pin").value = "";
       setRegisterButtonLoading(false);
-      showAuthMsg(t.regSuccess, "#0b5ed7");
+      showAuthMsg(t.regSuccess, "#2563eb");
       syncScreens();
     }
 
@@ -2046,7 +2314,7 @@
       const pin = document.getElementById("login-pin").value.trim();
 
       if (!rawPhone || !pin) {
-        showAuthMsg(t.errAuthFill, "#d93025");
+        showAuthMsg(t.errAuthFill, "#dc2626");
         return;
       }
 
@@ -2069,7 +2337,7 @@
       }
 
       if (!user || user.pin !== pin) {
-        showAuthMsg(t.errLoginFail, "#d93025");
+        showAuthMsg(t.errLoginFail, "#dc2626");
         return;
       }
 
@@ -2107,6 +2375,8 @@
       const phoneInput = document.getElementById("phone-num");
       const statusEl = document.getElementById("recipient-lookup-status");
       const feeBox = document.getElementById("send-fee-preview");
+      const voucherBox = document.getElementById("voucher-pin-box");
+      const voucherPinInput = document.getElementById("voucher-pin-input");
 
       phoneInput.value = "";
       nameInput.value = "";
@@ -2115,10 +2385,12 @@
       statusEl.innerText = "";
       feeBox.style.display = "none";
       feeBox.innerHTML = "";
+      voucherBox.style.display = "none";
+      voucherPinInput.value = "";
 
       if (activePage === "send") {
-        nameInput.readOnly = true;
-        nameInput.placeholder = lang === "mm" ? "လက်ခံသူ အမည် (အလိုအလျောက် ပေါ်မည်)" : "Recipient Name (Auto-filled)";
+        nameInput.readOnly = false;
+        nameInput.placeholder = lang === "mm" ? "လက်ခံသူ အမည် (မရှိသေးလျှင် ထည့်နိုင်သည်)" : "Recipient Name (Optional if unregistered)";
       } else {
         nameInput.readOnly = false;
         nameInput.placeholder = textDict[lang].namePh;
@@ -2129,6 +2401,8 @@
       const t = textDict[lang];
       const statusEl = document.getElementById("recipient-lookup-status");
       const nameInput = document.getElementById("person-name");
+      const voucherBox = document.getElementById("voucher-pin-box");
+      const voucherPinInput = document.getElementById("voucher-pin-input");
       const currentUser = getCurrentUser();
       const senderNorm = currentUser ? normalizePhone(currentUser.phone) : "";
 
@@ -2136,13 +2410,15 @@
         resolvedRecipient = null;
         nameInput.value = "";
         statusEl.innerText = "";
+        voucherBox.style.display = "none";
         return;
       }
 
       if (senderNorm && phoneNorm === senderNorm) {
         resolvedRecipient = null;
         nameInput.value = "";
-        statusEl.style.color = "#d93025";
+        voucherBox.style.display = "none";
+        statusEl.style.color = "#dc2626";
         statusEl.innerText = t.lookupSelf;
         return;
       }
@@ -2172,12 +2448,18 @@
       if (found) {
         resolvedRecipient = found;
         nameInput.value = found.name;
-        statusEl.style.color = "#0b5ed7";
+        nameInput.readOnly = true;
+        voucherBox.style.display = "none";
+        statusEl.style.color = "#2563eb";
         statusEl.innerText = t.lookupFoundPrefix + found.name;
       } else {
         resolvedRecipient = null;
-        nameInput.value = "";
-        statusEl.style.color = "#d93025";
+        nameInput.readOnly = false;
+        voucherBox.style.display = "block";
+        if (!voucherPinInput.value) {
+          voucherPinInput.value = generatePin6();
+        }
+        statusEl.style.color = "#b45309";
         statusEl.innerText = t.lookupNotFound;
       }
     }
@@ -2197,21 +2479,31 @@
       const t = textDict[lang];
       activePage = pageName;
       document.getElementById("page-msg").innerText = "";
+      document.getElementById("voucher-receipt-box").style.display = "none";
+      document.getElementById("voucher-receipt-box").innerHTML = "";
 
       document.getElementById("subpage-title").innerText = t[pageName] || t.send;
       document.getElementById("subpage-history-title").innerText = t.pageHistoryPrefix + (t[pageName] || "");
 
       document.getElementById("page-receive-qr").style.display = "none";
       document.getElementById("page-std-form").style.display = "none";
+      document.getElementById("std-main-fields").style.display = "block";
       document.getElementById("page-p2p-form").style.display = "none";
       document.getElementById("page-shop-form").style.display = "none";
       document.getElementById("page-admin-form").style.display = "none";
+      document.getElementById("claim-voucher-section").style.display = "none";
       document.getElementById("subpage-history-wrapper").style.display = "block";
 
       if (pageName === "receive") {
         document.getElementById("page-receive-qr").style.display = "block";
         switchQrTab(activeQrTab || "my");
-      } else if (pageName === "send" || pageName === "withdraw" || pageName === "topup") {
+      } else if (pageName === "withdraw") {
+        document.getElementById("page-std-form").style.display = "block";
+        document.getElementById("std-main-fields").style.display = "none";
+        document.getElementById("claim-voucher-section").style.display = "block";
+        document.getElementById("claim-tx-id").value = "";
+        document.getElementById("claim-pin-6").value = "";
+      } else if (pageName === "send" || pageName === "topup") {
         document.getElementById("page-std-form").style.display = "block";
         document.getElementById("operator-select").style.display = (pageName === "topup") ? "block" : "none";
         setSendButtonLoading(false);
@@ -2272,7 +2564,7 @@
       const t = textDict[lang];
 
       if (user.frozen) {
-        showPageMsg(t.errAccountFrozen, "#d93025");
+        showPageMsg(t.errAccountFrozen, "#dc2626");
         return;
       }
 
@@ -2284,12 +2576,12 @@
       const note = document.getElementById("note-input").value.trim();
 
       if (activePage === "send") {
-        if (!phone || !Number.isFinite(pts) || pts <= 0) {
-          showPageMsg(t.errFill, "#d93025");
+        if (!phone || phone.length < 7 || !Number.isFinite(pts) || pts <= 0) {
+          showPageMsg(t.errFill, "#dc2626");
           return;
         }
       } else if (!name || !rawPhone || !Number.isFinite(pts) || pts <= 0) {
-        showPageMsg(t.errFill, "#d93025");
+        showPageMsg(t.errFill, "#dc2626");
         return;
       }
 
@@ -2298,7 +2590,7 @@
 
       if (user.frozen) {
         setSendButtonLoading(false);
-        showPageMsg(t.errAccountFrozen, "#d93025");
+        showPageMsg(t.errAccountFrozen, "#dc2626");
         return;
       }
 
@@ -2311,7 +2603,7 @@
 
       if (!isPlus && totalDeduct > currentPts) {
         setSendButtonLoading(false);
-        showPageMsg(t.errLowPoint, "#d93025");
+        showPageMsg(t.errLowPoint, "#dc2626");
         return;
       }
 
@@ -2320,7 +2612,7 @@
       if (activePage === "send") {
         if (phone === senderNorm) {
           setSendButtonLoading(false);
-          showPageMsg(t.errSelfTransfer, "#d93025");
+          showPageMsg(t.errSelfTransfer, "#dc2626");
           return;
         }
 
@@ -2328,14 +2620,14 @@
         let recipient = null;
         try {
           const cloudRec = await fbGet(`users/${targetKey}`);
-          if (cloudRec) {
+          if (cloudRec && cloudRec.name) {
             cloudRec.logs = Array.isArray(cloudRec.logs) ? cloudRec.logs : [];
             cloudRec.points = Number(cloudRec.points ?? 0);
             cloudRec.phone = normalizePhone(cloudRec.phone || phone);
             recipient = cloudRec;
           }
         } catch (e) {
-          if (db.users[phone]) {
+          if (db.users[phone] && db.users[phone].name) {
             recipient = {
               ...db.users[phone],
               logs: Array.isArray(db.users[phone].logs) ? [...db.users[phone].logs] : [],
@@ -2344,9 +2636,73 @@
           }
         }
 
+        // Unregistered recipient -> 6-digit Password Voucher / Agent Transfer
         if (!recipient) {
+          const pin6 = document.getElementById("voucher-pin-input").value.trim().replace(/\D/g, "") || generatePin6();
+          if (pin6.length !== 6) {
+            setSendButtonLoading(false);
+            showPageMsg(t.errPin6Invalid, "#dc2626");
+            return;
+          }
+
+          name = name || phone;
+          user.points = Number((currentPts - totalDeduct).toFixed(2));
+          user.logs.unshift({
+            category: "send",
+            txId: txId,
+            title: `${t.send} (PIN) • ${name}`,
+            phone: phone,
+            amountText: `-${formatPt(pts)} PT`,
+            feeText: `${formatPt(fee)} PT`,
+            isPlus: false,
+            note: note || `PIN: ${pin6}`,
+            time: timeStr
+          });
+
+          db.users[senderNorm] = user;
+
+          try {
+            await fbPut(`users/${sanitizePhoneKey(senderNorm)}`, user);
+          } catch (e) {
+            setSendButtonLoading(false);
+            showPageMsg(`${t.errNetwork} (${e.name || "Error"}: ${e.message || e})`, "#dc2626");
+            return;
+          }
+
+          await saveVoucherToCloud({
+            txId: txId,
+            passcode: pin6,
+            claimed: false,
+            category: "send",
+            typeLabel: `${t.send} (6-PIN Voucher)`,
+            senderName: user.name,
+            senderPhone: senderNorm,
+            recipientName: name,
+            recipientPhone: phone,
+            targetPhone: phone,
+            amount: pts,
+            fee: fee,
+            totalDeduct: totalDeduct,
+            note: note,
+            time: timeStr
+          });
+
+          const receiptBox = document.getElementById("voucher-receipt-box");
+          receiptBox.style.display = "block";
+          receiptBox.innerHTML = `
+            <div style="font-size:13px; font-weight:800; color:#065f46; margin-bottom:6px;">${t.voucherSentTitle}</div>
+            <div class="tx-res-row"><span class="tx-res-label">${t.phoneLabel}:</span><span class="tx-res-val">${phone}</span></div>
+            <div class="tx-res-row"><span class="tx-res-label">${t.txIdLabel}:</span><span class="tx-res-val" style="color:#1d4ed8;">${txId}</span></div>
+            <div class="tx-res-row"><span class="tx-res-label">${t.voucherPinLabel}:</span><span class="tx-res-val" style="color:#b45309; font-size:14px; letter-spacing:2px;">${pin6}</span></div>
+            <div class="tx-res-row"><span class="tx-res-label">${t.txAmount}:</span><span class="tx-res-val">${formatPt(pts)} PT</span></div>
+          `;
+
+          saveDB();
+          renderHome();
+          renderSubpageLogs();
           setSendButtonLoading(false);
-          showPageMsg(t.errRecipientNotFound, "#d93025");
+          showPageMsg(`${t.sendSuccess} (${t.txIdLabel}: ${txId} • PIN: ${pin6})`, "#059669");
+          resetStdFormFields();
           return;
         }
 
@@ -2387,7 +2743,7 @@
           await fbPut(`users/${sanitizePhoneKey(senderNorm)}`, user);
         } catch (e) {
           setSendButtonLoading(false);
-          showPageMsg(`${t.errNetwork} (${e.name || "Error"}: ${e.message || e})`, "#d93025");
+          showPageMsg(`${t.errNetwork} (${e.name || "Error"}: ${e.message || e})`, "#dc2626");
           return;
         }
 
@@ -2410,7 +2766,7 @@
         renderHome();
         renderSubpageLogs();
         setSendButtonLoading(false);
-        showPageMsg(`${t.sendSuccess} (${t.txIdLabel}: ${txId})`, "#0b5ed7");
+        showPageMsg(`${t.sendSuccess} (${t.txIdLabel}: ${txId})`, "#2563eb");
         resetStdFormFields();
         return;
       }
@@ -2452,7 +2808,7 @@
       renderHome();
       renderSubpageLogs();
       setSendButtonLoading(false);
-      showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#0b5ed7");
+      showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#2563eb");
       resetStdFormFields();
     }
 
@@ -2462,7 +2818,7 @@
       const t = textDict[lang];
 
       if (user.frozen) {
-        showPageMsg(t.errAccountFrozen, "#d93025");
+        showPageMsg(t.errAccountFrozen, "#dc2626");
         return;
       }
 
@@ -2473,7 +2829,7 @@
       const ref = document.getElementById("p2p-ref").value.trim();
 
       if (!party || pts <= 0) {
-        showPageMsg(t.errFill, "#d93025");
+        showPageMsg(t.errFill, "#dc2626");
         return;
       }
 
@@ -2494,7 +2850,7 @@
         });
       } else {
         if (pts > Number(user.points ?? 0)) {
-          showPageMsg(t.errLowPoint, "#d93025");
+          showPageMsg(t.errLowPoint, "#dc2626");
           return;
         }
         user.points = Number((Number(user.points ?? 0) - pts).toFixed(2));
@@ -2532,7 +2888,7 @@
       saveDB();
       renderHome();
       renderSubpageLogs();
-      showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#0b5ed7");
+      showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#2563eb");
 
       document.getElementById("p2p-user").value = "";
       document.getElementById("p2p-pts").value = "";
@@ -2545,7 +2901,7 @@
       const t = textDict[lang];
 
       if (user.frozen) {
-        showPageMsg(t.errAccountFrozen, "#d93025");
+        showPageMsg(t.errAccountFrozen, "#dc2626");
         return;
       }
 
@@ -2586,7 +2942,7 @@
       saveDB();
       renderHome();
       renderSubpageLogs();
-      showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#0b5ed7");
+      showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#2563eb");
     }
 
     async function submitShop() {
@@ -2595,7 +2951,7 @@
       const t = textDict[lang];
 
       if (user.frozen) {
-        showPageMsg(t.errAccountFrozen, "#d93025");
+        showPageMsg(t.errAccountFrozen, "#dc2626");
         return;
       }
 
@@ -2604,11 +2960,11 @@
       const note = document.getElementById("shop-note").value.trim();
 
       if (pts <= 0) {
-        showPageMsg(t.errFill, "#d93025");
+        showPageMsg(t.errFill, "#dc2626");
         return;
       }
       if (pts > Number(user.points ?? 0)) {
-        showPageMsg(t.errLowPoint, "#d93025");
+        showPageMsg(t.errLowPoint, "#dc2626");
         return;
       }
 
@@ -2649,7 +3005,7 @@
       saveDB();
       renderHome();
       renderSubpageLogs();
-      showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#0b5ed7");
+      showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#2563eb");
 
       document.getElementById("shop-pts").value = "";
       document.getElementById("shop-note").value = "";
@@ -2669,7 +3025,7 @@
 
       saveDB();
       renderHome();
-      showPageMsg(t.resetMsg, "#0b5ed7");
+      showPageMsg(t.resetMsg, "#2563eb");
     }
 
     function renderSubpageLogs() {
