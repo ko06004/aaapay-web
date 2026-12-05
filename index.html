@@ -42,6 +42,25 @@
       min-height: 16px;
     }
 
+    .fee-preview-box {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 12px;
+      color: #334155;
+      display: none;
+    }
+
+    .fee-preview-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2px;
+    }
+    .fee-preview-row:first-child { margin-top: 0; }
+
     /* Auth Screen (Login / Register) */
     .auth-screen {
       min-height: calc(100vh - 36px);
@@ -149,6 +168,16 @@
 
     .profile-name { font-size: 14px; font-weight: bold; }
     .profile-sub { font-size: 11px; color: #64748b; margin-top: 2px; }
+    .freeze-badge {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: bold;
+      background: #fee2e2;
+      color: #b91c1c;
+    }
     .profile-actions { display: flex; align-items: center; gap: 6px; }
 
     .lang-switch {
@@ -287,18 +316,21 @@
       margin-top: 2px;
     }
 
+    /* Reset နေရာမှာ ထည့်ထားတဲ့ Admin Panel ခလုတ် */
     .home-footer-row {
       display: flex;
       justify-content: flex-end;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
-    .reset-btn {
-      background: none;
-      border: none;
-      color: #6b7280;
+    .admin-entry-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
       font-size: 12px;
-      text-decoration: underline;
+      font-weight: bold;
+      padding: 6px 12px;
+      border-radius: 9px;
       cursor: pointer;
     }
 
@@ -384,6 +416,76 @@
 
     #page-msg { margin-top: 8px; font-size: 13px; font-weight: bold; }
 
+    /* Admin Sections */
+    .admin-section {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .admin-sec-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .inline-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .inline-row input {
+      margin-top: 0;
+      padding: 9px 10px;
+      font-size: 13px;
+    }
+
+    .small-btn {
+      padding: 9px 12px;
+      border: none;
+      border-radius: 9px;
+      background: #0b5ed7;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .small-btn.danger {
+      background: #d93025;
+    }
+
+    .small-btn.success {
+      background: #15803d;
+    }
+
+    .tx-result-card {
+      margin-top: 9px;
+      padding: 10px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      font-size: 12.5px;
+      line-height: 1.55;
+      display: none;
+    }
+
+    .tx-res-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed #e2e8f0;
+      padding: 3px 0;
+      gap: 8px;
+    }
+    .tx-res-row:last-child { border-bottom: none; }
+    .tx-res-label { color: #64748b; }
+    .tx-res-val { font-weight: bold; color: #0f172a; text-align: right; }
+
     /* P2P Market Demo Box */
     .p2p-box {
       margin-top: 14px;
@@ -448,6 +550,8 @@
 
     .log-main { font-size: 14px; font-weight: bold; color: #111827; }
     .log-sub { font-size: 12px; color: #4b5563; margin-top: 2px; }
+    .log-txid { font-size: 11.5px; color: #0f172a; font-weight: bold; margin-top: 2px; }
+    .log-fee { font-size: 11.5px; color: #64748b; margin-top: 2px; }
     .log-note { font-size: 12px; color: #374151; margin-top: 2px; font-style: italic; }
     .log-time { font-size: 11px; color: #9ca3af; margin-top: 2px; }
 
@@ -502,6 +606,7 @@
           <div>
             <div class="profile-name" id="user-display-name">User</div>
             <div class="profile-sub" id="user-display-phone">09...</div>
+            <div id="user-freeze-badge" class="freeze-badge" style="display:none;">Account Frozen</div>
           </div>
         </div>
         <div class="profile-actions">
@@ -563,8 +668,9 @@
       </div>
     </div>
 
+    <!-- Reset ခလုတ်နေရာတွင် Admin / Call Center စစ်ဆေးရေးခလုတ် -->
     <div class="home-footer-row">
-      <button class="reset-btn" id="reset-btn" onclick="resetCurrentUserLogs()">Reset</button>
+      <button class="admin-entry-btn" id="admin-entry-btn" onclick="openPage('admin')">Admin / စစ်ဆေး</button>
     </div>
   </div>
 
@@ -587,7 +693,8 @@
           <option value="U9">U9</option>
           <option value="Mytel">Mytel</option>
         </select>
-        <input type="number" id="amount-input" placeholder="PT ပမာဏ">
+        <input type="number" id="amount-input" placeholder="PT ပမာဏ" oninput="updateSendFeePreview()">
+        <div id="send-fee-preview" class="fee-preview-box"></div>
         <input type="text" id="note-input" placeholder="မှတ်တမ်း">
         <button class="submit-btn" id="std-submit-btn" onclick="submitStd()">အတည်ပြုမည်</button>
       </div>
@@ -639,10 +746,47 @@
         <button class="submit-btn" id="shop-submit-btn" onclick="submitShop()">Shop PT ဖြင့် ငွေရှင်းမည်</button>
       </div>
 
+      <!-- Form D: Admin / Call Center Panel -->
+      <div id="page-admin-form" style="display:none;">
+        <!-- 1. လုပ်ငန်းစဉ်နံပါတ် ပြန်စစ်ရန် -->
+        <div class="admin-section">
+          <div class="admin-sec-title" id="admin-tx-title">၁။ လုပ်ငန်းစဉ်နံပါတ် စစ်ဆေးရန်</div>
+          <div class="inline-row">
+            <input type="text" inputmode="numeric" id="tx-search-input" placeholder="လုပ်ငန်းစဉ်နံပါတ် ထည့်ပါ">
+            <button class="small-btn" id="tx-search-btn" onclick="searchTransactionById()">စစ်ဆေးမည်</button>
+          </div>
+          <div class="tx-result-card" id="tx-search-result"></div>
+        </div>
+
+        <!-- 2. အကောင့်ရှာရန် / Freeze လုပ်ရန် / လက်ကျန်ချိန်ညှိရန် -->
+        <div class="admin-section">
+          <div class="admin-sec-title" id="admin-acc-title">၂။ အကောင့် စစ်ဆေး / Freeze / လက်ကျန်ချိန်ညှိရန်</div>
+          <div class="inline-row">
+            <input type="tel" id="admin-target-phone" placeholder="ဖုန်းနံပါတ် (ဥပမာ 09...)">
+            <button class="small-btn" id="admin-find-btn" onclick="adminFindAccount()">အကောင့်ရှာ</button>
+          </div>
+          <div class="tx-result-card" id="admin-acc-info"></div>
+          <div class="inline-row" style="margin-top:8px;">
+            <button class="small-btn danger" id="admin-freeze-btn" onclick="adminToggleFreeze(true)">Freeze (ပိတ်)</button>
+            <button class="small-btn success" id="admin-unfreeze-btn" onclick="adminToggleFreeze(false)">Unfreeze (ဖွင့်)</button>
+          </div>
+          <div class="inline-row" style="margin-top:8px;">
+            <input type="number" id="admin-set-pts" placeholder="လက်ကျန် PT အသစ် (ဥပမာ 1000)">
+            <button class="small-btn" id="admin-pts-btn" onclick="adminUpdatePoints()">PT ချိန်ညှိ</button>
+          </div>
+        </div>
+
+        <!-- 3. လက်ရှိအကောင့် Reset -->
+        <div class="admin-section">
+          <div class="admin-sec-title" id="admin-reset-title">၃။ လက်ရှိအကောင့် မှတ်တမ်း Reset</div>
+          <button class="small-btn danger" id="reset-btn" onclick="resetCurrentUserLogs()">Reset (1,000 PT & Clear Logs)</button>
+        </div>
+      </div>
+
       <div id="page-msg"></div>
 
       <!-- သက်ဆိုင်ရာ စာမျက်နှာအလိုက် မှတ်တမ်း -->
-      <div class="subpage-history-box">
+      <div class="subpage-history-box" id="subpage-history-wrapper">
         <div class="subpage-history-title" id="subpage-history-title">မှတ်တမ်း</div>
         <div id="subpage-log-list"></div>
       </div>
@@ -652,7 +796,9 @@
   <script>
     const FIREBASE_DB_URL = "https://aaapay-pt-default-rtdb.firebaseio.com";
     const DB_KEY = "aaapay_accounts_db_v1";
+    const TX_LOCAL_KEY = "aaapay_tx_records_v1";
     const INITIAL_POINTS = 1000;
+    const SEND_FEE_RATE = 50 / 100000; // 100,000 PT လွှဲလျှင် ဝန်ဆောင်ခ 50 PT
 
     let lang = "mm";
     let activePage = "send";
@@ -662,6 +808,7 @@
     let isSendingPt = false;
     let lookupTimer = null;
     let resolvedRecipient = null;
+    let adminLoadedUser = null;
 
     const textDict = {
       mm: {
@@ -679,12 +826,29 @@
         errNetwork: "လိုင်းမကောင်းပါ သို့မဟုတ် ချိတ်ဆက်မှု နှေးနေပါသည်။ ထပ်မံကြိုးစားပါ။",
         logoutBtn: "Logout",
         pointLabel: "Point လက်ကျန်",
+        frozenBadge: "အကောင့် Freeze ဖြစ်နေပါသည်",
+        errAccountFrozen: "ဤအကောင့်ကို Freeze လုပ်ထားသဖြင့် လုပ်ဆောင်၍ မရပါ။ Admin/Call Center သို့ ဆက်သွယ်ပါ။",
         send: "PTလွှဲ",
         withdraw: "PTထုတ်",
         receive: "PTလက်ခံ",
         topup: "ဖုန်းဘေဖြည့်",
         p2p: "P2P",
         shop: "Shop",
+        admin: "Admin / စစ်ဆေးရေး",
+        adminEntryBtn: "Admin / စစ်ဆေး",
+        adminTxTitle: "၁။ လုပ်ငန်းစဉ်နံပါတ် စစ်ဆေးရန်",
+        adminAccTitle: "၂။ အကောင့် စစ်ဆေး / Freeze / လက်ကျန်ချိန်ညှိရန်",
+        adminResetTitle: "၃။ လက်ရှိအကောင့် Reset",
+        txSearchPh: "လုပ်ငန်းစဉ်အမှတ် ထည့်ပါ",
+        txSearchBtn: "စစ်ဆေးမည်",
+        txSearching: "လုပ်ငန်းစဉ် ရှာဖွေနေပါသည်...",
+        txNotFound: "ဤလုပ်ငန်းစဉ်အမှတ်ဖြင့် မှတ်တမ်း မတွေ့ပါ။",
+        txEnterId: "လုပ်ငန်းစဉ်အမှတ် ရိုက်ထည့်ပါ။",
+        txSender: "လွှဲသူ",
+        txRecipient: "လက်ခံသူ",
+        txType: "အမျိုးအစား",
+        txAmount: "လွှဲသည့်ပမာဏ",
+        txTime: "ရက်စွဲနှင့် အချိန်",
         adTitle: "ကြော်ညာ / Partner စာရင်း",
         backBtn: "← ပြန်သွားရန်",
         namePh: "အမည်",
@@ -701,6 +865,9 @@
         pageHistoryPrefix: "မှတ်တမ်း - ",
         emptyLog: "ဤစာမျက်နှာတွင် မှတ်တမ်း မရှိသေးပါ။",
         phoneLabel: "ဖုန်း",
+        txIdLabel: "လုပ်ငန်းစဉ်အမှတ်",
+        feeLabel: "ဝန်ဆောင်ခ",
+        totalDeductLabel: "စုစုပေါင်း နုတ်ယူမည်",
         noteLabel: "မှတ်တမ်း",
         errAuthFill: "ဖုန်းနံပါတ်နှင့် PIN ကို ထည့်ပါ။",
         errRegFill: "အမည်၊ ဖုန်းနံပါတ်နှင့် PIN (၄ လုံးအထက်) ထည့်ပါ။",
@@ -708,7 +875,7 @@
         errPhoneExists: "ဤဖုန်းနံပါတ်ဖြင့် အကောင့်ဖွင့်ပြီးသား ဖြစ်ပါသည်။ နောက်ထပ် အကောင့်ဖွင့်၍ မရပါ။",
         errLoginFail: "ဖုန်းနံပါတ် သို့မဟုတ် PIN မှားနေပါသည်။",
         errFill: "လိုအပ်သော အချက်အလက်နှင့် PT ပမာဏကို ထည့်ပါ။",
-        errLowPoint: "PT ပမာဏ မလုံလောက်ပါ။",
+        errLowPoint: "PT ပမာဏ မလုံလောက်ပါ။ (ဝန်ဆောင်ခ အပါအဝင် စစ်ဆေးပါ)",
         errRecipientNotFound: "လက်ခံသူ ဖုန်းနံပါတ် အကောင့် မတွေ့ပါ။",
         errSelfTransfer: "မိမိအကောင့်ကိုယ်တိုင်သို့ PT လွှဲ၍ မရပါ။",
         lookupSearching: "လက်ခံသူ အကောင့် ရှာနေပါသည်...",
@@ -718,7 +885,12 @@
         sendingLoading: "PT လွှဲနေပါသည်...",
         sendSuccess: "PT လွှဲခြင်း အောင်မြင်ပါသည်။",
         savedMsg: "မှတ်တမ်း သိမ်းပြီးပါပြီ။",
-        resetMsg: "မူလ 1,000 PT နှင့် မှတ်တမ်းများ ပြန်သတ်မှတ်ပြီးပါပြီ။"
+        resetMsg: "မူလ 1,000 PT နှင့် မှတ်တမ်းများ ပြန်သတ်မှတ်ပြီးပါပြီ။",
+        adminAccNotFound: "ဤဖုန်းနံပါတ်ဖြင့် အကောင့် မတွေ့ပါ။",
+        adminSelectAccFirst: "အရင်ဆုံး ဖုန်းနံပါတ်ထည့်ပြီး အကောင့်ရှာပါ။",
+        adminFrozenOk: "အကောင့်ကို Freeze (ပိတ်) လိုက်ပါပြီ။",
+        adminUnfrozenOk: "အကောင့်ကို Unfreeze (ပြန်ဖွင့်) လိုက်ပါပြီ။",
+        adminPtsOk: "လက်ကျန် PT ကို ချိန်ညှိပြီးပါပြီ။"
       },
       en: {
         tabLogin: "Login",
@@ -735,12 +907,29 @@
         errNetwork: "Weak connection or timeout. Please try again.",
         logoutBtn: "Logout",
         pointLabel: "Point Balance",
+        frozenBadge: "Account Frozen",
+        errAccountFrozen: "This account is frozen. Please contact Admin / Call Center.",
         send: "Send PT",
         withdraw: "Withdraw PT",
         receive: "Receive PT",
         topup: "Mobile Top-up",
         p2p: "P2P",
         shop: "Shop",
+        admin: "Admin / Support",
+        adminEntryBtn: "Admin / Support",
+        adminTxTitle: "1. Check Transaction ID",
+        adminAccTitle: "2. Account Lookup / Freeze / Adjust PT",
+        adminResetTitle: "3. Reset Current Account",
+        txSearchPh: "Enter Transaction ID",
+        txSearchBtn: "Check",
+        txSearching: "Searching transaction...",
+        txNotFound: "No transaction found with this ID.",
+        txEnterId: "Please enter a Transaction ID.",
+        txSender: "Sender",
+        txRecipient: "Recipient",
+        txType: "Type",
+        txAmount: "Amount",
+        txTime: "Date & Time",
         adTitle: "Ads / Partners",
         backBtn: "← Back",
         namePh: "Name",
@@ -757,6 +946,9 @@
         pageHistoryPrefix: "History - ",
         emptyLog: "No history in this page yet.",
         phoneLabel: "Phone",
+        txIdLabel: "Transaction ID",
+        feeLabel: "Service Fee",
+        totalDeductLabel: "Total Deduction",
         noteLabel: "Note",
         errAuthFill: "Please enter phone number and PIN.",
         errRegFill: "Please enter name, phone number, and PIN (min 4 digits).",
@@ -764,7 +956,7 @@
         errPhoneExists: "An account with this phone number already exists. Multiple accounts are not allowed.",
         errLoginFail: "Invalid phone number or PIN.",
         errFill: "Please fill required details and PT amount.",
-        errLowPoint: "Insufficient PT balance.",
+        errLowPoint: "Insufficient PT balance (including service fee).",
         errRecipientNotFound: "Recipient account not found.",
         errSelfTransfer: "Cannot send PT to your own account.",
         lookupSearching: "Looking up recipient...",
@@ -774,9 +966,273 @@
         sendingLoading: "Sending PT...",
         sendSuccess: "PT transfer succeeded.",
         savedMsg: "Record saved.",
-        resetMsg: "Reset to 1,000 PT and cleared history."
+        resetMsg: "Reset to 1,000 PT and cleared history.",
+        adminAccNotFound: "Account not found for this phone number.",
+        adminSelectAccFirst: "Please search an account first.",
+        adminFrozenOk: "Account has been frozen.",
+        adminUnfrozenOk: "Account has been unfrozen.",
+        adminPtsOk: "Account PT balance updated."
       }
     };
+
+    function generateTxId() {
+      return String(Math.floor(1000000000 + Math.random() * 9000000000));
+    }
+
+    function saveLocalTxRecord(txRecord) {
+      try {
+        const raw = localStorage.getItem(TX_LOCAL_KEY);
+        const map = raw ? JSON.parse(raw) : {};
+        map[txRecord.txId] = txRecord;
+        localStorage.setItem(TX_LOCAL_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function getLocalTxRecord(txId) {
+      try {
+        const raw = localStorage.getItem(TX_LOCAL_KEY);
+        const map = raw ? JSON.parse(raw) : {};
+        return map[txId] || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function saveTxRecordToCloud(txRecord) {
+      saveLocalTxRecord(txRecord);
+      try {
+        await fbPut(`transactions/${txRecord.txId}`, txRecord);
+      } catch (e) {}
+    }
+
+    async function searchTransactionById() {
+      const t = textDict[lang];
+      const rawId = document.getElementById("tx-search-input").value.trim().replace(/\D/g, "");
+      const resBox = document.getElementById("tx-search-result");
+
+      if (!rawId) {
+        resBox.style.display = "block";
+        resBox.innerHTML = `<span style="color:#d93025; font-weight:bold;">${t.txEnterId}</span>`;
+        return;
+      }
+
+      resBox.style.display = "block";
+      resBox.innerHTML = `<span style="color:#475569; font-weight:bold;">${t.txSearching}</span>`;
+
+      let tx = null;
+      try {
+        tx = await fbGet(`transactions/${rawId}`);
+      } catch (e) {}
+
+      if (!tx) {
+        tx = getLocalTxRecord(rawId);
+      }
+
+      if (!tx) {
+        resBox.innerHTML = `<span style="color:#d93025; font-weight:bold;">${t.txNotFound}</span>`;
+        return;
+      }
+
+      const senderStr = tx.senderName ? `${tx.senderName} (${tx.senderPhone || "-"})` : (tx.senderPhone || "-");
+      const recipientStr = tx.recipientName ? `${tx.recipientName} (${tx.recipientPhone || "-"})` : (tx.recipientPhone || "-");
+
+      resBox.innerHTML = `
+        <div class="tx-res-row">
+          <span class="tx-res-label">${t.txIdLabel}:</span>
+          <span class="tx-res-val" style="color:#0b5ed7;">${tx.txId}</span>
+        </div>
+        <div class="tx-res-row">
+          <span class="tx-res-label">${t.txType}:</span>
+          <span class="tx-res-val">${tx.typeLabel || tx.category || "-"}</span>
+        </div>
+        <div class="tx-res-row">
+          <span class="tx-res-label">${t.txSender}:</span>
+          <span class="tx-res-val">${senderStr}</span>
+        </div>
+        <div class="tx-res-row">
+          <span class="tx-res-label">${t.txRecipient}:</span>
+          <span class="tx-res-val">${recipientStr}</span>
+        </div>
+        <div class="tx-res-row">
+          <span class="tx-res-label">${t.txAmount}:</span>
+          <span class="tx-res-val" style="color:#d93025;">${formatPt(tx.amount)} PT</span>
+        </div>
+        <div class="tx-res-row">
+          <span class="tx-res-label">${t.feeLabel}:</span>
+          <span class="tx-res-val">${formatPt(tx.fee || 0)} PT</span>
+        </div>
+        <div class="tx-res-row">
+          <span class="tx-res-label">${t.txTime}:</span>
+          <span class="tx-res-val">${tx.time || "-"}</span>
+        </div>
+        ${tx.note ? `
+        <div class="tx-res-row">
+          <span class="tx-res-label">${t.noteLabel}:</span>
+          <span class="tx-res-val">${tx.note}</span>
+        </div>` : ""}
+      `;
+    }
+
+    function renderAdminAccountCard(u) {
+      const box = document.getElementById("admin-acc-info");
+      if (!u) {
+        box.style.display = "none";
+        box.innerHTML = "";
+        return;
+      }
+      const statusText = u.frozen ? "FROZEN (ပိတ်ထားသည်)" : "ACTIVE (ပုံမှန်)";
+      const statusColor = u.frozen ? "#d93025" : "#15803d";
+      box.style.display = "block";
+      box.innerHTML = `
+        <div class="tx-res-row">
+          <span class="tx-res-label">Name:</span>
+          <span class="tx-res-val">${u.name}</span>
+        </div>
+        <div class="tx-res-row">
+          <span class="tx-res-label">Phone:</span>
+          <span class="tx-res-val">${u.phone}</span>
+        </div>
+        <div class="tx-res-row">
+          <span class="tx-res-label">Balance:</span>
+          <span class="tx-res-val" style="color:#0b5ed7;">${formatPt(u.points || 0)} PT</span>
+        </div>
+        <div class="tx-res-row">
+          <span class="tx-res-label">Status:</span>
+          <span class="tx-res-val" style="color:${statusColor};">${statusText}</span>
+        </div>
+      `;
+    }
+
+    async function adminFindAccount() {
+      const t = textDict[lang];
+      const rawPhone = document.getElementById("admin-target-phone").value.trim();
+      const phoneNorm = normalizePhone(rawPhone);
+      if (!phoneNorm) {
+        showPageMsg(t.errPhoneInvalid, "#d93025");
+        return;
+      }
+
+      let found = null;
+      const key = sanitizePhoneKey(phoneNorm);
+      try {
+        const cloudU = await fbGet(`users/${key}`);
+        if (cloudU) {
+          cloudU.phone = normalizePhone(cloudU.phone || phoneNorm);
+          cloudU.points = Number(cloudU.points ?? INITIAL_POINTS);
+          cloudU.logs = Array.isArray(cloudU.logs) ? cloudU.logs : [];
+          cloudU.frozen = Boolean(cloudU.frozen);
+          found = cloudU;
+          db.users[phoneNorm] = found;
+          saveDB();
+        }
+      } catch (e) {}
+
+      if (!found && db.users[phoneNorm]) {
+        found = db.users[phoneNorm];
+      }
+
+      if (!found) {
+        adminLoadedUser = null;
+        renderAdminAccountCard(null);
+        showPageMsg(t.adminAccNotFound, "#d93025");
+        return;
+      }
+
+      adminLoadedUser = found;
+      document.getElementById("admin-set-pts").value = Number(found.points ?? 0);
+      renderAdminAccountCard(found);
+      showPageMsg("", "#0b5ed7");
+    }
+
+    async function adminToggleFreeze(shouldFreeze) {
+      const t = textDict[lang];
+      if (!adminLoadedUser) {
+        showPageMsg(t.adminSelectAccFirst, "#d93025");
+        return;
+      }
+      const norm = normalizePhone(adminLoadedUser.phone);
+      const key = sanitizePhoneKey(norm);
+      adminLoadedUser.frozen = Boolean(shouldFreeze);
+      db.users[norm] = adminLoadedUser;
+
+      try {
+        await fbPut(`users/${key}`, adminLoadedUser);
+      } catch (e) {}
+
+      saveDB();
+      renderAdminAccountCard(adminLoadedUser);
+      renderHome();
+      showPageMsg(shouldFreeze ? t.adminFrozenOk : t.adminUnfrozenOk, shouldFreeze ? "#d93025" : "#15803d");
+    }
+
+    async function adminUpdatePoints() {
+      const t = textDict[lang];
+      if (!adminLoadedUser) {
+        showPageMsg(t.adminSelectAccFirst, "#d93025");
+        return;
+      }
+      const newPts = Number(document.getElementById("admin-set-pts").value);
+      if (!Number.isFinite(newPts) || newPts < 0) {
+        showPageMsg(t.errFill, "#d93025");
+        return;
+      }
+
+      const norm = normalizePhone(adminLoadedUser.phone);
+      const key = sanitizePhoneKey(norm);
+      adminLoadedUser.points = Number(newPts.toFixed(2));
+      db.users[norm] = adminLoadedUser;
+
+      try {
+        await fbPut(`users/${key}`, adminLoadedUser);
+      } catch (e) {}
+
+      saveDB();
+      renderAdminAccountCard(adminLoadedUser);
+      renderHome();
+      showPageMsg(t.adminPtsOk, "#0b5ed7");
+    }
+
+    function calcSendFee(pts) {
+      const amt = Number(pts) || 0;
+      if (amt <= 0) return 0;
+      return Number((amt * SEND_FEE_RATE).toFixed(2));
+    }
+
+    function formatPt(num) {
+      const val = Number(num) || 0;
+      return val.toLocaleString(undefined, { maximumFractionDigits: 2 });
+    }
+
+    function updateSendFeePreview() {
+      const box = document.getElementById("send-fee-preview");
+      if (activePage !== "send") {
+        box.style.display = "none";
+        return;
+      }
+      const rawVal = document.getElementById("amount-input").value;
+      const amt = Number(rawVal) || 0;
+      if (!rawVal || amt <= 0) {
+        box.style.display = "none";
+        box.innerHTML = "";
+        return;
+      }
+
+      const t = textDict[lang];
+      const fee = calcSendFee(amt);
+      const total = Number((amt + fee).toFixed(2));
+
+      box.style.display = "block";
+      box.innerHTML = `
+        <div class="fee-preview-row">
+          <span>${t.feeLabel} (50 / 100,000):</span>
+          <b style="color:#d93025;">${formatPt(fee)} PT</b>
+        </div>
+        <div class="fee-preview-row">
+          <span>${t.totalDeductLabel}:</span>
+          <b style="color:#0b5ed7;">${formatPt(total)} PT</b>
+        </div>
+      `;
+    }
 
     function normalizePhone(phone) {
       let digits = String(phone || "").replace(/\D/g, "");
@@ -798,7 +1254,7 @@
       const timeoutId = setTimeout(() => controller.abort(), 25000);
       try {
         const res = await fetch(`${FIREBASE_DB_URL}/${path}.json`, { signal: controller.signal });
-        if (!res.ok) throw new Error("Firebase GET failed");
+        if (!res.ok) throw new Error("Firebase GET failed (" + res.status + ")");
         return await res.json();
       } finally {
         clearTimeout(timeoutId);
@@ -815,7 +1271,7 @@
           body: JSON.stringify(data),
           signal: controller.signal
         });
-        if (!res.ok) throw new Error("Firebase PUT failed");
+        if (!res.ok) throw new Error("Firebase PUT failed (" + res.status + ")");
         return await res.json();
       } finally {
         clearTimeout(timeoutId);
@@ -842,7 +1298,7 @@
       if (loading) {
         btn.innerHTML = `<span class="btn-spinner"></span>${t.sendingLoading}`;
       } else {
-        btn.innerHTML = t[activePage];
+        btn.innerHTML = t[activePage] || t.send;
       }
     }
 
@@ -885,6 +1341,7 @@
           cloudUser.logs = Array.isArray(cloudUser.logs) ? cloudUser.logs : [];
           cloudUser.points = Number(cloudUser.points ?? INITIAL_POINTS);
           cloudUser.phone = normalizePhone(cloudUser.phone || norm);
+          cloudUser.frozen = Boolean(cloudUser.frozen);
           db.users[norm] = cloudUser;
           currentPhone = norm;
           saveDB();
@@ -898,6 +1355,7 @@
       saveDB();
       applyLanguage();
       renderHome();
+      updateSendFeePreview();
     }
 
     function applyLanguage() {
@@ -920,6 +1378,7 @@
 
       document.getElementById("logout-btn").innerText = t.logoutBtn;
       document.getElementById("point-label").innerText = t.pointLabel;
+      document.getElementById("user-freeze-badge").innerText = t.frozenBadge;
 
       document.getElementById("btn-send").innerText = t.send;
       document.getElementById("btn-withdraw").innerText = t.withdraw;
@@ -927,6 +1386,14 @@
       document.getElementById("btn-topup").innerText = t.topup;
       document.getElementById("btn-p2p").innerText = t.p2p;
       document.getElementById("btn-shop").innerText = t.shop;
+      document.getElementById("admin-entry-btn").innerText = t.adminEntryBtn;
+
+      document.getElementById("admin-tx-title").innerText = t.adminTxTitle;
+      document.getElementById("admin-acc-title").innerText = t.adminAccTitle;
+      document.getElementById("admin-reset-title").innerText = t.adminResetTitle;
+      document.getElementById("tx-search-input").placeholder = t.txSearchPh;
+      document.getElementById("tx-search-btn").innerText = t.txSearchBtn;
+
       document.getElementById("ad-title").innerText = t.adTitle;
 
       document.getElementById("back-btn").innerText = t.backBtn;
@@ -944,8 +1411,8 @@
       document.getElementById("shop-note").placeholder = t.shopNotePh;
       document.getElementById("shop-submit-btn").innerText = t.shopSubmit;
 
-      document.getElementById("subpage-title").innerText = t[activePage];
-      document.getElementById("subpage-history-title").innerText = t.pageHistoryPrefix + t[activePage];
+      document.getElementById("subpage-title").innerText = t[activePage] || t.send;
+      document.getElementById("subpage-history-title").innerText = t.pageHistoryPrefix + (t[activePage] || "");
       setSendButtonLoading(isSendingPt);
     }
 
@@ -1006,6 +1473,7 @@
         phone: phone,
         pin: pin,
         points: INITIAL_POINTS,
+        frozen: false,
         logs: []
       };
 
@@ -1048,6 +1516,7 @@
           cloudUser.logs = Array.isArray(cloudUser.logs) ? cloudUser.logs : [];
           cloudUser.points = Number(cloudUser.points ?? INITIAL_POINTS);
           cloudUser.phone = normalizePhone(cloudUser.phone || phone);
+          cloudUser.frozen = Boolean(cloudUser.frozen);
           db.users[phone] = cloudUser;
           user = cloudUser;
         }
@@ -1095,12 +1564,15 @@
       const nameInput = document.getElementById("person-name");
       const phoneInput = document.getElementById("phone-num");
       const statusEl = document.getElementById("recipient-lookup-status");
+      const feeBox = document.getElementById("send-fee-preview");
 
       phoneInput.value = "";
       nameInput.value = "";
       document.getElementById("amount-input").value = "";
       document.getElementById("note-input").value = "";
       statusEl.innerText = "";
+      feeBox.style.display = "none";
+      feeBox.innerHTML = "";
 
       if (activePage === "send") {
         nameInput.readOnly = true;
@@ -1183,12 +1655,14 @@
       activePage = pageName;
       document.getElementById("page-msg").innerText = "";
 
-      document.getElementById("subpage-title").innerText = t[pageName];
-      document.getElementById("subpage-history-title").innerText = t.pageHistoryPrefix + t[pageName];
+      document.getElementById("subpage-title").innerText = t[pageName] || t.send;
+      document.getElementById("subpage-history-title").innerText = t.pageHistoryPrefix + (t[pageName] || "");
 
       document.getElementById("page-std-form").style.display = "none";
       document.getElementById("page-p2p-form").style.display = "none";
       document.getElementById("page-shop-form").style.display = "none";
+      document.getElementById("page-admin-form").style.display = "none";
+      document.getElementById("subpage-history-wrapper").style.display = "block";
 
       if (pageName === "send" || pageName === "withdraw" || pageName === "receive" || pageName === "topup") {
         document.getElementById("page-std-form").style.display = "block";
@@ -1200,6 +1674,9 @@
         updateP2pDirText();
       } else if (pageName === "shop") {
         document.getElementById("page-shop-form").style.display = "block";
+      } else if (pageName === "admin") {
+        document.getElementById("page-admin-form").style.display = "block";
+        document.getElementById("subpage-history-wrapper").style.display = "none";
       }
 
       refreshCurrentUserFromCloud();
@@ -1239,6 +1716,11 @@
       if (!user) return;
       const t = textDict[lang];
 
+      if (user.frozen) {
+        showPageMsg(t.errAccountFrozen, "#d93025");
+        return;
+      }
+
       const rawPhone = document.getElementById("phone-num").value.trim();
       const phone = normalizePhone(rawPhone);
       let name = document.getElementById("person-name").value.trim();
@@ -1259,11 +1741,20 @@
       setSendButtonLoading(true);
       await refreshCurrentUserFromCloud();
 
+      if (user.frozen) {
+        setSendButtonLoading(false);
+        showPageMsg(t.errAccountFrozen, "#d93025");
+        return;
+      }
+
       const senderNorm = normalizePhone(user.phone);
       const currentPts = Number(user.points ?? 0);
       const isPlus = (activePage === "receive");
+      const fee = (activePage === "send") ? calcSendFee(pts) : 0;
+      const totalDeduct = Number((pts + fee).toFixed(2));
+      const txId = generateTxId();
 
-      if (!isPlus && pts > currentPts) {
+      if (!isPlus && totalDeduct > currentPts) {
         setSendButtonLoading(false);
         showPageMsg(t.errLowPoint, "#d93025");
         return;
@@ -1307,23 +1798,27 @@
         name = recipient.name || name || phone;
         document.getElementById("person-name").value = name;
 
-        recipient.points = Number(recipient.points ?? 0) + pts;
+        recipient.points = Number((Number(recipient.points ?? 0) + pts).toFixed(2));
         recipient.logs.unshift({
           category: "receive",
+          txId: txId,
           title: `${t.receive} • ${user.name}`,
           phone: senderNorm,
-          amountText: `+${pts.toLocaleString()} PT`,
+          amountText: `+${formatPt(pts)} PT`,
+          feeText: "0 PT",
           isPlus: true,
           note: note || `From ${senderNorm}`,
           time: timeStr
         });
 
-        user.points = currentPts - pts;
+        user.points = Number((currentPts - totalDeduct).toFixed(2));
         user.logs.unshift({
           category: "send",
+          txId: txId,
           title: `${t.send} • ${name}`,
           phone: phone,
-          amountText: `-${pts.toLocaleString()} PT`,
+          amountText: `-${formatPt(totalDeduct)} PT`,
+          feeText: `${formatPt(fee)} PT`,
           isPlus: false,
           note: note,
           time: timeStr
@@ -1338,27 +1833,42 @@
         } catch (e) {
           setSendButtonLoading(false);
           showPageMsg(`${t.errNetwork} (${e.name || "Error"}: ${e.message || e})`, "#d93025");
-
           return;
         }
+
+        await saveTxRecordToCloud({
+          txId: txId,
+          category: "send",
+          typeLabel: t.send,
+          senderName: user.name,
+          senderPhone: senderNorm,
+          recipientName: name,
+          recipientPhone: phone,
+          amount: pts,
+          fee: fee,
+          totalDeduct: totalDeduct,
+          note: note,
+          time: timeStr
+        });
 
         saveDB();
         renderHome();
         renderSubpageLogs();
         setSendButtonLoading(false);
-        showPageMsg(t.sendSuccess, "#0b5ed7");
+        showPageMsg(`${t.sendSuccess} (${t.txIdLabel}: ${txId})`, "#0b5ed7");
         resetStdFormFields();
         return;
       }
 
-      if (isPlus) user.points = currentPts + pts;
-      else user.points = currentPts - pts;
+      if (isPlus) user.points = Number((currentPts + pts).toFixed(2));
+      else user.points = Number((currentPts - pts).toFixed(2));
 
       user.logs.unshift({
         category: activePage,
+        txId: txId,
         title: t[activePage] + (activePage === "topup" ? ` (${operator})` : "") + ` • ${name}`,
         phone: phone || rawPhone,
-        amountText: (isPlus ? "+" : "-") + pts.toLocaleString() + " PT",
+        amountText: (isPlus ? "+" : "-") + formatPt(pts) + " PT",
         isPlus: isPlus,
         note: note,
         time: timeStr
@@ -1368,11 +1878,26 @@
         await fbPut(`users/${sanitizePhoneKey(senderNorm)}`, user);
       } catch (e) {}
 
+      await saveTxRecordToCloud({
+        txId: txId,
+        category: activePage,
+        typeLabel: t[activePage],
+        senderName: isPlus ? name : user.name,
+        senderPhone: isPlus ? (phone || rawPhone) : senderNorm,
+        recipientName: isPlus ? user.name : name,
+        recipientPhone: isPlus ? senderNorm : (phone || rawPhone),
+        amount: pts,
+        fee: 0,
+        totalDeduct: pts,
+        note: note,
+        time: timeStr
+      });
+
       saveDB();
       renderHome();
       renderSubpageLogs();
       setSendButtonLoading(false);
-      showPageMsg(t.savedMsg, "#0b5ed7");
+      showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#0b5ed7");
       resetStdFormFields();
     }
 
@@ -1380,6 +1905,11 @@
       const user = getCurrentUser();
       if (!user) return;
       const t = textDict[lang];
+
+      if (user.frozen) {
+        showPageMsg(t.errAccountFrozen, "#d93025");
+        return;
+      }
 
       const dir = document.getElementById("p2p-dir").value;
       const channel = document.getElementById("p2p-channel").value;
@@ -1392,31 +1922,36 @@
         return;
       }
 
+      const txId = generateTxId();
+      const timeStr = nowTime();
+
       if (dir === "buy") {
-        user.points = Number(user.points ?? 0) + pts;
+        user.points = Number((Number(user.points ?? 0) + pts).toFixed(2));
         user.logs.unshift({
           category: "p2p",
+          txId: txId,
           title: `P2P Buy (${channel}) • ${party}`,
           phone: "",
-          amountText: `+${pts.toLocaleString()} PT`,
+          amountText: `+${formatPt(pts)} PT`,
           isPlus: true,
           note: ref || `Pay via ${channel}`,
-          time: nowTime()
+          time: timeStr
         });
       } else {
         if (pts > Number(user.points ?? 0)) {
           showPageMsg(t.errLowPoint, "#d93025");
           return;
         }
-        user.points = Number(user.points ?? 0) - pts;
+        user.points = Number((Number(user.points ?? 0) - pts).toFixed(2));
         user.logs.unshift({
           category: "p2p",
+          txId: txId,
           title: `P2P Sell (${channel}) • ${party}`,
           phone: "",
-          amountText: `-${pts.toLocaleString()} PT`,
+          amountText: `-${formatPt(pts)} PT`,
           isPlus: false,
           note: ref || `Receive ${channel}`,
-          time: nowTime()
+          time: timeStr
         });
       }
 
@@ -1424,10 +1959,25 @@
         await fbPut(`users/${sanitizePhoneKey(user.phone)}`, user);
       } catch (e) {}
 
+      await saveTxRecordToCloud({
+        txId: txId,
+        category: "p2p",
+        typeLabel: dir === "buy" ? `P2P Buy (${channel})` : `P2P Sell (${channel})`,
+        senderName: dir === "buy" ? party : user.name,
+        senderPhone: dir === "buy" ? channel : user.phone,
+        recipientName: dir === "buy" ? user.name : party,
+        recipientPhone: dir === "buy" ? user.phone : channel,
+        amount: pts,
+        fee: 0,
+        totalDeduct: pts,
+        note: ref,
+        time: timeStr
+      });
+
       saveDB();
       renderHome();
       renderSubpageLogs();
-      showPageMsg(t.savedMsg, "#0b5ed7");
+      showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#0b5ed7");
 
       document.getElementById("p2p-user").value = "";
       document.getElementById("p2p-pts").value = "";
@@ -1439,31 +1989,60 @@
       if (!user) return;
       const t = textDict[lang];
 
-      user.points = Number(user.points ?? 0) + pts;
+      if (user.frozen) {
+        showPageMsg(t.errAccountFrozen, "#d93025");
+        return;
+      }
+
+      const txId = generateTxId();
+      const timeStr = nowTime();
+
+      user.points = Number((Number(user.points ?? 0) + pts).toFixed(2));
       user.logs.unshift({
         category: "p2p",
+        txId: txId,
         title: `P2P Buy (${channel}) • ${seller}`,
         phone: "",
-        amountText: `+${pts.toLocaleString()} PT`,
+        amountText: `+${formatPt(pts)} PT`,
         isPlus: true,
         note: "Demo P2P Offer",
-        time: nowTime()
+        time: timeStr
       });
 
       try {
         await fbPut(`users/${sanitizePhoneKey(user.phone)}`, user);
       } catch (e) {}
 
+      await saveTxRecordToCloud({
+        txId: txId,
+        category: "p2p",
+        typeLabel: `P2P Buy (${channel})`,
+        senderName: seller,
+        senderPhone: channel,
+        recipientName: user.name,
+        recipientPhone: user.phone,
+        amount: pts,
+        fee: 0,
+        totalDeduct: pts,
+        note: "Demo P2P Offer",
+        time: timeStr
+      });
+
       saveDB();
       renderHome();
       renderSubpageLogs();
-      showPageMsg(t.savedMsg, "#0b5ed7");
+      showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#0b5ed7");
     }
 
     async function submitShop() {
       const user = getCurrentUser();
       if (!user) return;
       const t = textDict[lang];
+
+      if (user.frozen) {
+        showPageMsg(t.errAccountFrozen, "#d93025");
+        return;
+      }
 
       const shopName = document.getElementById("shop-select").value;
       const pts = Number(document.getElementById("shop-pts").value);
@@ -1478,25 +2057,44 @@
         return;
       }
 
-      user.points = Number(user.points ?? 0) - pts;
+      const txId = generateTxId();
+      const timeStr = nowTime();
+
+      user.points = Number((Number(user.points ?? 0) - pts).toFixed(2));
       user.logs.unshift({
         category: "shop",
+        txId: txId,
         title: `Shop • ${shopName}`,
         phone: "",
-        amountText: `-${pts.toLocaleString()} PT`,
+        amountText: `-${formatPt(pts)} PT`,
         isPlus: false,
         note: note || "Shop PT Payment",
-        time: nowTime()
+        time: timeStr
       });
 
       try {
         await fbPut(`users/${sanitizePhoneKey(user.phone)}`, user);
       } catch (e) {}
 
+      await saveTxRecordToCloud({
+        txId: txId,
+        category: "shop",
+        typeLabel: "Shop",
+        senderName: user.name,
+        senderPhone: user.phone,
+        recipientName: shopName,
+        recipientPhone: "Shop",
+        amount: pts,
+        fee: 0,
+        totalDeduct: pts,
+        note: note || "Shop PT Payment",
+        time: timeStr
+      });
+
       saveDB();
       renderHome();
       renderSubpageLogs();
-      showPageMsg(t.savedMsg, "#0b5ed7");
+      showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#0b5ed7");
 
       document.getElementById("shop-pts").value = "";
       document.getElementById("shop-note").value = "";
@@ -1516,7 +2114,7 @@
 
       saveDB();
       renderHome();
-      alert(t.resetMsg);
+      showPageMsg(t.resetMsg, "#0b5ed7");
     }
 
     function renderSubpageLogs() {
@@ -1538,7 +2136,9 @@
         div.innerHTML = `
           <div>
             <div class="log-main">${item.title}</div>
+            ${item.txId ? `<div class="log-txid">${t.txIdLabel}: ${item.txId}</div>` : ""}
             ${item.phone ? `<div class="log-sub">${t.phoneLabel}: ${item.phone}</div>` : ""}
+            ${item.feeText ? `<div class="log-fee">${t.feeLabel}: ${item.feeText}</div>` : ""}
             ${item.note ? `<div class="log-note">${t.noteLabel}: ${item.note}</div>` : ""}
             <div class="log-time">${item.time}</div>
           </div>
@@ -1556,7 +2156,8 @@
       document.getElementById("user-avatar").innerText = initialChar;
       document.getElementById("user-display-name").innerText = user.name;
       document.getElementById("user-display-phone").innerText = user.phone;
-      document.getElementById("point-balance").innerText = Number(user.points || 0).toLocaleString();
+      document.getElementById("point-balance").innerText = formatPt(user.points || 0);
+      document.getElementById("user-freeze-badge").style.display = user.frozen ? "inline-block" : "none";
 
       if (document.getElementById("subpage-overlay").style.display === "block") {
         renderSubpageLogs();
