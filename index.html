@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AAApay PT Account & Wallet</title>
+  <title>AAApay PT Account &amp; Wallet</title>
   <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -20,7 +20,6 @@
       color: #0f172a;
     }
 
-    /* Loading Spinner */
     .btn-spinner {
       display: inline-block;
       width: 15px;
@@ -146,6 +145,12 @@
     }
 
     .kyc-pill.lv2 {
+      background: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #3b82f6;
+    }
+
+    .kyc-pill.lv3 {
       background: #dcfce7;
       color: #166534;
       border: 1px solid #22c55e;
@@ -181,6 +186,121 @@
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
+    }
+
+    /* Profile List Rows (Screenshot style) */
+    .profile-menu-list {
+      margin-top: 4px;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .profile-group-header {
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #475569;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .profile-group-header:first-child {
+      border-top: none;
+    }
+
+    .profile-row-btn {
+      width: 100%;
+      border: none;
+      background: #ffffff;
+      padding: 13px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      border-bottom: 1px solid #f1f5f9;
+      text-align: left;
+      transition: background 0.12s ease;
+    }
+    .profile-row-btn:last-child {
+      border-bottom: none;
+    }
+    .profile-row-btn:active {
+      background: #f1f5f9;
+    }
+
+    .profile-row-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .profile-row-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .profile-row-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .profile-row-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      flex-shrink: 0;
+    }
+
+    .lang-chip-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .lang-choice-btn {
+      padding: 10px 8px;
+      border-radius: 11px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .lang-choice-btn.active {
+      border-color: #2563eb;
+      background: linear-gradient(135deg, #2563eb, #dc2626);
+      color: #ffffff;
+    }
+
+    .info-rule-card {
+      padding: 12px;
+      border-radius: 13px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      margin-top: 10px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #1e293b;
     }
 
     .face-scan-box {
@@ -437,6 +557,19 @@
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
     }
 
+    .link-action-btn {
+      margin-top: 8px;
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #1d4ed8;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 4px;
+    }
+
     #auth-msg {
       margin-top: 10px;
       font-size: 13px;
@@ -456,7 +589,7 @@
       box-shadow: 0 18px 40px rgba(15, 23, 42, 0.32);
     }
 
-    /* Profile Box - Clean & Overflow Safe */
+    /* Profile Box */
     .profile-box {
       background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
       border: 1px solid #dbeafe;
@@ -476,7 +609,6 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
     .profile-left {
@@ -488,8 +620,8 @@
     }
 
     .profile-avatar {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: linear-gradient(135deg, #dc2626, #2563eb);
       color: white;
@@ -497,7 +629,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      font-size: 16px;
       box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
       flex-shrink: 0;
     }
@@ -508,7 +640,7 @@
     }
 
     .profile-name {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 800;
       color: #0f172a;
       word-break: break-word;
@@ -520,6 +652,22 @@
       margin-top: 2px;
       font-weight: 600;
       word-break: break-all;
+    }
+
+    .profile-chevron-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .freeze-badge {
@@ -554,9 +702,9 @@
     .lang-btn {
       border: none;
       background: transparent;
-      padding: 5px 8px;
+      padding: 5px 7px;
       border-radius: 8px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: #334155;
       cursor: pointer;
@@ -970,7 +1118,8 @@
         <div class="auth-badge">AAApay PT</div>
         <div class="lang-switch">
           <button class="lang-btn active" id="auth-btn-mm" onclick="setLang('mm')">မြန်မာ</button>
-          <button class="lang-btn" id="auth-btn-en" onclick="setLang('en')">English</button>
+          <button class="lang-btn" id="auth-btn-en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" id="auth-btn-zh" onclick="setLang('zh')">中文</button>
         </div>
       </div>
 
@@ -979,11 +1128,12 @@
         <button class="auth-tab-btn" id="tab-register" onclick="switchAuthTab('register')">အကောင့်ဖွင့်ရန်</button>
       </div>
 
-      <!-- Login Form (Gmail + PIN / Password) -->
+      <!-- Login Form -->
       <div id="login-form">
-        <input type="email" id="login-gmail" placeholder="Gmail (ဥပမာ name@gmail.com)">
+        <input type="email" id="login-gmail" placeholder="Gmail (ဥပမာ user@gmail.com)">
         <input type="password" id="login-secret" placeholder="PIN / Password">
         <button class="submit-btn" id="login-submit-btn" onclick="doLogin()">Login ဝင်မည်</button>
+        <button type="button" class="link-action-btn" id="auth-forgot-btn" onclick="openForgotFromLogin()">ပတ်စဝှက်မေ့နေပါသလား?</button>
       </div>
 
       <!-- Register Form (KYC Level 1: Gmail + PIN + Password) -->
@@ -1005,20 +1155,22 @@
     <div class="profile-box">
       <div class="profile-top">
         <div class="profile-header-bar">
-          <div class="profile-left">
+          <div class="profile-left" onclick="openProfileMenu()" style="cursor:pointer;">
             <div class="profile-avatar" id="user-avatar">U</div>
             <div class="profile-meta">
               <div class="profile-name" id="user-display-name">User</div>
               <div class="profile-sub" id="user-display-gmail">user@gmail.com</div>
-              <span id="user-kyc-badge" class="kyc-pill lv1" onclick="openKycModal()">KYC Level 1</span>
+              <span id="user-kyc-badge" class="kyc-pill lv1" onclick="event.stopPropagation(); openKycModal()">KYC Level 1</span>
               <div id="user-freeze-badge" class="freeze-badge" style="display:none;">Account Frozen</div>
             </div>
           </div>
+          <button type="button" class="profile-chevron-btn" id="profile-open-btn" onclick="openProfileMenu()" title="Profile Settings">›</button>
         </div>
         <div class="profile-actions">
           <div class="lang-switch">
             <button class="lang-btn active" id="btn-mm" onclick="setLang('mm')">မြန်မာ</button>
-            <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+            <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+            <button class="lang-btn" id="btn-zh" onclick="setLang('zh')">中文</button>
           </div>
           <button class="logout-btn" id="logout-btn" onclick="doLogout()">Logout</button>
         </div>
@@ -1031,18 +1183,18 @@
       <div class="bal-amount"><span id="point-balance">0</span> PT</div>
     </div>
 
-    <!-- Daily In / Out Limit Summary & KYC Level 2 Button -->
+    <!-- Daily In / Out Limit Summary & KYC Button -->
     <div class="limit-summary-box" id="daily-limit-box">
       <div class="limit-row">
         <span id="daily-in-label">ယနေ့ အသွင်း (Daily In):</span>
-        <b id="daily-in-val">0 / 1,000,000 PT</b>
+        <b id="daily-in-val">0 / 500,000 PT</b>
       </div>
       <div class="limit-row">
         <span id="daily-out-label">ယနေ့ အထုတ် (Daily Out):</span>
-        <b id="daily-out-val">0 / 1,000,000 PT</b>
+        <b id="daily-out-val">0 / 500,000 PT</b>
       </div>
       <button type="button" class="kyc-upgrade-btn" id="kyc-action-btn" onclick="openKycModal()">
-        KYC Level 2 တင်ရန် (မှတ်ပုံတင် + မျက်နှာစကန်)
+        KYC အဆင့်မြှင့်ရန် (Level 1 / 2 / 3 + မျက်နှာစကန်)
       </button>
     </div>
 
@@ -1102,23 +1254,122 @@
         <button class="back-btn" id="back-btn" onclick="closePage()">← ပြန်သွားရန်</button>
       </div>
 
-      <!-- KYC Level 2 & Face Scan Verification Box -->
+      <!-- Profile Menu List (Screenshot Style) -->
+      <div id="page-profile-menu" style="display:none;">
+        <div class="profile-menu-list">
+          <button type="button" class="profile-row-btn" onclick="openChangePasswordModal()">
+            <div class="profile-row-left">
+              <div class="profile-row-icon">🔑</div>
+              <div class="profile-row-title" id="pm-change-pw">ပတ်စဝှက်ပြောင်း (Change PIN / Password)</div>
+            </div>
+            <div class="profile-row-right">›</div>
+          </button>
+
+          <button type="button" class="profile-row-btn" onclick="openForgotPasswordModal()">
+            <div class="profile-row-left">
+              <div class="profile-row-icon">🔒</div>
+              <div class="profile-row-title" id="pm-forgot-pw">ပတ်စဝှက်မေ့နေသလား? (Forgot Password)</div>
+            </div>
+            <div class="profile-row-right">›</div>
+          </button>
+
+          <button type="button" class="profile-row-btn" onclick="openLangModal()">
+            <div class="profile-row-left">
+              <div class="profile-row-icon">🌐</div>
+              <div class="profile-row-title" id="pm-lang">ဘာသာစကားပြောင်းရန် (မြန်မာ / EN / 中文)</div>
+            </div>
+            <div class="profile-row-right"><span id="pm-current-lang-label">မြန်မာ</span> ›</div>
+          </button>
+
+          <div class="profile-group-header" id="pm-group-support">အကူအညီနှင့် အထောက်အပံ့</div>
+
+          <button type="button" class="profile-row-btn" onclick="openRulesAndFeesModal()">
+            <div class="profile-row-left">
+              <div class="profile-row-icon">📊</div>
+              <div class="profile-row-title" id="pm-rules-fees">သတ်မှတ်ချက်နှင့် ဝန်ဆောင်ခများ</div>
+            </div>
+            <div class="profile-row-right">›</div>
+          </button>
+
+          <button type="button" class="profile-row-btn" onclick="openKycModal()">
+            <div class="profile-row-left">
+              <div class="profile-row-icon">🪪</div>
+              <div class="profile-row-title" id="pm-kyc">KYC အဆင့် (Level 1 / Level 2 / Level 3)</div>
+            </div>
+            <div class="profile-row-right"><span id="pm-kyc-cur">Lv.1</span> ›</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Change PIN / Password Form -->
+      <div id="page-change-pw" style="display:none;">
+        <input type="password" id="cpw-old-secret" placeholder="လက်ရှိ PIN / Password">
+        <input type="tel" inputmode="numeric" maxlength="6" id="cpw-new-pin" placeholder="PIN အသစ် (၄-၆ လုံး)">
+        <input type="password" id="cpw-new-password" placeholder="Password အသစ် (၆ လုံးအထက်)">
+        <button type="button" class="submit-btn" id="cpw-submit-btn" onclick="submitChangePassword()">ပတ်စဝှက်ပြောင်းမည်</button>
+      </div>
+
+      <!-- Forgot PIN / Password Form -->
+      <div id="page-forgot-pw" style="display:none;">
+        <input type="email" id="fpw-gmail" placeholder="အကောင့် Gmail (ဥပမာ user@gmail.com)">
+        <input type="text" id="fpw-nrc-or-name" placeholder="မှတ်ပုံတင်နံပါတ် သို့မဟုတ် အကောင့်အမည်">
+        <input type="tel" inputmode="numeric" maxlength="6" id="fpw-new-pin" placeholder="PIN အသစ် (၄-၆ လုံး)">
+        <input type="password" id="fpw-new-password" placeholder="Password အသစ် (၆ လုံးအထက်)">
+        <button type="button" class="submit-btn claim-btn" id="fpw-submit-btn" onclick="submitForgotPassword()">ပတ်စဝှက်အသစ် သတ်မှတ်မည်</button>
+      </div>
+
+      <!-- Language Selector (Myanmar / English / Chinese) -->
+      <div id="page-lang-select" style="display:none;">
+        <div class="claim-voucher-card">
+          <div class="claim-voucher-title" id="lang-modal-title">ဘာသာစကား ရွေးချယ်ပါ</div>
+          <div class="claim-voucher-sub" id="lang-modal-sub">မြန်မာ / English / 中文</div>
+          <div class="lang-chip-group">
+            <button type="button" class="lang-choice-btn" id="choice-mm" onclick="selectLanguageFromModal('mm')">မြန်မာ</button>
+            <button type="button" class="lang-choice-btn" id="choice-en" onclick="selectLanguageFromModal('en')">English</button>
+            <button type="button" class="lang-choice-btn" id="choice-zh" onclick="selectLanguageFromModal('zh')">中文</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rules & Fees Modal (Level 1: 5 Lakhs, Level 2: 50 Lakhs, Level 3: 500 Lakhs) -->
+      <div id="page-rules-fees" style="display:none;">
+        <div class="info-rule-card" id="rules-limits-card">
+          <div style="font-weight:800; color:#1e3a8a; margin-bottom:4px;" id="rules-lim-heading">နေ့စဉ် အသွင်း / အထုတ် သတ်မှတ်ချက်များ</div>
+          <div>• <b>KYC Level 1:</b> 500,000 PT (၅ သိန်း) / နေ့ (Gmail + PIN + Password)</div>
+          <div>• <b>KYC Level 2:</b> 5,000,000 PT (၅၀ သိန်း) / နေ့ (မှတ်ပုံတင် + မျက်နှာစကန်)</div>
+          <div>• <b>KYC Level 3:</b> 50,000,000 PT (၅၀၀ သိန်း) / နေ့ (Level 2 + လိပ်စာ/အထောက်အထား + မျက်နှာစကန်)</div>
+        </div>
+        <div class="info-rule-card" id="rules-fees-card">
+          <div style="font-weight:800; color:#92400e; margin-bottom:4px;" id="rules-fee-heading">ဝန်ဆောင်ခနှင့် မျက်နှာစကန် စည်းမျဉ်း</div>
+          <div>• <b>PT လွှဲ ဝန်ဆောင်ခ:</b> 50 PT per 100,000 PT (0.05%)</div>
+          <div>• <b>1,000,000 PT အထက်:</b> မျက်နှာစကန် (Face Scan) နှင့် KYC အတည်ပြုချက် လိုအပ်ပါသည်။</div>
+        </div>
+      </div>
+
+      <!-- KYC Level 1 / 2 / 3 & Face Scan Verification Box -->
       <div id="page-kyc-form" style="display:none;">
         <div class="claim-voucher-card" id="kyc-status-card">
-          <div class="claim-voucher-title" id="kyc-modal-heading">KYC Level 2 အတည်ပြုခြင်း</div>
+          <div class="claim-voucher-title" id="kyc-modal-heading">KYC Level 1 / 2 / 3 &amp; မျက်နှာစကန်</div>
           <div class="claim-voucher-sub" id="kyc-modal-desc">
-            Level 1: Gmail + PIN + Password (တစ်ရက် အသွင်း ၁၀ သိန်း / အထုတ် ၁၀ သိန်း)<br>
-            Level 2: မှတ်ပုံတင် + မျက်နှာစကန် (တစ်ရက် အသွင်း ၁၀၀ သိန်း / အထုတ် ၁၀၀ သိန်း)
+            Level 1: ၅ သိန်း (500,000 PT) • Gmail + PIN + Password<br>
+            Level 2: ၅၀ သိန်း (5,000,000 PT) • မှတ်ပုံတင် + မျက်နှာစကန်<br>
+            Level 3: ၅၀၀ သိန်း (50,000,000 PT) • မှတ်ပုံတင် + လိပ်စာ + မျက်နှာစကန်
           </div>
         </div>
 
+        <select id="kyc-target-level">
+          <option value="2">KYC Level 2 • 5,000,000 PT (၅၀ သိန်း/နေ့)</option>
+          <option value="3">KYC Level 3 • 50,000,000 PT (၅၀၀ သိန်း/နေ့)</option>
+        </select>
+
         <input type="text" id="kyc-nrc-input" placeholder="မှတ်ပုံတင်နံပါတ် (ဥပမာ 12/MAKANA(N)123456)">
+        <input type="text" id="kyc-address-input" placeholder="နေရပ်လိပ်စာ (Level 3 အတွက်)">
         <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-top:8px;" id="kyc-nrc-photo-label">မှတ်ပုံတင် ဓာတ်ပုံ (ရွေးချယ်စရာ)</label>
         <input type="file" id="kyc-nrc-file" accept="image/*" style="padding:7px; font-size:12px;">
 
         <div class="face-scan-box">
           <div style="font-size:13px; font-weight:800; color:#0f172a;" id="face-scan-title">မျက်နှာစကန် (Face Scan)</div>
-          <div style="font-size:11.5px; color:#64748b; margin-top:2px;" id="face-scan-sub">၁,၀၀၀,၀၀၀ အထက် လုပ်ဆောင်ရန် သို့မဟုတ် KYC Level 2 အတွက် မျက်နှာစကန်ဖတ်ပါ</div>
+          <div style="font-size:11.5px; color:#64748b; margin-top:2px;" id="face-scan-sub">၁,၀၀၀,၀၀၀ အထက် လုပ်ဆောင်ရန် သို့မဟုတ် KYC အတွက် မျက်နှာစကန်ဖတ်ပါ</div>
 
           <div class="face-video-wrap" id="face-video-wrap">
             <video id="face-video" playsinline muted></video>
@@ -1136,8 +1387,8 @@
           <div id="face-scan-status" class="scan-status-text"></div>
         </div>
 
-        <button type="button" class="submit-btn claim-btn" id="kyc-submit-btn" onclick="submitKycLevel2()">
-          KYC Level 2 အတည်ပြုမည်
+        <button type="button" class="submit-btn claim-btn" id="kyc-submit-btn" onclick="submitKycVerification()">
+          KYC အတည်ပြုမည်
         </button>
       </div>
 
@@ -1148,7 +1399,6 @@
           <button type="button" class="qr-mode-btn" id="qr-tab-scan" onclick="switchQrTab('scan')">ဖတ်</button>
         </div>
 
-        <!-- ကျွန်ုပ်QR -->
         <div id="qr-panel-my">
           <div class="qr-receive-title" id="qr-receive-title">PT လက်ခံရန် QR Code</div>
           <div class="qr-receive-sub" id="qr-receive-sub">ပေးပို့သူမှ ဤ QR Code ကို Scan ဖတ်၍ Gmail ဖြင့် PT လွှဲနိုင်ပါသည်။</div>
@@ -1161,7 +1411,6 @@
           </div>
         </div>
 
-        <!-- ဖတ် (QR Scanner) -->
         <div id="qr-panel-scan" style="display:none;">
           <div class="qr-receive-title" id="qr-scan-title">QR ဖတ်ပါ</div>
           <div class="qr-receive-sub" id="qr-scan-sub">QR ကုဒ်ကို ဘောင်အတွင်း ချိန်ပါ</div>
@@ -1195,7 +1444,6 @@
           <input type="tel" id="topup-phone" placeholder="ဖုန်းနံပါတ် (ဘေဖြည့်ရန်)" style="display:none;">
           <div id="recipient-lookup-status" class="lookup-status"></div>
 
-          <!-- Unregistered Gmail 6-Digit PIN Voucher Box (for Send PT) -->
           <div id="voucher-pin-box" class="voucher-send-box">
             <div class="voucher-send-title" id="voucher-box-title">အကောင့်မရှိသေးပါ • ၆ လုံး Password ခံ၍ လွှဲမည်</div>
             <div class="voucher-send-sub" id="voucher-box-sub">လက်ခံသူသည် PTထုတ် နေရာတွင် လုပ်ငန်းစဉ်နံပါတ်နှင့် ဤ ၆ လုံး Password ကို ထည့်ပြီး လက်ကျန်ပေါင်းယူနိုင်ပါသည်။</div>
@@ -1215,13 +1463,11 @@
           <button class="submit-btn" id="std-submit-btn" onclick="submitStd()">အတည်ပြုမည်</button>
         </div>
 
-        <!-- Generated Voucher Receipt Card (after sending with 6-digit PIN) -->
         <div id="voucher-receipt-box" class="voucher-receipt-box"></div>
 
-        <!-- Claim Voucher by TxID + 6-Digit PIN (inside PTထုတ် page) -->
         <div id="claim-voucher-section" class="claim-voucher-card" style="display:none;">
           <div class="claim-voucher-title" id="claim-voucher-title">လုပ်ငန်းစဉ်နံပါတ် + ၆ လုံး Password ဖြင့် PT ပေါင်းထည့်ရန်</div>
-          <div class="claim-voucher-sub" id="claim-voucher-sub">အကောင့်မရှိစဉ် ၆ လုံး Password ခံပြီး လွှဲထားသော လုပ်ငန်းစဉ်နံပါတ်နှင့် Password ကို ထည့်ပြီး လက်ကျန်ပေါင်းပါ။</div>
+          <div class="claim-voucher-sub" id="claim-voucher-sub">၆ လုံး Password ခံပြီး လွှဲထားသော လုပ်ငန်းစဉ်နံပါတ်နှင့် Password ကို ထည့်ပြီး လက်ကျန်ပေါင်းပါ။</div>
           <input type="tel" inputmode="numeric" maxlength="12" id="claim-tx-id" placeholder="လုပ်ငန်းစဉ်နံပါတ် (၁၀ လုံး)">
           <input type="tel" inputmode="numeric" maxlength="6" id="claim-pin-6" placeholder="၆ လုံး Password">
           <button type="button" class="submit-btn claim-btn" id="claim-voucher-btn" onclick="claimVoucherByTxAndPin()">လုပ်ငန်းစဉ်နံပါတ်နှင့် Password ထည့်ပြီး PT ပေါင်းမည်</button>
@@ -1321,17 +1567,19 @@
 
   <script>
     const FIREBASE_DB_URL = "https://aaapay-pt-default-rtdb.firebaseio.com";
-    const DB_KEY = "aaapay_accounts_gmail_v1";
+    const DB_KEY = "aaapay_accounts_gmail_v2";
     const TX_LOCAL_KEY = "aaapay_tx_records_v1";
     const INITIAL_POINTS = 1000;
     const SEND_FEE_RATE = 50 / 100000;
 
-    // KYC & Daily Limit Rules
+    // KYC Level 1 = 500,000 (5 Lakhs), Level 2 = 5,000,000 (50 Lakhs), Level 3 = 50,000,000 (500 Lakhs)
     const FACE_SCAN_THRESHOLD = 1000000;
-    const LEVEL1_DAILY_IN_LIMIT = 1000000;
-    const LEVEL1_DAILY_OUT_LIMIT = 1000000;
-    const LEVEL2_DAILY_IN_LIMIT = 10000000;
-    const LEVEL2_DAILY_OUT_LIMIT = 10000000;
+    const LEVEL1_DAILY_IN_LIMIT = 500000;
+    const LEVEL1_DAILY_OUT_LIMIT = 500000;
+    const LEVEL2_DAILY_IN_LIMIT = 5000000;
+    const LEVEL2_DAILY_OUT_LIMIT = 5000000;
+    const LEVEL3_DAILY_IN_LIMIT = 50000000;
+    const LEVEL3_DAILY_OUT_LIMIT = 50000000;
 
     let lang = "mm";
     let activePage = "send";
@@ -1348,7 +1596,6 @@
     let torchEnabled = false;
     let pendingSendGmail = null;
 
-    // Face scan state
     let faceStream = null;
     let faceScannedDataUrl = "";
     let faceScannedVerified = false;
@@ -1361,6 +1608,7 @@
         loginGmailPh: "Gmail (ဥပမာ user@gmail.com)",
         loginSecretPh: "PIN / Password",
         loginBtn: "Login ဝင်မည်",
+        forgotLink: "ပတ်စဝှက်မေ့နေပါသလား?",
         regNamePh: "အမည်",
         regGmailPh: "Gmail (KYC Level 1)",
         regPinPh: "PIN (၄-၆ လုံး)",
@@ -1373,37 +1621,68 @@
         pointLabel: "Point လက်ကျန်",
         frozenBadge: "အကောင့် Freeze ဖြစ်နေပါသည်",
         errAccountFrozen: "ဤအကောင့်ကို Freeze လုပ်ထားသဖြင့် လုပ်ဆောင်၍ မရပါ။ Admin/Call Center သို့ ဆက်သွယ်ပါ။",
-        kycLv1Badge: "KYC Level 1 • ၁၀ သိန်း/နေ့",
-        kycLv2Badge: "KYC Level 2 Verified • ၁၀၀ သိန်း/နေ့",
+        kycLv1Badge: "KYC Level 1 • ၅ သိန်း/နေ့",
+        kycLv2Badge: "KYC Level 2 • ၅၀ သိန်း/နေ့",
+        kycLv3Badge: "KYC Level 3 • ၅၀၀ သိန်း/နေ့",
         dailyInLabel: "ယနေ့ အသွင်း (Daily In):",
         dailyOutLabel: "ယနေ့ အထုတ် (Daily Out):",
-        kycUpgradeBtn: "KYC Level 2 တင်ရန် (မှတ်ပုံတင် + မျက်နှာစကန်)",
-        kycVerifiedBtn: "KYC Level 2 / မျက်နှာစကန် ပြန်စစ်ရန်",
-        kycTitle: "KYC Level 2 & မျက်နှာစကန်",
-        kycHeading: "KYC Level 2 (မှတ်ပုံတင် + မျက်နှာစကန်)",
-        kycDesc: "Level 1: Gmail + PIN + Password (တစ်ရက် အသွင်း ၁၀ သိန်း / အထုတ် ၁၀ သိန်း)<br>Level 2: မှတ်ပုံတင် + မျက်နှာစကန် (တစ်ရက် အသွင်း ၁၀၀ သိန်း / အထုတ် ၁၀၀ သိန်း)",
+        kycUpgradeBtn: "KYC အဆင့်မြှင့်ရန် (Level 1 / 2 / 3 + မျက်နှာစကန်)",
+        kycVerifiedBtn: "KYC အဆင့် / မျက်နှာစကန် စစ်ဆေးရန်",
+        profileTitle: "ပရိုဖိုင်နှင့် ဆက်တင်များ",
+        pmChangePw: "ပတ်စဝှက်ပြောင်း (Change PIN / Password)",
+        pmForgotPw: "ပတ်စဝှက်မေ့နေသလား? (Forgot Password)",
+        pmLang: "ဘာသာစကားပြောင်းရန် (မြန်မာ / EN / 中文)",
+        pmGroupSupport: "အကူအညီနှင့် အထောက်အပံ့",
+        pmRulesFees: "သတ်မှတ်ချက်နှင့် ဝန်ဆောင်ခများ",
+        pmKyc: "KYC အဆင့် (Level 1 / 2 / 3)",
+        changePwTitle: "ပတ်စဝှက်ပြောင်းရန်",
+        cpwOldPh: "လက်ရှိ PIN / Password",
+        cpwNewPinPh: "PIN အသစ် (၄-၆ လုံး)",
+        cpwNewPwPh: "Password အသစ် (၆ လုံးအထက်)",
+        cpwBtn: "ပတ်စဝှက်ပြောင်းမည်",
+        cpwWrongOld: "လက်ရှိ PIN / Password မှားနေပါသည်။",
+        cpwSuccess: "PIN / Password အသစ် ပြောင်းလဲပြီးပါပြီ။",
+        forgotPwTitle: "ပတ်စဝှက်မေ့နေပါသလား?",
+        fpwGmailPh: "အကောင့် Gmail (ဥပမာ user@gmail.com)",
+        fpwVerifyPh: "မှတ်ပုံတင်နံပါတ် သို့မဟုတ် အကောင့်အမည်",
+        fpwNewPinPh: "PIN အသစ် (၄-၆ လုံး)",
+        fpwNewPwPh: "Password အသစ် (၆ လုံးအထက်)",
+        fpwBtn: "ပတ်စဝှက်အသစ် သတ်မှတ်မည်",
+        fpwVerifyFail: "Gmail သို့မဟုတ် မှတ်ပုံတင်/အမည် အချက်အလက် မကိုက်ညီပါ။",
+        fpwSuccess: "ပတ်စဝှက်အသစ် သတ်မှတ်ပြီးပါပြီ။ Login ဝင်နိုင်ပါပြီ။",
+        langModalTitle: "ဘာသာစကား ရွေးချယ်ပါ",
+        langModalSub: "မြန်မာ / English / 中文",
+        rulesFeesTitle: "သတ်မှတ်ချက်နှင့် ဝန်ဆောင်ခများ",
+        kycTitle: "KYC Level 1 / 2 / 3 & မျက်နှာစကန်",
+        kycHeading: "KYC Level 1 / 2 / 3 & မျက်နှာစကန်",
+        kycDesc: "Level 1: ၅ သိန်း (500,000 PT) • Gmail + PIN + Password<br>Level 2: ၅၀ သိန်း (5,000,000 PT) • မှတ်ပုံတင် + မျက်နှာစကန်<br>Level 3: ၅၀၀ သိန်း (50,000,000 PT) • မှတ်ပုံတင် + လိပ်စာ + မျက်နှာစကန်",
         kycNrcPh: "မှတ်ပုံတင်နံပါတ် (ဥပမာ 12/MAKANA(N)123456)",
+        kycAddrPh: "နေရပ်လိပ်စာ (Level 3 အတွက်)",
         kycNrcPhotoLabel: "မှတ်ပုံတင် ဓာတ်ပုံ (ရွေးချယ်စရာ)",
         faceScanTitle: "မျက်နှာစကန် (Face Scan)",
-        faceScanSub: "၁,၀၀၀,၀၀၀ အထက် လုပ်ဆောင်ရန် သို့မဟုတ် KYC Level 2 အတွက် မျက်နှာစကန်ဖတ်ပါ",
+        faceScanSub: "၁,၀၀၀,၀၀၀ အထက် လုပ်ဆောင်ရန် သို့မဟုတ် KYC အတွက် မျက်နှာစကန်ဖတ်ပါ",
         faceStartCamBtn: "Camera ဖွင့်",
         faceCaptureBtn: "မျက်နှာစကန်ဖတ်မည်",
         faceSimBtn: "Demo Scan",
-        kycSubmitBtn: "KYC Level 2 အတည်ပြုမည်",
+        kycSubmitBtn: "KYC အတည်ပြုမည်",
         errGmailInvalid: "မှန်ကန်သော Gmail လိပ်စာ ထည့်ပါ။",
         errPinPasswordFill: "Gmail၊ PIN (၄ လုံးအထက်) နှင့် Password (၆ လုံးအထက်) ထည့်ပါ။",
-        errNrcRequired: "KYC Level 2 အတွက် မှတ်ပုံတင်နံပါတ် ထည့်ပါ။",
+        errNrcRequired: "KYC Level 2 / Level 3 အတွက် မှတ်ပုံတင်နံပါတ် ထည့်ပါ။",
+        errAddrRequired: "KYC Level 3 အတွက် နေရပ်လိပ်စာ ထည့်ပါ။",
         errFaceRequired: "ကျေးဇူးပြု၍ မျက်နှာစကန် (Face Scan) ကို အရင်ဖတ်ပေးပါ။",
         faceScanning: "မျက်နှာစကန် ဖတ်နေပါသည်...",
         faceScanDone: "မျက်နှာစကန် အောင်မြင်စွာ ဖတ်ပြီးပါပြီ။",
         faceCamError: "ကင်မရာ ဖွင့်မရပါ။ Demo Scan ဖြင့် စမ်းသပ်နိုင်ပါသည်။",
-        kycApprovedMsg: "KYC Level 2 အတည်ပြုပြီးပါပြီ။ တစ်ရက် အသွင်း/အထုတ် ကန့်သတ်ချက်မှာ ၁၀,၀၀၀,၀၀၀ PT (၁၀၀ သိန်း) ဖြစ်ပါသည်။",
-        errOverMillionNeedLv2: "၁,၀၀၀,၀၀၀ (၁၀ သိန်း) အထက် လုပ်ဆောင်ရန် KYC Level 2 (မှတ်ပုံတင် + မျက်နှာစကန်) လိုအပ်ပါသည်။",
-        errOverMillionNeedFace: "၁,၀၀၀,၀၀၀ (၁၀ သိန်း) အထက် လုပ်ဆောင်ရန် မျက်နှာစကန် (Face Scan) ဖတ်ရန် လိုအပ်ပါသည်။",
-        errDailyInLimit: "Level 1 တစ်ရက် အသွင်းကန့်သတ်ချက် ၁,၀၀၀,၀၀၀ PT ကျော်လွန်နေပါသည်။ KYC Level 2 တင်ပါ။",
-        errDailyInLimitLv2: "Level 2 တစ်ရက် အသွင်းကန့်သတ်ချက် ၁၀,၀၀၀,၀၀၀ PT ကျော်လွန်နေပါသည်။",
-        errDailyOutLimit: "Level 1 တစ်ရက် အထုတ်ကန့်သတ်ချက် ၁,၀၀၀,၀၀၀ PT ကျော်လွန်နေပါသည်။ KYC Level 2 တင်ပါ။",
-        errDailyOutLimitLv2: "Level 2 တစ်ရက် အထုတ်ကန့်သတ်ချက် ၁၀,၀၀၀,၀၀၀ PT ကျော်လွန်နေပါသည်။",
+        kycApprovedLv2: "KYC Level 2 အတည်ပြုပြီးပါပြီ။ တစ်ရက် ကန့်သတ်ချက်မှာ 5,000,000 PT (၅၀ သိန်း) ဖြစ်ပါသည်။",
+        kycApprovedLv3: "KYC Level 3 အတည်ပြုပြီးပါပြီ။ တစ်ရက် ကန့်သတ်ချက်မှာ 50,000,000 PT (၅၀၀ သိန်း) ဖြစ်ပါသည်။",
+        errOverMillionNeedLv2: "၁,၀၀၀,၀၀၀ အထက် လုပ်ဆောင်ရန် KYC Level 2 / 3 နှင့် မျက်နှာစကန် လိုအပ်ပါသည်။",
+        errOverMillionNeedFace: "၁,၀၀၀,၀၀၀ အထက် လုပ်ဆောင်ရန် မျက်နှာစကန် (Face Scan) ဖတ်ရန် လိုအပ်ပါသည်။",
+        errDailyInLimitLv1: "Level 1 တစ်ရက် အသွင်းကန့်သတ်ချက် 500,000 PT (၅ သိန်း) ကျော်လွန်နေပါသည်။ KYC အဆင့်မြှင့်ပါ။",
+        errDailyInLimitLv2: "Level 2 တစ်ရက် အသွင်းကန့်သတ်ချက် 5,000,000 PT (၅၀ သိန်း) ကျော်လွန်နေပါသည်။ Level 3 သို့ မြှင့်ပါ။",
+        errDailyInLimitLv3: "Level 3 တစ်ရက် အသွင်းကန့်သတ်ချက် 50,000,000 PT (၅၀၀ သိန်း) ကျော်လွန်နေပါသည်။",
+        errDailyOutLimitLv1: "Level 1 တစ်ရက် အထုတ်ကန့်သတ်ချက် 500,000 PT (၅ သိန်း) ကျော်လွန်နေပါသည်။ KYC အဆင့်မြှင့်ပါ။",
+        errDailyOutLimitLv2: "Level 2 တစ်ရက် အထုတ်ကန့်သတ်ချက် 5,000,000 PT (၅၀ သိန်း) ကျော်လွန်နေပါသည်။ Level 3 သို့ မြှင့်ပါ။",
+        errDailyOutLimitLv3: "Level 3 တစ်ရက် အထုတ်ကန့်သတ်ချက် 50,000,000 PT (၅၀၀ သိန်း) ကျော်လွန်နေပါသည်။",
         send: "PTလွှဲ",
         withdraw: "PTထုတ်",
         receive: "PTလက်ခံ",
@@ -1505,6 +1784,7 @@
         loginGmailPh: "Gmail (e.g. user@gmail.com)",
         loginSecretPh: "PIN / Password",
         loginBtn: "Login",
+        forgotLink: "Forgot Password?",
         regNamePh: "Full Name",
         regGmailPh: "Gmail (KYC Level 1)",
         regPinPh: "PIN (4-6 digits)",
@@ -1517,37 +1797,68 @@
         pointLabel: "Point Balance",
         frozenBadge: "Account Frozen",
         errAccountFrozen: "This account is frozen. Please contact Admin / Call Center.",
-        kycLv1Badge: "KYC Level 1 • 1M/day",
-        kycLv2Badge: "KYC Level 2 Verified • 10M/day",
+        kycLv1Badge: "KYC Level 1 • 500K/day",
+        kycLv2Badge: "KYC Level 2 • 5M/day",
+        kycLv3Badge: "KYC Level 3 • 50M/day",
         dailyInLabel: "Daily In Today:",
         dailyOutLabel: "Daily Out Today:",
-        kycUpgradeBtn: "Upgrade to KYC Level 2 (NRC + Face Scan)",
-        kycVerifiedBtn: "View KYC Level 2 / Re-scan Face",
-        kycTitle: "KYC Level 2 & Face Scan",
-        kycHeading: "KYC Level 2 (NRC + Face Scan)",
-        kycDesc: "Level 1: Gmail + PIN + Password (Daily In 1,000,000 / Out 1,000,000 PT)<br>Level 2: NRC + Face Scan (Daily In 10,000,000 / Out 10,000,000 PT)",
+        kycUpgradeBtn: "Upgrade KYC (Level 1 / 2 / 3 + Face Scan)",
+        kycVerifiedBtn: "View KYC / Re-scan Face",
+        profileTitle: "Profile & Settings",
+        pmChangePw: "Change PIN / Password",
+        pmForgotPw: "Forgot Password?",
+        pmLang: "Language (မြန်မာ / EN / 中文)",
+        pmGroupSupport: "Help & Support",
+        pmRulesFees: "Limits & Service Fees",
+        pmKyc: "KYC Tier (Level 1 / 2 / 3)",
+        changePwTitle: "Change Password",
+        cpwOldPh: "Current PIN / Password",
+        cpwNewPinPh: "New PIN (4-6 digits)",
+        cpwNewPwPh: "New Password (min 6 chars)",
+        cpwBtn: "Update Password",
+        cpwWrongOld: "Current PIN / Password is incorrect.",
+        cpwSuccess: "PIN / Password updated successfully.",
+        forgotPwTitle: "Forgot Password",
+        fpwGmailPh: "Account Gmail (e.g. user@gmail.com)",
+        fpwVerifyPh: "NRC Number or Account Name",
+        fpwNewPinPh: "New PIN (4-6 digits)",
+        fpwNewPwPh: "New Password (min 6 chars)",
+        fpwBtn: "Reset Password",
+        fpwVerifyFail: "Gmail and NRC / Account Name do not match.",
+        fpwSuccess: "Password reset complete. You can now login.",
+        langModalTitle: "Select Language",
+        langModalSub: "မြန်မာ / English / 中文",
+        rulesFeesTitle: "Limits & Service Fees",
+        kycTitle: "KYC Level 1 / 2 / 3 & Face Scan",
+        kycHeading: "KYC Level 1 / 2 / 3 & Face Scan",
+        kycDesc: "Level 1: 500,000 PT/day • Gmail + PIN + Password<br>Level 2: 5,000,000 PT/day • NRC + Face Scan<br>Level 3: 50,000,000 PT/day • NRC + Address + Face Scan",
         kycNrcPh: "NRC Number (e.g. 12/MAKANA(N)123456)",
+        kycAddrPh: "Residential Address (Required for Level 3)",
         kycNrcPhotoLabel: "NRC Photo (Optional)",
         faceScanTitle: "Face Scan",
-        faceScanSub: "Required for transactions above 1,000,000 PT or KYC Level 2 verification",
+        faceScanSub: "Required for transactions above 1,000,000 PT or KYC verification",
         faceStartCamBtn: "Open Camera",
         faceCaptureBtn: "Scan Face",
         faceSimBtn: "Demo Scan",
-        kycSubmitBtn: "Verify KYC Level 2",
+        kycSubmitBtn: "Verify KYC",
         errGmailInvalid: "Please enter a valid Gmail address.",
         errPinPasswordFill: "Please enter Gmail, PIN (min 4 digits), and Password (min 6 chars).",
-        errNrcRequired: "Please enter an NRC number for KYC Level 2.",
+        errNrcRequired: "Please enter an NRC number for KYC Level 2 / 3.",
+        errAddrRequired: "Please enter your residential address for KYC Level 3.",
         errFaceRequired: "Please complete the Face Scan first.",
         faceScanning: "Scanning face...",
         faceScanDone: "Face scan completed.",
         faceCamError: "Unable to open camera. You can use Demo Scan.",
-        kycApprovedMsg: "KYC Level 2 verified! Daily In/Out limit is now 10,000,000 PT.",
-        errOverMillionNeedLv2: "Transactions above 1,000,000 PT require KYC Level 2 (NRC + Face Scan).",
+        kycApprovedLv2: "KYC Level 2 verified! Daily limit is now 5,000,000 PT.",
+        kycApprovedLv3: "KYC Level 3 verified! Daily limit is now 50,000,000 PT.",
+        errOverMillionNeedLv2: "Transactions above 1,000,000 PT require KYC Level 2 / 3 and Face Scan.",
         errOverMillionNeedFace: "Transactions above 1,000,000 PT require a Face Scan.",
-        errDailyInLimit: "Level 1 daily In limit (1,000,000 PT) exceeded. Upgrade to KYC Level 2.",
-        errDailyInLimitLv2: "Level 2 daily In limit (10,000,000 PT) exceeded.",
-        errDailyOutLimit: "Level 1 daily Out limit (1,000,000 PT) exceeded. Upgrade to KYC Level 2.",
-        errDailyOutLimitLv2: "Level 2 daily Out limit (10,000,000 PT) exceeded.",
+        errDailyInLimitLv1: "Level 1 daily In limit (500,000 PT) exceeded. Upgrade KYC.",
+        errDailyInLimitLv2: "Level 2 daily In limit (5,000,000 PT) exceeded. Upgrade to Level 3.",
+        errDailyInLimitLv3: "Level 3 daily In limit (50,000,000 PT) exceeded.",
+        errDailyOutLimitLv1: "Level 1 daily Out limit (500,000 PT) exceeded. Upgrade KYC.",
+        errDailyOutLimitLv2: "Level 2 daily Out limit (5,000,000 PT) exceeded. Upgrade to Level 3.",
+        errDailyOutLimitLv3: "Level 3 daily Out limit (50,000,000 PT) exceeded.",
         send: "Send PT",
         withdraw: "Withdraw PT",
         receive: "Receive PT",
@@ -1642,6 +1953,182 @@
         adminFrozenOk: "Account has been frozen.",
         adminUnfrozenOk: "Account has been unfrozen.",
         adminPtsOk: "Account PT balance updated."
+      },
+      zh: {
+        tabLogin: "登录",
+        tabRegister: "注册账号",
+        loginGmailPh: "Gmail (例如 user@gmail.com)",
+        loginSecretPh: "PIN / 密码",
+        loginBtn: "登录",
+        forgotLink: "忘记密码？",
+        regNamePh: "姓名",
+        regGmailPh: "Gmail (KYC Level 1)",
+        regPinPh: "PIN (4-6位数字)",
+        regPasswordPh: "密码 (至少6位)",
+        regBtn: "创建账号",
+        regLoading: "正在验证...",
+        regSuccess: "KYC Level 1 账号创建成功（已赠送 1,000 PT）。",
+        errNetwork: "网络连接不佳或超时，请重试。",
+        logoutBtn: "退出",
+        pointLabel: "积分余额",
+        frozenBadge: "账号已冻结",
+        errAccountFrozen: "此账号已被冻结，请联系管理员或客服。",
+        kycLv1Badge: "KYC Level 1 • 50万/日",
+        kycLv2Badge: "KYC Level 2 • 500万/日",
+        kycLv3Badge: "KYC Level 3 • 5000万/日",
+        dailyInLabel: "今日转入 (Daily In):",
+        dailyOutLabel: "今日转出 (Daily Out):",
+        kycUpgradeBtn: "升级 KYC (Level 1 / 2 / 3 + 人脸扫描)",
+        kycVerifiedBtn: "查看 KYC / 重新人脸扫描",
+        profileTitle: "个人资料与设置",
+        pmChangePw: "修改密码 / PIN",
+        pmForgotPw: "忘记密码？",
+        pmLang: "语言设置 (မြန်မာ / EN / 中文)",
+        pmGroupSupport: "帮助与支持",
+        pmRulesFees: "限额与手续费说明",
+        pmKyc: "KYC 等级 (Level 1 / 2 / 3)",
+        changePwTitle: "修改密码 / PIN",
+        cpwOldPh: "当前 PIN / 密码",
+        cpwNewPinPh: "新 PIN (4-6位数字)",
+        cpwNewPwPh: "新密码 (至少6位)",
+        cpwBtn: "确认修改",
+        cpwWrongOld: "当前 PIN / 密码错误。",
+        cpwSuccess: "PIN / 密码修改成功。",
+        forgotPwTitle: "找回/重置密码",
+        fpwGmailPh: "账号 Gmail (例如 user@gmail.com)",
+        fpwVerifyPh: "身份证号或账号姓名",
+        fpwNewPinPh: "新 PIN (4-6位数字)",
+        fpwNewPwPh: "新密码 (至少6位)",
+        fpwBtn: "重置密码",
+        fpwVerifyFail: "Gmail 与身份证号/姓名不匹配。",
+        fpwSuccess: "密码已重置，请重新登录。",
+        langModalTitle: "选择语言",
+        langModalSub: "မြန်မာ / English / 中文",
+        rulesFeesTitle: "限额与手续费说明",
+        kycTitle: "KYC Level 1 / 2 / 3 与人脸扫描",
+        kycHeading: "KYC Level 1 / 2 / 3 与人脸扫描",
+        kycDesc: "Level 1: 500,000 PT/日 • Gmail + PIN + 密码<br>Level 2: 5,000,000 PT/日 • 证件 + 人脸扫描<br>Level 3: 50,000,000 PT/日 • 证件 + 地址 + 人脸扫描",
+        kycNrcPh: "证件号码 (例如 12/MAKANA(N)123456)",
+        kycAddrPh: "居住地址 (Level 3 必填)",
+        kycNrcPhotoLabel: "证件照片 (可选)",
+        faceScanTitle: "人脸扫描 (Face Scan)",
+        faceScanSub: "超过 1,000,000 PT 或 KYC 认证需要进行人脸扫描",
+        faceStartCamBtn: "打开相机",
+        faceCaptureBtn: "扫描人脸",
+        faceSimBtn: "模拟扫描",
+        kycSubmitBtn: "提交 KYC 认证",
+        errGmailInvalid: "请输入有效的 Gmail 地址。",
+        errPinPasswordFill: "请输入 Gmail、PIN（至少4位）和密码（至少6位）。",
+        errNrcRequired: "KYC Level 2 / 3 需要填写证件号码。",
+        errAddrRequired: "KYC Level 3 需要填写居住地址。",
+        errFaceRequired: "请先完成人脸扫描。",
+        faceScanning: "正在扫描人脸...",
+        faceScanDone: "人脸扫描已完成。",
+        faceCamError: "无法打开相机，可使用模拟扫描。",
+        kycApprovedLv2: "KYC Level 2 认证成功！每日限额为 5,000,000 PT。",
+        kycApprovedLv3: "KYC Level 3 认证成功！每日限额为 50,000,000 PT。",
+        errOverMillionNeedLv2: "超过 1,000,000 PT 需完成 KYC Level 2 / 3 及人脸扫描。",
+        errOverMillionNeedFace: "超过 1,000,000 PT 需要进行人脸扫描。",
+        errDailyInLimitLv1: "已超出 Level 1 每日转入限额 500,000 PT，请升级 KYC。",
+        errDailyInLimitLv2: "已超出 Level 2 每日转入限额 5,000,000 PT，请升级至 Level 3。",
+        errDailyInLimitLv3: "已超出 Level 3 每日转入限额 50,000,000 PT。",
+        errDailyOutLimitLv1: "已超出 Level 1 每日转出限额 500,000 PT，请升级 KYC。",
+        errDailyOutLimitLv2: "已超出 Level 2 每日转出限额 5,000,000 PT，请升级至 Level 3。",
+        errDailyOutLimitLv3: "已超出 Level 3 每日转出限额 50,000,000 PT。",
+        send: "转账 PT",
+        withdraw: "提取 PT",
+        receive: "收款 PT",
+        topup: "手机充值",
+        p2p: "P2P",
+        shop: "商城",
+        admin: "管理 / 核查",
+        adminEntryBtn: "管理 / 核查",
+        qrTabMy: "我的二维码",
+        qrTabScan: "扫一扫",
+        qrReceiveTitle: "收款二维码",
+        qrReceiveSub: "扫描此二维码可通过 Gmail 向此账号转账 PT。",
+        qrCopyGmailBtn: "复制 Gmail",
+        qrSaveImgBtn: "保存二维码",
+        qrCopiedMsg: "已复制 Gmail。",
+        qrScanTitle: "扫描二维码",
+        qrScanSub: "请将二维码放入框内",
+        qrTorchBtn: "手电筒",
+        qrGalleryBtn: "相册",
+        qrRestartCamBtn: "重启相机",
+        qrManualGmailPh: "输入 Gmail",
+        qrUseGmailBtn: "转账 PT",
+        qrStartingCam: "正在启动相机...",
+        qrCamReady: "请将二维码对准扫描框。",
+        qrCamError: "无法使用相机，请选择图片或输入 Gmail。",
+        qrDetectedPrefix: "已识别二维码: ",
+        qrNoCodeInImg: "图片中未检测到二维码。",
+        adminTxTitle: "1. 查询交易单号",
+        adminAccTitle: "2. 账号查询 / 冻结 / 调整积分",
+        adminResetTitle: "3. 重置当前账号",
+        txSearchPh: "输入交易单号",
+        txSearchBtn: "查询",
+        txSearching: "正在查询...",
+        txNotFound: "未找到该交易单号记录。",
+        txEnterId: "请输入交易单号。",
+        txSender: "转出方",
+        txRecipient: "接收方",
+        txType: "类型",
+        txAmount: "金额",
+        txTime: "日期与时间",
+        adTitle: "广告 / 合作伙伴",
+        backBtn: "← 返回",
+        namePh: "姓名",
+        targetGmailPh: "接收方 Gmail (例如 user@gmail.com)",
+        topupPhonePh: "充值手机号",
+        amountPh: "PT 数量",
+        notePh: "备注",
+        p2pUserPh: "交易对手姓名",
+        p2pPtsPh: "PT 数量",
+        p2pRefPh: "备注 / 支付单号",
+        p2pMarketTitle: "演示 P2P 市场",
+        shopPtsPh: "支付 PT 数量",
+        shopNotePh: "商品备注",
+        shopSubmit: "使用 PT 支付",
+        pageHistoryPrefix: "记录 - ",
+        emptyLog: "该页面暂无记录。",
+        gmailLabel: "Gmail",
+        txIdLabel: "交易单号",
+        feeLabel: "手续费",
+        totalDeductLabel: "合计扣除",
+        noteLabel: "备注",
+        errAuthFill: "请输入 Gmail 和 PIN / 密码。",
+        errRegFill: "请填写姓名、Gmail、PIN 和密码。",
+        errGmailExists: "该 Gmail 已注册，不允许重复注册。",
+        errLoginFail: "Gmail 或 PIN / 密码错误。",
+        errFill: "请填写完整信息和 PT 数量。",
+        errLowPoint: "PT 余额不足（含手续费）。",
+        errSelfTransfer: "不能向自己的账号转账。",
+        errPin6Invalid: "请输入有效的6位数字密码。",
+        lookupSearching: "正在查找接收方...",
+        lookupFoundPrefix: "接收方姓名: ",
+        lookupNotFound: "尚未注册 • 可设置6位密码转账。",
+        lookupSelf: "这是您自己的 Gmail。",
+        sendingLoading: "正在转账...",
+        sendSuccess: "PT 转账成功。",
+        voucherSentTitle: "已设置6位密码转账（待领取）",
+        voucherPinLabel: "6位密码",
+        claimTitle: "使用交易单号 + 6位密码领取 PT",
+        claimSub: "输入10位交易单号和6位密码，将 PT 入账到您的余额。",
+        claimTxPh: "交易单号 (10位)",
+        claimPinPh: "6位密码",
+        claimBtn: "输入单号与密码领取 PT",
+        claimNeedBoth: "请同时输入交易单号和6位密码。",
+        claimNotFound: "未找到该交易单号。",
+        claimWrongPin: "6位密码错误。",
+        claimAlreadyUsed: "该单号已被领取。",
+        claimSuccessPrefix: "PT 已入账: +",
+        savedMsg: "记录已保存。",
+        resetMsg: "已重置为 1,000 PT 并清空记录。",
+        adminAccNotFound: "未找到该 Gmail 对应的账号。",
+        adminSelectAccFirst: "请先输入 Gmail 查找账号。",
+        adminFrozenOk: "账号已冻结。",
+        adminUnfrozenOk: "账号已解冻。",
+        adminPtsOk: "账号 PT 余额已更新。"
       }
     };
 
@@ -1698,23 +2185,21 @@
     }
 
     function getUserKycLevel(user) {
-      return Number(user && user.kycLevel) === 2 ? 2 : 1;
+      const lv = Number(user && user.kycLevel);
+      if (lv === 3) return 3;
+      if (lv === 2) return 2;
+      return 1;
     }
 
     function getDailyLimitsForUser(user) {
       const lv = getUserKycLevel(user);
-      if (lv === 2) {
-        return {
-          level: 2,
-          inLimit: LEVEL2_DAILY_IN_LIMIT,
-          outLimit: LEVEL2_DAILY_OUT_LIMIT
-        };
+      if (lv === 3) {
+        return { level: 3, inLimit: LEVEL3_DAILY_IN_LIMIT, outLimit: LEVEL3_DAILY_OUT_LIMIT };
       }
-      return {
-        level: 1,
-        inLimit: LEVEL1_DAILY_IN_LIMIT,
-        outLimit: LEVEL1_DAILY_OUT_LIMIT
-      };
+      if (lv === 2) {
+        return { level: 2, inLimit: LEVEL2_DAILY_IN_LIMIT, outLimit: LEVEL2_DAILY_OUT_LIMIT };
+      }
+      return { level: 1, inLimit: LEVEL1_DAILY_IN_LIMIT, outLimit: LEVEL1_DAILY_OUT_LIMIT };
     }
 
     function checkAmountAndDailyLimit(user, direction, amount, onApproved) {
@@ -1725,7 +2210,7 @@
       const limits = getDailyLimitsForUser(user);
       const usage = getUserDailyUsage(user);
 
-      // Above 1,000,000 requires KYC Level 2 + Face Scan
+      // Above 1,000,000 requires KYC Level 2 or 3 + Face Scan
       if (amt > FACE_SCAN_THRESHOLD) {
         if (limits.level < 2) {
           pendingKycAction = onApproved || null;
@@ -1741,8 +2226,10 @@
 
       if (direction === "in") {
         if (usage.inAmt + amt > limits.inLimit) {
-          const msg = limits.level === 2 ? t.errDailyInLimitLv2 : t.errDailyInLimit;
-          if (limits.level < 2) {
+          const msg = limits.level === 3
+            ? t.errDailyInLimitLv3
+            : (limits.level === 2 ? t.errDailyInLimitLv2 : t.errDailyInLimitLv1);
+          if (limits.level < 3) {
             pendingKycAction = onApproved || null;
             openKycModal(msg);
           } else {
@@ -1752,8 +2239,10 @@
         }
       } else if (direction === "out") {
         if (usage.outAmt + amt > limits.outLimit) {
-          const msg = limits.level === 2 ? t.errDailyOutLimitLv2 : t.errDailyOutLimit;
-          if (limits.level < 2) {
+          const msg = limits.level === 3
+            ? t.errDailyOutLimitLv3
+            : (limits.level === 2 ? t.errDailyOutLimitLv2 : t.errDailyOutLimitLv1);
+          if (limits.level < 3) {
             pendingKycAction = onApproved || null;
             openKycModal(msg);
           } else {
@@ -1764,6 +2253,183 @@
       }
 
       return true;
+    }
+
+    function hideAllSubpagePanels() {
+      document.getElementById("page-profile-menu").style.display = "none";
+      document.getElementById("page-change-pw").style.display = "none";
+      document.getElementById("page-forgot-pw").style.display = "none";
+      document.getElementById("page-lang-select").style.display = "none";
+      document.getElementById("page-rules-fees").style.display = "none";
+      document.getElementById("page-kyc-form").style.display = "none";
+      document.getElementById("page-receive-qr").style.display = "none";
+      document.getElementById("page-std-form").style.display = "none";
+      document.getElementById("std-main-fields").style.display = "block";
+      document.getElementById("page-p2p-form").style.display = "none";
+      document.getElementById("page-shop-form").style.display = "none";
+      document.getElementById("page-admin-form").style.display = "none";
+      document.getElementById("claim-voucher-section").style.display = "none";
+      document.getElementById("subpage-history-wrapper").style.display = "none";
+      document.getElementById("page-msg").innerText = "";
+    }
+
+    function openProfileMenu() {
+      stopQrCamera();
+      stopFaceCamera();
+      const user = getCurrentUser();
+      if (!user) return;
+      const t = textDict[lang];
+      activePage = "profile";
+      hideAllSubpagePanels();
+      document.getElementById("subpage-title").innerText = t.profileTitle;
+      document.getElementById("pm-current-lang-label").innerText = lang === "mm" ? "မြန်မာ" : (lang === "zh" ? "中文" : "EN");
+      document.getElementById("pm-kyc-cur").innerText = `Lv.${getUserKycLevel(user)}`;
+      document.getElementById("page-profile-menu").style.display = "block";
+      document.getElementById("subpage-overlay").style.display = "block";
+    }
+
+    function openChangePasswordModal() {
+      const t = textDict[lang];
+      activePage = "change_pw";
+      hideAllSubpagePanels();
+      document.getElementById("subpage-title").innerText = t.changePwTitle;
+      document.getElementById("cpw-old-secret").placeholder = t.cpwOldPh;
+      document.getElementById("cpw-new-pin").placeholder = t.cpwNewPinPh;
+      document.getElementById("cpw-new-password").placeholder = t.cpwNewPwPh;
+      document.getElementById("cpw-submit-btn").innerText = t.cpwBtn;
+      document.getElementById("cpw-old-secret").value = "";
+      document.getElementById("cpw-new-pin").value = "";
+      document.getElementById("cpw-new-password").value = "";
+      document.getElementById("page-change-pw").style.display = "block";
+      document.getElementById("subpage-overlay").style.display = "block";
+    }
+
+    async function submitChangePassword() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const t = textDict[lang];
+      const oldSec = document.getElementById("cpw-old-secret").value.trim();
+      const newPin = document.getElementById("cpw-new-pin").value.trim();
+      const newPw = document.getElementById("cpw-new-password").value.trim();
+
+      const validOld = oldSec && (oldSec === user.pin || (user.password && oldSec === user.password));
+      if (!validOld) {
+        showPageMsg(t.cpwWrongOld, "#dc2626");
+        return;
+      }
+
+      if (newPin.length < 4 || newPw.length < 6) {
+        showPageMsg(t.errPinPasswordFill, "#dc2626");
+        return;
+      }
+
+      user.pin = newPin;
+      user.password = newPw;
+      const gKey = normalizeGmail(user.gmail);
+      db.users[gKey] = user;
+      try {
+        await fbPut(`users/${sanitizeGmailKey(gKey)}`, user);
+      } catch (e) {}
+      saveDB();
+      showPageMsg(t.cpwSuccess, "#15803d");
+    }
+
+    function openForgotPasswordModal(prefillGmail) {
+      stopQrCamera();
+      stopFaceCamera();
+      const t = textDict[lang];
+      activePage = "forgot_pw";
+      hideAllSubpagePanels();
+      document.getElementById("subpage-title").innerText = t.forgotPwTitle;
+      document.getElementById("fpw-gmail").placeholder = t.fpwGmailPh;
+      document.getElementById("fpw-nrc-or-name").placeholder = t.fpwVerifyPh;
+      document.getElementById("fpw-new-pin").placeholder = t.fpwNewPinPh;
+      document.getElementById("fpw-new-password").placeholder = t.fpwNewPwPh;
+      document.getElementById("fpw-submit-btn").innerText = t.fpwBtn;
+      document.getElementById("fpw-gmail").value = prefillGmail || "";
+      document.getElementById("fpw-nrc-or-name").value = "";
+      document.getElementById("fpw-new-pin").value = "";
+      document.getElementById("fpw-new-password").value = "";
+      document.getElementById("page-forgot-pw").style.display = "block";
+      document.getElementById("subpage-overlay").style.display = "block";
+    }
+
+    function openForgotFromLogin() {
+      const typed = normalizeGmail(document.getElementById("login-gmail").value);
+      openForgotPasswordModal(typed);
+    }
+
+    async function submitForgotPassword() {
+      const t = textDict[lang];
+      const gmail = normalizeGmail(document.getElementById("fpw-gmail").value);
+      const verifyVal = document.getElementById("fpw-nrc-or-name").value.trim().toLowerCase();
+      const newPin = document.getElementById("fpw-new-pin").value.trim();
+      const newPw = document.getElementById("fpw-new-password").value.trim();
+
+      if (!gmail || !verifyVal || newPin.length < 4 || newPw.length < 6) {
+        showPageMsg(t.errPinPasswordFill, "#dc2626");
+        return;
+      }
+
+      let targetUser = null;
+      try {
+        const cloudU = await fbGet(`users/${sanitizeGmailKey(gmail)}`);
+        if (cloudU && cloudU.gmail) {
+          targetUser = cloudU;
+        }
+      } catch (e) {}
+
+      if (!targetUser && db.users[gmail]) {
+        targetUser = db.users[gmail];
+      }
+
+      const nameMatch = targetUser && String(targetUser.name || "").trim().toLowerCase() === verifyVal;
+      const nrcMatch = targetUser && targetUser.nrcNumber && String(targetUser.nrcNumber || "").trim().toLowerCase() === verifyVal;
+
+      if (!targetUser || (!nameMatch && !nrcMatch)) {
+        showPageMsg(t.fpwVerifyFail, "#dc2626");
+        return;
+      }
+
+      targetUser.pin = newPin;
+      targetUser.password = newPw;
+      db.users[gmail] = targetUser;
+      try {
+        await fbPut(`users/${sanitizeGmailKey(gmail)}`, targetUser);
+      } catch (e) {}
+      saveDB();
+      showPageMsg(t.fpwSuccess, "#15803d");
+    }
+
+    function openLangModal() {
+      const t = textDict[lang];
+      activePage = "lang";
+      hideAllSubpagePanels();
+      document.getElementById("subpage-title").innerText = t.pmLang;
+      document.getElementById("lang-modal-title").innerText = t.langModalTitle;
+      document.getElementById("lang-modal-sub").innerText = t.langModalSub;
+      document.getElementById("choice-mm").classList.toggle("active", lang === "mm");
+      document.getElementById("choice-en").classList.toggle("active", lang === "en");
+      document.getElementById("choice-zh").classList.toggle("active", lang === "zh");
+      document.getElementById("page-lang-select").style.display = "block";
+      document.getElementById("subpage-overlay").style.display = "block";
+    }
+
+    function selectLanguageFromModal(newLang) {
+      setLang(newLang);
+      document.getElementById("choice-mm").classList.toggle("active", lang === "mm");
+      document.getElementById("choice-en").classList.toggle("active", lang === "en");
+      document.getElementById("choice-zh").classList.toggle("active", lang === "zh");
+      openLangModal();
+    }
+
+    function openRulesAndFeesModal() {
+      const t = textDict[lang];
+      activePage = "rules";
+      hideAllSubpagePanels();
+      document.getElementById("subpage-title").innerText = t.rulesFeesTitle;
+      document.getElementById("page-rules-fees").style.display = "block";
+      document.getElementById("subpage-overlay").style.display = "block";
     }
 
     function stopFaceCamera() {
@@ -1884,11 +2550,12 @@
       const t = textDict[lang];
 
       activePage = "kyc";
-      document.getElementById("page-msg").innerText = "";
+      hideAllSubpagePanels();
       document.getElementById("subpage-title").innerText = t.kycTitle;
       document.getElementById("kyc-modal-heading").innerText = t.kycHeading;
       document.getElementById("kyc-modal-desc").innerHTML = t.kycDesc;
       document.getElementById("kyc-nrc-input").placeholder = t.kycNrcPh;
+      document.getElementById("kyc-address-input").placeholder = t.kycAddrPh;
       document.getElementById("kyc-nrc-photo-label").innerText = t.kycNrcPhotoLabel;
       document.getElementById("face-scan-title").innerText = t.faceScanTitle;
       document.getElementById("face-scan-sub").innerText = t.faceScanSub;
@@ -1897,44 +2564,45 @@
       document.getElementById("face-sim-btn").innerText = t.faceSimBtn;
       document.getElementById("kyc-submit-btn").innerText = t.kycSubmitBtn;
 
+      const curLv = getUserKycLevel(user);
+      document.getElementById("kyc-target-level").value = curLv >= 2 ? "3" : "2";
       document.getElementById("kyc-nrc-input").value = user.nrcNumber || "";
+      document.getElementById("kyc-address-input").value = user.address || "";
       document.getElementById("face-scan-status").innerText = faceScannedVerified ? t.faceScanDone : "";
       document.getElementById("face-scan-status").style.color = faceScannedVerified ? "#15803d" : "#334155";
 
-      document.getElementById("page-receive-qr").style.display = "none";
-      document.getElementById("page-std-form").style.display = "none";
-      document.getElementById("page-p2p-form").style.display = "none";
-      document.getElementById("page-shop-form").style.display = "none";
-      document.getElementById("page-admin-form").style.display = "none";
-      document.getElementById("subpage-history-wrapper").style.display = "none";
       document.getElementById("page-kyc-form").style.display = "block";
-
       if (alertText) {
         showPageMsg(alertText, "#dc2626");
       }
-
       document.getElementById("subpage-overlay").style.display = "block";
     }
 
-    async function submitKycLevel2() {
+    async function submitKycVerification() {
       const user = getCurrentUser();
       if (!user) return;
       const t = textDict[lang];
+      const targetLv = Number(document.getElementById("kyc-target-level").value) === 3 ? 3 : 2;
       const nrc = document.getElementById("kyc-nrc-input").value.trim();
+      const addr = document.getElementById("kyc-address-input").value.trim();
 
       if (!nrc) {
         showPageMsg(t.errNrcRequired, "#dc2626");
         return;
       }
-
+      if (targetLv === 3 && !addr) {
+        showPageMsg(t.errAddrRequired, "#dc2626");
+        return;
+      }
       if (!faceScannedVerified) {
         showPageMsg(t.errFaceRequired, "#dc2626");
         return;
       }
 
       const gKey = normalizeGmail(user.gmail);
-      user.kycLevel = 2;
+      user.kycLevel = targetLv;
       user.nrcNumber = nrc;
+      if (addr) user.address = addr;
       user.faceVerified = true;
       user.kycVerifiedAt = nowTime();
 
@@ -1945,7 +2613,7 @@
 
       saveDB();
       renderHome();
-      showPageMsg(t.kycApprovedMsg, "#15803d");
+      showPageMsg(targetLv === 3 ? t.kycApprovedLv3 : t.kycApprovedLv2, "#15803d");
 
       const nextCb = pendingKycAction;
       pendingKycAction = null;
@@ -2472,7 +3140,7 @@
         box.innerHTML = "";
         return;
       }
-      const statusText = u.frozen ? "FROZEN (ပိတ်ထားသည်)" : "ACTIVE (ပုံမှန်)";
+      const statusText = u.frozen ? "FROZEN" : "ACTIVE";
       const statusColor = u.frozen ? "#dc2626" : "#15803d";
       const kycLv = getUserKycLevel(u);
       box.style.display = "block";
@@ -2618,7 +3286,7 @@
       const fee = calcSendFee(amt);
       const total = Number((amt + fee).toFixed(2));
       const scanNote = amt > FACE_SCAN_THRESHOLD
-        ? `<div class="fee-preview-row" style="color:#b45309;"><span>KYC / Face Scan:</span><b>Level 2 + Face Scan Required</b></div>`
+        ? `<div class="fee-preview-row" style="color:#b45309;"><span>KYC / Face Scan:</span><b>Level 2/3 + Face Scan</b></div>`
         : "";
 
       box.style.display = "block";
@@ -2695,7 +3363,7 @@
         return {
           users: parsed.users || {},
           loggedInGmail: parsed.loggedInGmail || null,
-          lang: parsed.lang === "en" ? "en" : "mm"
+          lang: ["mm", "en", "zh"].includes(parsed.lang) ? parsed.lang : "mm"
         };
       }
       return { users: {}, loggedInGmail: null, lang: "mm" };
@@ -2728,7 +3396,7 @@
           cloudUser.points = Number(cloudUser.points ?? INITIAL_POINTS);
           cloudUser.gmail = normalizeGmail(cloudUser.gmail || norm);
           cloudUser.frozen = Boolean(cloudUser.frozen);
-          cloudUser.kycLevel = Number(cloudUser.kycLevel) === 2 ? 2 : 1;
+          cloudUser.kycLevel = getUserKycLevel(cloudUser);
           db.users[norm] = cloudUser;
           currentGmail = norm;
           saveDB();
@@ -2741,7 +3409,7 @@
     }
 
     function setLang(newLang) {
-      lang = newLang;
+      lang = ["mm", "en", "zh"].includes(newLang) ? newLang : "mm";
       saveDB();
       applyLanguage();
       renderHome();
@@ -2756,14 +3424,17 @@
       const t = textDict[lang];
       document.getElementById("auth-btn-mm").classList.toggle("active", lang === "mm");
       document.getElementById("auth-btn-en").classList.toggle("active", lang === "en");
+      document.getElementById("auth-btn-zh").classList.toggle("active", lang === "zh");
       document.getElementById("btn-mm").classList.toggle("active", lang === "mm");
       document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.getElementById("btn-zh").classList.toggle("active", lang === "zh");
 
       document.getElementById("tab-login").innerText = t.tabLogin;
       document.getElementById("tab-register").innerText = t.tabRegister;
       document.getElementById("login-gmail").placeholder = t.loginGmailPh;
       document.getElementById("login-secret").placeholder = t.loginSecretPh;
       document.getElementById("login-submit-btn").innerText = t.loginBtn;
+      document.getElementById("auth-forgot-btn").innerText = t.forgotLink;
 
       document.getElementById("reg-name").placeholder = t.regNamePh;
       document.getElementById("reg-gmail").placeholder = t.regGmailPh;
@@ -2776,6 +3447,13 @@
       document.getElementById("user-freeze-badge").innerText = t.frozenBadge;
       document.getElementById("daily-in-label").innerText = t.dailyInLabel;
       document.getElementById("daily-out-label").innerText = t.dailyOutLabel;
+
+      document.getElementById("pm-change-pw").innerText = t.pmChangePw;
+      document.getElementById("pm-forgot-pw").innerText = t.pmForgotPw;
+      document.getElementById("pm-lang").innerText = t.pmLang;
+      document.getElementById("pm-group-support").innerText = t.pmGroupSupport;
+      document.getElementById("pm-rules-fees").innerText = t.pmRulesFees;
+      document.getElementById("pm-kyc").innerText = t.pmKyc;
 
       document.getElementById("btn-send").innerText = t.send;
       document.getElementById("btn-withdraw").innerText = t.withdraw;
@@ -2819,9 +3497,9 @@
       document.getElementById("shop-note").placeholder = t.shopNotePh;
       document.getElementById("shop-submit-btn").innerText = t.shopSubmit;
 
-      if (activePage !== "kyc") {
-        document.getElementById("subpage-title").innerText = t[activePage] || t.send;
-        document.getElementById("subpage-history-title").innerText = t.pageHistoryPrefix + (t[activePage] || "");
+      if (t[activePage]) {
+        document.getElementById("subpage-title").innerText = t[activePage];
+        document.getElementById("subpage-history-title").innerText = t.pageHistoryPrefix + t[activePage];
       }
       applyQrLabels();
       setSendButtonLoading(isSendingPt);
@@ -2936,7 +3614,7 @@
           cloudUser.points = Number(cloudUser.points ?? INITIAL_POINTS);
           cloudUser.gmail = normalizeGmail(cloudUser.gmail || gmail);
           cloudUser.frozen = Boolean(cloudUser.frozen);
-          cloudUser.kycLevel = Number(cloudUser.kycLevel) === 2 ? 2 : 1;
+          cloudUser.kycLevel = getUserKycLevel(cloudUser);
           db.users[gmail] = cloudUser;
           user = cloudUser;
         }
@@ -3005,7 +3683,7 @@
         gmailInput.style.display = "block";
         phoneInput.style.display = "none";
         nameInput.readOnly = false;
-        nameInput.placeholder = lang === "mm" ? "လက်ခံသူ အမည် (မရှိသေးလျှင် ထည့်နိုင်သည်)" : "Recipient Name (Optional if unregistered)";
+        nameInput.placeholder = textDict[lang].namePh;
       } else if (activePage === "topup") {
         gmailInput.style.display = "none";
         phoneInput.style.display = "block";
@@ -3100,21 +3778,12 @@
       stopFaceCamera();
       const t = textDict[lang];
       activePage = pageName;
-      document.getElementById("page-msg").innerText = "";
+      hideAllSubpagePanels();
       document.getElementById("voucher-receipt-box").style.display = "none";
       document.getElementById("voucher-receipt-box").innerHTML = "";
 
       document.getElementById("subpage-title").innerText = t[pageName] || t.send;
       document.getElementById("subpage-history-title").innerText = t.pageHistoryPrefix + (t[pageName] || "");
-
-      document.getElementById("page-kyc-form").style.display = "none";
-      document.getElementById("page-receive-qr").style.display = "none";
-      document.getElementById("page-std-form").style.display = "none";
-      document.getElementById("std-main-fields").style.display = "block";
-      document.getElementById("page-p2p-form").style.display = "none";
-      document.getElementById("page-shop-form").style.display = "none";
-      document.getElementById("page-admin-form").style.display = "none";
-      document.getElementById("claim-voucher-section").style.display = "none";
       document.getElementById("subpage-history-wrapper").style.display = "block";
 
       if (pageName === "receive") {
@@ -3164,9 +3833,9 @@
       const dir = document.getElementById("p2p-dir").value;
       const btn = document.getElementById("p2p-submit-btn");
       if (dir === "buy") {
-        btn.innerText = lang === "mm" ? "P2P PT ဝယ်မည် (+PT)" : "Buy PT via P2P (+PT)";
+        btn.innerText = lang === "mm" ? "P2P PT ဝယ်မည် (+PT)" : (lang === "zh" ? "买入 PT (+PT)" : "Buy PT via P2P (+PT)");
       } else {
-        btn.innerText = lang === "mm" ? "P2P PT ရောင်းမည် (-PT)" : "Sell PT via P2P (-PT)";
+        btn.innerText = lang === "mm" ? "P2P PT ရောင်းမည် (-PT)" : (lang === "zh" ? "卖出 PT (-PT)" : "Sell PT via P2P (-PT)");
       }
     }
 
@@ -3725,10 +4394,14 @@
       const kycBadge = document.getElementById("user-kyc-badge");
       const kycBtn = document.getElementById("kyc-action-btn");
 
-      if (limits.level === 2) {
+      if (limits.level === 3) {
+        kycBadge.className = "kyc-pill lv3";
+        kycBadge.innerText = t.kycLv3Badge;
+        kycBtn.innerText = t.kycVerifiedBtn;
+      } else if (limits.level === 2) {
         kycBadge.className = "kyc-pill lv2";
         kycBadge.innerText = t.kycLv2Badge;
-        kycBtn.innerText = t.kycVerifiedBtn;
+        kycBtn.innerText = t.kycUpgradeBtn;
       } else {
         kycBadge.className = "kyc-pill lv1";
         kycBadge.innerText = t.kycLv1Badge;
@@ -3738,7 +4411,7 @@
       document.getElementById("daily-in-val").innerText = `${formatPt(usage.inAmt)} / ${formatPt(limits.inLimit)} PT`;
       document.getElementById("daily-out-val").innerText = `${formatPt(usage.outAmt)} / ${formatPt(limits.outLimit)} PT`;
 
-      if (document.getElementById("subpage-overlay").style.display === "block" && activePage !== "kyc") {
+      if (document.getElementById("subpage-overlay").style.display === "block" && !["profile", "change_pw", "forgot_pw", "lang", "rules", "kyc"].includes(activePage)) {
         renderSubpageLogs();
       }
     }
