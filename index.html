@@ -3,6 +3,7 @@
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AAApay PT Account & Wallet</title>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
   <style>
     * { box-sizing: border-box; }
 
@@ -60,6 +61,152 @@
       margin-top: 2px;
     }
     .fee-preview-row:first-child { margin-top: 0; }
+
+    /* QR Receive & Scan Box */
+    .qr-receive-box {
+      margin-top: 6px;
+      margin-bottom: 12px;
+      padding: 16px 14px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      text-align: center;
+    }
+
+    .qr-mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .qr-mode-btn {
+      border: none;
+      background: transparent;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 8px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .qr-mode-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    }
+
+    .qr-receive-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .qr-receive-sub {
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 12px;
+    }
+
+    .qr-frame {
+      width: 196px;
+      height: 196px;
+      margin: 0 auto 10px auto;
+      padding: 10px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .qr-frame img,
+    .qr-frame canvas {
+      width: 172px;
+      height: 172px;
+      display: block;
+    }
+
+    .qr-account-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .qr-account-phone {
+      font-size: 13px;
+      font-weight: bold;
+      color: #0b5ed7;
+      margin-top: 2px;
+    }
+
+    .qr-actions {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .qr-btn {
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .qr-btn.primary {
+      border: none;
+      background: linear-gradient(135deg, #0b5ed7, #d93025);
+      color: #ffffff;
+    }
+
+    .scanner-view-box {
+      position: relative;
+      width: 100%;
+      max-width: 280px;
+      height: 230px;
+      margin: 0 auto 10px auto;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0f172a;
+      border: 2px solid #cbd5e1;
+    }
+
+    .scanner-view-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .scan-reticle {
+      position: absolute;
+      inset: 28px;
+      border: 2.5px solid rgba(255, 255, 255, 0.9);
+      border-radius: 12px;
+      box-shadow: 0 0 0 999px rgba(15, 23, 42, 0.35);
+      pointer-events: none;
+    }
+
+    .scan-status-text {
+      font-size: 12px;
+      font-weight: bold;
+      color: #334155;
+      min-height: 18px;
+      margin-top: 6px;
+    }
 
     /* Auth Screen (Login / Register) */
     .auth-screen {
@@ -316,7 +463,6 @@
       margin-top: 2px;
     }
 
-    /* Reset နေရာမှာ ထည့်ထားတဲ့ Admin Panel ခလုတ် */
     .home-footer-row {
       display: flex;
       justify-content: flex-end;
@@ -668,7 +814,6 @@
       </div>
     </div>
 
-    <!-- Reset ခလုတ်နေရာတွင် Admin / Call Center စစ်ဆေးရေးခလုတ် -->
     <div class="home-footer-row">
       <button class="admin-entry-btn" id="admin-entry-btn" onclick="openPage('admin')">Admin / စစ်ဆေး</button>
     </div>
@@ -682,7 +827,54 @@
         <button class="back-btn" id="back-btn" onclick="closePage()">← ပြန်သွားရန်</button>
       </div>
 
-      <!-- Form A: PTလွှဲ / PTထုတ် / PTလက်ခံ / ဖုန်းဘေဖြည့် -->
+      <!-- QR Code Receive & Scan Box (PTလက်ခံ မှတ်တမ်းအပေါ်တွင် ပြသရန်) -->
+      <div id="page-receive-qr" class="qr-receive-box" style="display:none;">
+        <div class="qr-mode-switch">
+          <button type="button" class="qr-mode-btn active" id="qr-tab-my" onclick="switchQrTab('my')">ကျွန်ုပ်QR</button>
+          <button type="button" class="qr-mode-btn" id="qr-tab-scan" onclick="switchQrTab('scan')">ဖတ်</button>
+        </div>
+
+        <!-- ကျွန်ုပ်QR -->
+        <div id="qr-panel-my">
+          <div class="qr-receive-title" id="qr-receive-title">PT လက်ခံရန် QR Code</div>
+          <div class="qr-receive-sub" id="qr-receive-sub">ပေးပို့သူမှ ဤ QR Code ကို Scan ဖတ်၍ PT လွှဲနိုင်ပါသည်။</div>
+          <div class="qr-frame" id="qr-frame"></div>
+          <div class="qr-account-name" id="qr-account-name"></div>
+          <div class="qr-account-phone" id="qr-account-phone"></div>
+          <div class="qr-actions">
+            <button type="button" class="qr-btn" id="qr-copy-phone-btn" onclick="copyReceivePhone()">ဖုန်းနံပါတ် Copy</button>
+            <button type="button" class="qr-btn primary" id="qr-save-img-btn" onclick="downloadReceiveQr()">QR သိမ်းမည်</button>
+          </div>
+        </div>
+
+        <!-- ဖတ် (QR Scanner) -->
+        <div id="qr-panel-scan" style="display:none;">
+          <div class="qr-receive-title" id="qr-scan-title">QR ဖတ်ပါ</div>
+          <div class="qr-receive-sub" id="qr-scan-sub">QR ကုဒ်ကို ဘောင်အတွင်း ချိန်ပါ</div>
+
+          <div class="scanner-view-box" id="scanner-view-box">
+            <video id="qr-video" playsinline muted></video>
+            <div class="scan-reticle"></div>
+          </div>
+
+          <input type="file" id="qr-file-input" accept="image/*" style="display:none;" onchange="handleQrImageUpload(event)">
+
+          <div class="qr-actions">
+            <button type="button" class="qr-btn" id="qr-torch-btn" onclick="toggleScannerTorch()">မီး</button>
+            <button type="button" class="qr-btn" id="qr-gallery-btn" onclick="document.getElementById('qr-file-input').click()">ဓာတ်ပုံ</button>
+            <button type="button" class="qr-btn primary" id="qr-restart-cam-btn" onclick="startQrCamera()">Camera ပြန်ဖွင့်</button>
+          </div>
+
+          <div class="inline-row" style="margin-top:10px;">
+            <input type="tel" id="qr-manual-phone" placeholder="ဖုန်းနံပါတ်ထည့်ပါ">
+            <button type="button" class="small-btn" id="qr-use-phone-btn" onclick="useScannedPhoneForSend(document.getElementById('qr-manual-phone').value)">PTလွှဲ</button>
+          </div>
+
+          <div id="qr-scan-status" class="scan-status-text"></div>
+        </div>
+      </div>
+
+      <!-- Form A: PTလွှဲ / PTထုတ် / ဖုန်းဘေဖြည့် -->
       <div id="page-std-form" style="display:none;">
         <input type="tel" id="phone-num" placeholder="ဖုန်းနံပါတ်" oninput="onRecipientPhoneInput()">
         <div id="recipient-lookup-status" class="lookup-status"></div>
@@ -748,7 +940,6 @@
 
       <!-- Form D: Admin / Call Center Panel -->
       <div id="page-admin-form" style="display:none;">
-        <!-- 1. လုပ်ငန်းစဉ်နံပါတ် ပြန်စစ်ရန် -->
         <div class="admin-section">
           <div class="admin-sec-title" id="admin-tx-title">၁။ လုပ်ငန်းစဉ်နံပါတ် စစ်ဆေးရန်</div>
           <div class="inline-row">
@@ -758,7 +949,6 @@
           <div class="tx-result-card" id="tx-search-result"></div>
         </div>
 
-        <!-- 2. အကောင့်ရှာရန် / Freeze လုပ်ရန် / လက်ကျန်ချိန်ညှိရန် -->
         <div class="admin-section">
           <div class="admin-sec-title" id="admin-acc-title">၂။ အကောင့် စစ်ဆေး / Freeze / လက်ကျန်ချိန်ညှိရန်</div>
           <div class="inline-row">
@@ -776,7 +966,6 @@
           </div>
         </div>
 
-        <!-- 3. လက်ရှိအကောင့် Reset -->
         <div class="admin-section">
           <div class="admin-sec-title" id="admin-reset-title">၃။ လက်ရှိအကောင့် မှတ်တမ်း Reset</div>
           <button class="small-btn danger" id="reset-btn" onclick="resetCurrentUserLogs()">Reset (1,000 PT & Clear Logs)</button>
@@ -798,10 +987,11 @@
     const DB_KEY = "aaapay_accounts_db_v1";
     const TX_LOCAL_KEY = "aaapay_tx_records_v1";
     const INITIAL_POINTS = 1000;
-    const SEND_FEE_RATE = 50 / 100000; // 100,000 PT လွှဲလျှင် ဝန်ဆောင်ခ 50 PT
+    const SEND_FEE_RATE = 50 / 100000;
 
     let lang = "mm";
     let activePage = "send";
+    let activeQrTab = "my";
     let authTab = "login";
     let currentPhone = null;
     let isRegistering = false;
@@ -809,6 +999,10 @@
     let lookupTimer = null;
     let resolvedRecipient = null;
     let adminLoadedUser = null;
+    let qrStream = null;
+    let qrScanRaf = null;
+    let torchEnabled = false;
+    let pendingSendPhone = null;
 
     const textDict = {
       mm: {
@@ -836,6 +1030,25 @@
         shop: "Shop",
         admin: "Admin / စစ်ဆေးရေး",
         adminEntryBtn: "Admin / စစ်ဆေး",
+        qrTabMy: "ကျွန်ုပ်QR",
+        qrTabScan: "ဖတ်",
+        qrReceiveTitle: "PT လက်ခံရန် QR Code",
+        qrReceiveSub: "ပေးပို့သူမှ ဤ QR Code ကို Scan ဖတ်၍ PT လွှဲနိုင်ပါသည်။",
+        qrCopyPhoneBtn: "ဖုန်းနံပါတ် Copy",
+        qrSaveImgBtn: "QR သိမ်းမည်",
+        qrCopiedMsg: "ဖုန်းနံပါတ် ကူးယူပြီးပါပြီ။",
+        qrScanTitle: "QR ဖတ်ပါ",
+        qrScanSub: "QR ကုဒ်ကို ဘောင်အတွင်း ချိန်ပါ",
+        qrTorchBtn: "မီး",
+        qrGalleryBtn: "ဓာတ်ပုံ",
+        qrRestartCamBtn: "Camera ပြန်ဖွင့်",
+        qrManualPhonePh: "ဖုန်းနံပါတ်ထည့်ပါ",
+        qrUsePhoneBtn: "PTလွှဲ",
+        qrStartingCam: "ကင်မရာ ဖွင့်နေပါသည်...",
+        qrCamReady: "QR Code ကို ဘောင်အတွင်း ချိန်ထားပါ။",
+        qrCamError: "ကင်မရာ ဖွင့်မရပါ။ ဓာတ်ပုံရွေးပါ သို့မဟုတ် ဖုန်းနံပါတ် ထည့်ပါ။",
+        qrDetectedPrefix: "QR ဖတ်ရရှိပါပြီ: ",
+        qrNoCodeInImg: "ဓာတ်ပုံထဲတွင် QR Code ရှာမတွေ့ပါ။",
         adminTxTitle: "၁။ လုပ်ငန်းစဉ်နံပါတ် စစ်ဆေးရန်",
         adminAccTitle: "၂။ အကောင့် စစ်ဆေး / Freeze / လက်ကျန်ချိန်ညှိရန်",
         adminResetTitle: "၃။ လက်ရှိအကောင့် Reset",
@@ -917,6 +1130,25 @@
         shop: "Shop",
         admin: "Admin / Support",
         adminEntryBtn: "Admin / Support",
+        qrTabMy: "My QR",
+        qrTabScan: "Scan",
+        qrReceiveTitle: "Receive PT QR Code",
+        qrReceiveSub: "Scan this QR code to send PT to this account.",
+        qrCopyPhoneBtn: "Copy Phone",
+        qrSaveImgBtn: "Save QR",
+        qrCopiedMsg: "Phone number copied.",
+        qrScanTitle: "Scan QR",
+        qrScanSub: "Align QR code inside the frame",
+        qrTorchBtn: "Torch",
+        qrGalleryBtn: "Photo",
+        qrRestartCamBtn: "Restart Camera",
+        qrManualPhonePh: "Enter phone number",
+        qrUsePhoneBtn: "Send PT",
+        qrStartingCam: "Starting camera...",
+        qrCamReady: "Align QR code inside the frame.",
+        qrCamError: "Camera unavailable. Choose a photo or enter phone number.",
+        qrDetectedPrefix: "QR detected: ",
+        qrNoCodeInImg: "No QR code found in the selected photo.",
         adminTxTitle: "1. Check Transaction ID",
         adminAccTitle: "2. Account Lookup / Freeze / Adjust PT",
         adminResetTitle: "3. Reset Current Account",
@@ -974,6 +1206,308 @@
         adminPtsOk: "Account PT balance updated."
       }
     };
+
+    function getQrPayload() {
+      const user = getCurrentUser();
+      const phone = normalizePhone(user ? user.phone : currentPhone || "");
+      const name = user ? user.name : "";
+      return JSON.stringify({ app: "AAApay", phone: phone, name: name });
+    }
+
+    function drawFallbackQrCanvas(container, text) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 172;
+      canvas.height = 172;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 172, 172);
+
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      const cells = 21;
+      const cellSize = Math.floor(156 / cells);
+      const offset = Math.floor((172 - cells * cellSize) / 2);
+
+      function drawFinder(gx, gy) {
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(offset + gx * cellSize, offset + gy * cellSize, cellSize * 7, cellSize * 7);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(offset + (gx + 1) * cellSize, offset + (gy + 1) * cellSize, cellSize * 5, cellSize * 5);
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(offset + (gx + 2) * cellSize, offset + (gy + 2) * cellSize, cellSize * 3, cellSize * 3);
+      }
+
+      drawFinder(0, 0);
+      drawFinder(cells - 7, 0);
+      drawFinder(0, cells - 7);
+
+      ctx.fillStyle = "#0f172a";
+      for (let r = 0; r < cells; r++) {
+        for (let c = 0; c < cells; c++) {
+          const inTopLeft = r < 8 && c < 8;
+          const inTopRight = r < 8 && c >= cells - 8;
+          const inBottomLeft = r >= cells - 8 && c < 8;
+          if (inTopLeft || inTopRight || inBottomLeft) continue;
+          const bit = ((hash >>> ((r * cells + c) % 31)) ^ (r * 31 + c * 17)) & 1;
+          if (bit === 1) {
+            ctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize, cellSize);
+          }
+        }
+      }
+
+      container.innerHTML = "";
+      container.appendChild(canvas);
+    }
+
+    function applyQrLabels() {
+      const t = textDict[lang];
+      document.getElementById("qr-tab-my").innerText = t.qrTabMy;
+      document.getElementById("qr-tab-scan").innerText = t.qrTabScan;
+      document.getElementById("qr-receive-title").innerText = t.qrReceiveTitle;
+      document.getElementById("qr-receive-sub").innerText = t.qrReceiveSub;
+      document.getElementById("qr-copy-phone-btn").innerText = t.qrCopyPhoneBtn;
+      document.getElementById("qr-save-img-btn").innerText = t.qrSaveImgBtn;
+      document.getElementById("qr-scan-title").innerText = t.qrScanTitle;
+      document.getElementById("qr-scan-sub").innerText = t.qrScanSub;
+      document.getElementById("qr-torch-btn").innerText = t.qrTorchBtn;
+      document.getElementById("qr-gallery-btn").innerText = t.qrGalleryBtn;
+      document.getElementById("qr-restart-cam-btn").innerText = t.qrRestartCamBtn;
+      document.getElementById("qr-manual-phone").placeholder = t.qrManualPhonePh;
+      document.getElementById("qr-use-phone-btn").innerText = t.qrUsePhoneBtn;
+    }
+
+    function renderReceiveQr() {
+      const user = getCurrentUser();
+      if (!user) return;
+      applyQrLabels();
+      const phone = normalizePhone(user.phone);
+      const payload = getQrPayload();
+
+      document.getElementById("qr-account-name").innerText = user.name || "";
+      document.getElementById("qr-account-phone").innerText = phone;
+
+      const frame = document.getElementById("qr-frame");
+      frame.innerHTML = "";
+      const img = document.createElement("img");
+      img.alt = "AAApay QR Code";
+      img.crossOrigin = "anonymous";
+      img.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(payload)}`;
+      img.onerror = function() {
+        drawFallbackQrCanvas(frame, payload);
+      };
+      frame.appendChild(img);
+    }
+
+    function stopQrCamera() {
+      if (qrScanRaf) {
+        cancelAnimationFrame(qrScanRaf);
+        qrScanRaf = null;
+      }
+      if (qrStream) {
+        qrStream.getTracks().forEach(track => track.stop());
+        qrStream = null;
+      }
+      torchEnabled = false;
+      const video = document.getElementById("qr-video");
+      if (video) {
+        video.srcObject = null;
+      }
+    }
+
+    function extractPhoneFromQrText(rawText) {
+      if (!rawText) return "";
+      const trimmed = String(rawText).trim();
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (parsed && parsed.phone) {
+          return normalizePhone(parsed.phone);
+        }
+      } catch (e) {}
+      const match = trimmed.match(/(?:\+?959|09)\d{6,10}/);
+      if (match) {
+        return normalizePhone(match[0]);
+      }
+      return normalizePhone(trimmed);
+    }
+
+    function useScannedPhoneForSend(rawVal) {
+      const t = textDict[lang];
+      const phoneNorm = extractPhoneFromQrText(rawVal);
+      if (!phoneNorm || phoneNorm.length < 7) {
+        document.getElementById("qr-scan-status").style.color = "#d93025";
+        document.getElementById("qr-scan-status").innerText = t.errPhoneInvalid;
+        return;
+      }
+      stopQrCamera();
+      pendingSendPhone = phoneNorm;
+      openPage("send");
+    }
+
+    function scanFrameLoop() {
+      const video = document.getElementById("qr-video");
+      if (!video || !qrStream) return;
+
+      if (video.readyState === video.HAVE_ENOUGH_DATA && typeof jsQR === "function") {
+        const canvas = document.createElement("canvas");
+        canvas.width = video.videoWidth || 320;
+        canvas.height = video.videoHeight || 240;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const code = jsQR(imageData.data, imageData.width, imageData.height, {
+          inversionAttempts: "attemptBoth"
+        });
+        if (code && code.data) {
+          const t = textDict[lang];
+          const detectedPhone = extractPhoneFromQrText(code.data);
+          document.getElementById("qr-scan-status").style.color = "#0b5ed7";
+          document.getElementById("qr-scan-status").innerText = t.qrDetectedPrefix + (detectedPhone || code.data);
+          if (detectedPhone && detectedPhone.length >= 7) {
+            useScannedPhoneForSend(detectedPhone);
+            return;
+          }
+        }
+      }
+      qrScanRaf = requestAnimationFrame(scanFrameLoop);
+    }
+
+    async function startQrCamera() {
+      const t = textDict[lang];
+      const statusEl = document.getElementById("qr-scan-status");
+      stopQrCamera();
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        statusEl.style.color = "#d93025";
+        statusEl.innerText = t.qrCamError;
+        return;
+      }
+
+      statusEl.style.color = "#475569";
+      statusEl.innerText = t.qrStartingCam;
+
+      try {
+        qrStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" } },
+          audio: false
+        });
+        const video = document.getElementById("qr-video");
+        video.srcObject = qrStream;
+        await video.play();
+        statusEl.style.color = "#0b5ed7";
+        statusEl.innerText = t.qrCamReady;
+        qrScanRaf = requestAnimationFrame(scanFrameLoop);
+      } catch (e) {
+        statusEl.style.color = "#d93025";
+        statusEl.innerText = t.qrCamError;
+      }
+    }
+
+    async function toggleScannerTorch() {
+      if (!qrStream) return;
+      const track = qrStream.getVideoTracks()[0];
+      if (!track || !track.getCapabilities) return;
+      const caps = track.getCapabilities();
+      if (!caps.torch) return;
+      torchEnabled = !torchEnabled;
+      try {
+        await track.applyConstraints({ advanced: [{ torch: torchEnabled }] });
+      } catch (e) {}
+    }
+
+    function handleQrImageUpload(event) {
+      const t = textDict[lang];
+      const statusEl = document.getElementById("qr-scan-status");
+      const file = event.target.files && event.target.files[0];
+      event.target.value = "";
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          canvas.width = img.width;
+          canvas.height = img.height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0);
+          if (typeof jsQR === "function") {
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const code = jsQR(imgData.data, imgData.width, imgData.height, {
+              inversionAttempts: "attemptBoth"
+            });
+            if (code && code.data) {
+              const detectedPhone = extractPhoneFromQrText(code.data);
+              statusEl.style.color = "#0b5ed7";
+              statusEl.innerText = t.qrDetectedPrefix + (detectedPhone || code.data);
+              if (detectedPhone && detectedPhone.length >= 7) {
+                useScannedPhoneForSend(detectedPhone);
+              }
+              return;
+            }
+          }
+          statusEl.style.color = "#d93025";
+          statusEl.innerText = t.qrNoCodeInImg;
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function switchQrTab(tabName) {
+      activeQrTab = tabName;
+      document.getElementById("qr-tab-my").classList.toggle("active", tabName === "my");
+      document.getElementById("qr-tab-scan").classList.toggle("active", tabName === "scan");
+      document.getElementById("qr-panel-my").style.display = (tabName === "my") ? "block" : "none";
+      document.getElementById("qr-panel-scan").style.display = (tabName === "scan") ? "block" : "none";
+
+      if (tabName === "my") {
+        stopQrCamera();
+        renderReceiveQr();
+      } else {
+        applyQrLabels();
+        startQrCamera();
+      }
+    }
+
+    function copyReceivePhone() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const t = textDict[lang];
+      const phone = normalizePhone(user.phone);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(phone).catch(() => {});
+      }
+      showPageMsg(`${t.qrCopiedMsg} (${phone})`, "#0b5ed7");
+    }
+
+    function downloadReceiveQr() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const phone = normalizePhone(user.phone);
+      const frame = document.getElementById("qr-frame");
+      const canvas = frame.querySelector("canvas");
+      const img = frame.querySelector("img");
+
+      if (canvas) {
+        const link = document.createElement("a");
+        link.download = `AAApay-QR-${phone}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        return;
+      }
+
+      if (img && img.src) {
+        const link = document.createElement("a");
+        link.download = `AAApay-QR-${phone}.png`;
+        link.href = img.src;
+        link.target = "_blank";
+        link.click();
+      }
+    }
 
     function generateTxId() {
       return String(Math.floor(1000000000 + Math.random() * 9000000000));
@@ -1346,6 +1880,9 @@
           currentPhone = norm;
           saveDB();
           renderHome();
+          if (activePage === "receive" && document.getElementById("subpage-overlay").style.display === "block" && activeQrTab === "my") {
+            renderReceiveQr();
+          }
         }
       } catch (e) {}
     }
@@ -1356,6 +1893,10 @@
       applyLanguage();
       renderHome();
       updateSendFeePreview();
+      if (activePage === "receive" && document.getElementById("subpage-overlay").style.display === "block") {
+        applyQrLabels();
+        if (activeQrTab === "my") renderReceiveQr();
+      }
     }
 
     function applyLanguage() {
@@ -1413,6 +1954,7 @@
 
       document.getElementById("subpage-title").innerText = t[activePage] || t.send;
       document.getElementById("subpage-history-title").innerText = t.pageHistoryPrefix + (t[activePage] || "");
+      applyQrLabels();
       setSendButtonLoading(isSendingPt);
     }
 
@@ -1651,6 +2193,7 @@
     }
 
     function openPage(pageName) {
+      stopQrCamera();
       const t = textDict[lang];
       activePage = pageName;
       document.getElementById("page-msg").innerText = "";
@@ -1658,17 +2201,28 @@
       document.getElementById("subpage-title").innerText = t[pageName] || t.send;
       document.getElementById("subpage-history-title").innerText = t.pageHistoryPrefix + (t[pageName] || "");
 
+      document.getElementById("page-receive-qr").style.display = "none";
       document.getElementById("page-std-form").style.display = "none";
       document.getElementById("page-p2p-form").style.display = "none";
       document.getElementById("page-shop-form").style.display = "none";
       document.getElementById("page-admin-form").style.display = "none";
       document.getElementById("subpage-history-wrapper").style.display = "block";
 
-      if (pageName === "send" || pageName === "withdraw" || pageName === "receive" || pageName === "topup") {
+      if (pageName === "receive") {
+        document.getElementById("page-receive-qr").style.display = "block";
+        switchQrTab(activeQrTab || "my");
+      } else if (pageName === "send" || pageName === "withdraw" || pageName === "topup") {
         document.getElementById("page-std-form").style.display = "block";
         document.getElementById("operator-select").style.display = (pageName === "topup") ? "block" : "none";
         setSendButtonLoading(false);
         resetStdFormFields();
+
+        if (pageName === "send" && pendingSendPhone) {
+          const prefill = pendingSendPhone;
+          pendingSendPhone = null;
+          document.getElementById("phone-num").value = prefill;
+          lookupRecipientByPhone(prefill);
+        }
       } else if (pageName === "p2p") {
         document.getElementById("page-p2p-form").style.display = "block";
         updateP2pDirText();
@@ -1685,6 +2239,7 @@
     }
 
     function closePage() {
+      stopQrCamera();
       clearTimeout(lookupTimer);
       document.getElementById("subpage-overlay").style.display = "none";
     }
