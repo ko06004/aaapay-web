@@ -120,6 +120,18 @@
     .pin-confirm-title { font-size: 13px; font-weight: 800; color: #92400e; margin-bottom: 4px; }
     .pin-confirm-sub { font-size: 11.5px; color: #78350f; line-height: 1.45; margin-bottom: 8px; }
 
+    .post-reset-setup-box {
+      margin-top: 10px;
+      padding: 13px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #ecfdf5 0%, #eff6ff 100%);
+      border: 1.5px solid #10b981;
+      display: none;
+    }
+
+    .post-reset-title { font-size: 13px; font-weight: 800; color: #065f46; margin-bottom: 4px; }
+    .post-reset-sub { font-size: 11.5px; color: #064e3b; line-height: 1.45; margin-bottom: 6px; }
+
     .lookup-status { font-size: 12px; font-weight: 700; margin-top: 6px; min-height: 16px; word-break: break-word; }
 
     .voucher-send-box {
@@ -1112,11 +1124,23 @@
       </div>
 
       <div id="login-form">
-        <input type="email" id="login-gmail" placeholder="Gmail (ဥပမာ user@gmail.com)">
+        <input type="email" id="login-gmail" placeholder="Gmail (ဥပမာ user@gmail.com)" oninput="onLoginGmailChanged()">
         <div class="secret-input-wrap">
           <input type="password" id="login-secret" placeholder="PIN / Password">
           <button type="button" class="eye-toggle-btn" onclick="togglePasswordVisibility('login-secret', this)" title="Show/Hide">👁</button>
         </div>
+
+        <div id="post-reset-setup-box" class="post-reset-setup-box">
+          <div class="post-reset-title">🔐 Admin Reset အပြီး • သင်ထည့်ချင်သော Password / PIN အသစ်သတ်မှတ်ပါ</div>
+          <div class="post-reset-sub">နောက်တစ်ခါ Login ဝင်ရာနှင့် PT လွှဲရာတွင် အသုံးပြုမည့် ကိုယ်ပိုင် PIN နှင့် Password ကို ထည့်ပြီး အတည်မှတ်ပါ။</div>
+          <input type="tel" inputmode="numeric" maxlength="6" id="post-reset-pin" placeholder="ထည့်ချင်သော PIN (၄-၆ လုံး၊ ဥပမာ 1234)">
+          <div class="secret-input-wrap">
+            <input type="password" id="post-reset-password" placeholder="ထည့်ချင်သော Password (၆ လုံးအထက်)">
+            <button type="button" class="eye-toggle-btn" onclick="togglePasswordVisibility('post-reset-password', this)" title="Show/Hide">👁</button>
+          </div>
+          <button type="button" class="submit-btn claim-btn" id="post-reset-save-btn" onclick="savePostResetCredentials()">Password / PIN အသစ် အတည်မှတ်မည်</button>
+        </div>
+
         <button class="submit-btn" id="login-submit-btn" onclick="doLogin()">Login ဝင်မည်</button>
         <button type="button" class="link-action-btn" id="auth-forgot-btn" onclick="openCustomerServiceModal('customer')">customer service ဆက်သွယ်ပါ</button>
       </div>
@@ -1616,7 +1640,7 @@
         </div>
 
         <div class="admin-section">
-          <div class="admin-sec-title" id="admin-acc-title">၂။ အကောင့် စစ်ဆေး / KYC တိုက်စစ် / အဝင်၂ အထွက်၂ / Password &amp; PIN Reset</div>
+          <div class="admin-sec-title" id="admin-acc-title">၂။ အကောင့် စစ်ဆေး / KYC တိုက်စစ် / အဝင်၂ အထွက်၂ / PIN/Password Reset</div>
           <div class="inline-row">
             <input type="email" id="admin-target-gmail" placeholder="Gmail (ဥပမာ user@gmail.com)">
             <button class="small-btn" id="admin-find-btn" onclick="adminFindAccount()">အကောင့်ရှာ</button>
@@ -1645,13 +1669,13 @@
           </div>
 
           <div id="admin-reset-secret-box" class="io-box" style="display:none; border-color:#c7d2fe; background:#eef2ff;">
-            <div class="io-box-title" style="color:#1e3a8a;">🔑 Password / PIN မေ့သွားလျှင် အသစ်သတ်မှတ်ရန်</div>
+            <div class="io-box-title" style="color:#1e3a8a;">🔑 PIN/Password Reset</div>
             <div class="inline-row" style="margin-top:4px;">
               <input type="tel" inputmode="numeric" maxlength="6" id="admin-reset-pin" placeholder="PIN အသစ် (၄-၆ လုံး)">
               <input type="text" id="admin-reset-pw" placeholder="Password အသစ်">
             </div>
             <div class="inline-row" style="margin-top:6px;">
-              <button type="button" class="small-btn" style="flex:1;" onclick="adminResetUserPinPassword()">PIN / Password အသစ်ပြောင်းမည်</button>
+              <button type="button" class="small-btn" style="flex:1;" onclick="adminResetUserPinPassword()">PIN/Password Reset လုပ်မည်</button>
             </div>
           </div>
 
@@ -1722,6 +1746,7 @@
     let pendingRegOtpExpires = 0;
 
     let awaitingSendPinConfirm = false;
+    let pendingPostResetGmail = null;
 
     let faceStream = null;
     let faceScannedDataUrl = "";
@@ -1790,7 +1815,7 @@
         qrUseGmailBtn: "PTလွှဲ", qrStartingCam: "ကင်မရာ ဖွင့်နေပါသည်...", qrCamReady: "QR Code ကို ဘောင်အတွင်း ချိန်ထားပါ။",
         qrCamError: "ကင်မရာ ဖွင့်မရပါ။ ဓာတ်ပုံရွေးပါ သို့မဟုတ် Gmail ထည့်ပါ။", qrDetectedPrefix: "QR ဖတ်ရရှိပါပြီ: ", qrNoCodeInImg: "ဓာတ်ပုံထဲတွင် QR Code ရှာမတွေ့ပါ။",
         adminTxTitle: "၁။ လုပ်ငန်းစဉ်နံပါတ် စစ်ဆေးရန်",
-        adminAccTitle: "၂။ အကောင့် စစ်ဆေး / KYC တိုက်စစ် / အဝင်၂ အထွက်၂ / Password & PIN Reset",
+        adminAccTitle: "၂။ အကောင့် စစ်ဆေး / KYC တိုက်စစ် / အဝင်၂ အထွက်၂ / PIN/Password Reset",
         txSearchPh: "လုပ်ငန်းစဉ်အမှတ် ထည့်ပါ", txSearchBtn: "စစ်ဆေးမည်", txSearching: "လုပ်ငန်းစဉ် ရှာဖွေနေပါသည်...",
         txNotFound: "ဤလုပ်ငန်းစဉ်အမှတ်ဖြင့် မှတ်တမ်း မတွေ့ပါ။", txEnterId: "လုပ်ငန်းစဉ်အမှတ် ရိုက်ထည့်ပါ။",
         txSender: "လွှဲသူ", txRecipient: "လက်ခံသူ", txType: "အမျိုးအစား", txAmount: "လွှဲသည့်ပမာဏ", txTime: "ရက်စွဲနှင့် အချိန်",
@@ -1816,7 +1841,7 @@
         adminAccNotFound: "ဤ Gmail ဖြင့် အကောင့် မတွေ့ပါ။", adminSelectAccFirst: "အရင်ဆုံး Gmail ထည့်ပြီး အကောင့်ရှာပါ။",
         adminStaffRequired: "စစ်ဆေးသူ ဝန်ထမ်းနံပါတ် (Staff ID) အရင်ထည့်ပါ (ဥပမာ STF-001)။",
         adminFrozenOk: "အကောင့်ကို Freeze (ပိတ်) လိုက်ပါပြီ။", adminUnfrozenOk: "အကောင့်ကို Unfreeze (ပြန်ဖွင့်) လိုက်ပါပြီ။",
-        adminPtsOk: "လက်ကျန် PT ကို ချိန်ညှိပြီးပါပြီ။", adminSecretResetOk: "PIN / Password အသစ် ပြောင်းလဲပြီး ဝန်ထမ်းမှတ်တမ်း သိမ်းဆည်းပြီးပါပြီ။"
+        adminPtsOk: "လက်ကျန် PT ကို ချိန်ညှိပြီးပါပြီ။", adminSecretResetOk: "PIN/Password Reset ပြီးပါပြီ။ User Login ဝင်၍ ကိုယ်ပိုင် PIN/Password အသစ် သတ်မှတ်နိုင်ပါသည်။"
       },
       en: {
         tabLogin: "Login", tabRegister: "Register",
@@ -1863,7 +1888,7 @@
         qrTorchBtn: "Torch", qrGalleryBtn: "Photo", qrRestartCamBtn: "Restart Camera", qrManualGmailPh: "Enter Gmail",
         qrUseGmailBtn: "Send PT", qrStartingCam: "Starting camera...", qrCamReady: "Align QR code.",
         qrCamError: "Camera unavailable.", qrDetectedPrefix: "QR detected: ", qrNoCodeInImg: "No QR code found.",
-        adminTxTitle: "1. Check Transaction ID", adminAccTitle: "2. Account Lookup / KYC Match / Last 2 In & Out / PIN & PW Reset",
+        adminTxTitle: "1. Check Transaction ID", adminAccTitle: "2. Account Lookup / KYC Match / Last 2 In & Out / PIN/Password Reset",
         txSearchPh: "Enter Transaction ID", txSearchBtn: "Check",
         txSearching: "Searching transaction...", txNotFound: "Transaction not found.", txEnterId: "Enter Transaction ID.",
         txSender: "Sender", txRecipient: "Recipient", txType: "Type", txAmount: "Amount", txTime: "Date & Time",
@@ -1884,7 +1909,7 @@
         claimSuccessPrefix: "PT credited: +", savedMsg: "Record saved.",
         adminAccNotFound: "Account not found.", adminSelectAccFirst: "Search account first.", adminStaffRequired: "Enter Staff ID first.",
         adminFrozenOk: "Account frozen.", adminUnfrozenOk: "Account unfrozen.", adminPtsOk: "PT updated.",
-        adminSecretResetOk: "PIN / Password reset & logged."
+        adminSecretResetOk: "PIN/Password Reset done. User can set their own PIN/Password on login."
       },
       zh: {
         tabLogin: "登录", tabRegister: "注册账号",
@@ -1923,27 +1948,28 @@
         qrTorchBtn: "手电筒", qrGalleryBtn: "相册", qrRestartCamBtn: "重启相机", qrManualGmailPh: "输入 Gmail",
         qrUseGmailBtn: "转账 PT", qrStartingCam: "启动相机...", qrCamReady: "请对准二维码。",
         qrCamError: "相机不可用。", qrDetectedPrefix: "已识别: ", qrNoCodeInImg: "未检测到二维码。",
-        adminTxTitle: "1. 查询交易单号", adminAccTitle: "2. 账号查询 / KYC 核对 / 近2进2出 / 重置密码",
+        adminTxTitle: "1. 查询交易单号", adminAccTitle: "2. 账号查询 / KYC 核对 / 近2进2出 / PIN/Password Reset",
         txSearchPh: "输入交易单号", txSearchBtn: "查询",
         txSearching: "查询中...", txNotFound: "未找到记录。", txEnterId: "请输入单号。",
         txSender: "转出方", txRecipient: "接收方", txType: "类型", txAmount: "金额", txTime: "时间",
         adTitle: "广告 / 合作伙伴", backBtn: "← 返回", namePh: "姓名", targetGmailPh: "接收方 Gmail",
         topupPhonePh: "手机号", amountPh: "PT 数量", notePh: "备注", p2pUserPh: "对手姓名",
-        p2pPtsPh: "PT 数量", p2pRefPh: "备注", p2pMarketTitle: "P2P 市场", shopPtsPh: "支付 PT",
-        shopNotePh: "备注", shopSubmit: "支付", pageHistoryPrefix: "记录 - ", emptyLog: "暂无记录。",
-        gmailLabel: "Gmail", txIdLabel: "交易单号", feeLabel: "手续费", totalDeductLabel: "合计扣除",
-        noteLabel: "备注", errAuthFill: "请填写 Gmail 和密码。", errRegFill: "请填写完整。",
-        errGmailExists: "该 Gmail 已注册。", errLoginFail: "登录失败。", errFill: "请填写完整信息。",
-        errLowPoint: "余额不足。", errSelfTransfer: "不能向自己转账。", errPin6Invalid: "请输入6位数字。",
-        lookupSearching: "查找中...", lookupFoundPrefix: "接收方: ", lookupNotFound: "未注册 • 可设6位密码。",
-        lookupSelf: "这是您自己的 Gmail。", sendingLoading: "正在转账...", sendSuccess: "转账成功。",
-        voucherSentTitle: "待领取凭证", voucherPinLabel: "6位密码", claimTitle: "领取 PT",
-        claimSub: "输入单号和6位密码。", claimTxPh: "交易单号", claimPinPh: "6位密码", claimBtn: "领取",
-        claimNeedBoth: "请填写完整。", claimNotFound: "未找到单号。", claimWrongPin: "密码错误。",
-        claimAlreadyUsed: "已领取。", claimSuccessPrefix: "已入账: +", savedMsg: "已保存。",
+        p2pPtsPh: "PT 数量", p2pRefPh: "备注", p2pMarketTitle: "P2P 市场",
+        shopPtsPh: "支付 PT", shopNotePh: "备注", shopSubmit: "支付",
+        pageHistoryPrefix: "记录 - ", emptyLog: "暂无记录。", gmailLabel: "Gmail", txIdLabel: "交易单号",
+        feeLabel: "手续费", totalDeductLabel: "合计扣除", noteLabel: "备注", errAuthFill: "请填写 Gmail 和密码。",
+        errRegFill: "请填写完整。", errGmailExists: "该 Gmail 已注册。", errLoginFail: "登录失败。",
+        errFill: "请填写完整信息。", errLowPoint: "余额不足。", errSelfTransfer: "不能向自己转账。",
+        errPin6Invalid: "请输入6位数字。", lookupSearching: "查找中...", lookupFoundPrefix: "接收方: ",
+        lookupNotFound: "未注册 • 可设6位密码。", lookupSelf: "这是您自己的 Gmail。",
+        sendingLoading: "正在转账...", sendSuccess: "转账成功。", voucherSentTitle: "待领取凭证",
+        voucherPinLabel: "6位密码", claimTitle: "领取 PT", claimSub: "输入单号和6位密码。",
+        claimTxPh: "交易单号", claimPinPh: "6位密码", claimBtn: "领取", claimNeedBoth: "请填写完整。",
+        claimNotFound: "未找到单号。", claimWrongPin: "密码错误。", claimAlreadyUsed: "已领取。",
+        claimSuccessPrefix: "已入账: +", savedMsg: "已保存。",
         adminAccNotFound: "未找到账号。", adminSelectAccFirst: "请先查找账号。", adminStaffRequired: "请先填写员工编号。",
         adminFrozenOk: "已冻结。", adminUnfrozenOk: "已解冻。", adminPtsOk: "已更新。",
-        adminSecretResetOk: "已重置并记录。"
+        adminSecretResetOk: "重置完成。"
       }
     };
 
@@ -2018,6 +2044,21 @@
       try {
         localStorage.setItem(CS_TICKET_KEY, JSON.stringify(list.slice(0, 50)));
       } catch (e) {}
+    }
+
+    async function clearCustomerServiceChatsForGmail(targetGmail) {
+      const cleanGmail = normalizeGmail(targetGmail);
+      if (!cleanGmail) return;
+      const remaining = csTicketsCache.filter(tItem => normalizeGmail(tItem.customerGmail) !== cleanGmail);
+      const removedTickets = csTicketsCache.filter(tItem => normalizeGmail(tItem.customerGmail) === cleanGmail);
+      csTicketsCache = remaining;
+      saveLocalCsTickets(remaining);
+      renderCsTicketsList();
+      for (const tItem of removedTickets) {
+        if (tItem && tItem.ticketId) {
+          try { await fbPut(`cs_tickets/${tItem.ticketId}`, null); } catch (e) {}
+        }
+      }
     }
 
     function handleCsFileSelected(event, scope, mediaType) {
@@ -2549,6 +2590,7 @@
 
       user.pin = newPin;
       user.password = newPw;
+      user.mustSetOwnSecretAfterReset = false;
       const gKey = normalizeGmail(user.gmail);
       db.users[gKey] = user;
       try { await fbPut(`users/${sanitizeGmailKey(gKey)}`, user); } catch (e) {}
@@ -3041,7 +3083,6 @@
         <div class="tx-res-row"><span class="tx-res-label">KYC Level:</span><span class="tx-res-val" style="color:#1d4ed8;">Level ${kycLv}</span></div>
         <div class="tx-res-row"><span class="tx-res-label">KYC NRC:</span><span class="tx-res-val">${nrcStr}</span></div>
         <div class="tx-res-row"><span class="tx-res-label">KYC Address / Face:</span><span class="tx-res-val">${addrStr} • ${faceStr}</span></div>
-        <div class="tx-res-row"><span class="tx-res-label">PIN / Password:</span><span class="tx-res-val">PIN: ${u.pin || "-"} / PW: ${u.password || "-"}</span></div>
         <div class="tx-res-row"><span class="tx-res-label">Balance:</span><span class="tx-res-val" style="color:#2563eb;">${formatPt(u.points || 0)} PT</span></div>
         <div class="tx-res-row"><span class="tx-res-label">Status:</span><span class="tx-res-val" style="color:${statusColor};">${statusText}</span></div>
       `;
@@ -3107,11 +3148,13 @@
       if (newPin.length < 4 || newPw.length < 6) { showPageMsg(t.errPinPasswordFill, "#dc2626"); return; }
 
       const norm = normalizeGmail(adminLoadedUser.gmail);
-      adminLoadedUser.pin = newPin; adminLoadedUser.password = newPw;
+      adminLoadedUser.pin = newPin;
+      adminLoadedUser.password = newPw;
+      adminLoadedUser.mustSetOwnSecretAfterReset = true;
       db.users[norm] = adminLoadedUser;
       try { await fbPut(`users/${sanitizeGmailKey(norm)}`, adminLoadedUser); } catch (e) {}
       saveDB(); renderAdminAccountCard(adminLoadedUser);
-      await appendStaffAuditLog(`Reset PIN & Password (New PIN: ${newPin})`, norm);
+      await appendStaffAuditLog(`PIN/Password Reset (Temp PIN: ${newPin})`, norm);
       document.getElementById("admin-reset-pin").value = ""; document.getElementById("admin-reset-pw").value = "";
       showPageMsg(t.adminSecretResetOk, "#15803d");
     }
@@ -3407,6 +3450,56 @@
       el.style.color = color; el.innerText = text;
     }
 
+    function onLoginGmailChanged() {
+      pendingPostResetGmail = null;
+      const box = document.getElementById("post-reset-setup-box");
+      if (box) box.style.display = "none";
+      const pInp = document.getElementById("post-reset-pin");
+      const wInp = document.getElementById("post-reset-password");
+      if (pInp) pInp.value = "";
+      if (wInp) wInp.value = "";
+    }
+
+    async function savePostResetCredentials() {
+      const t = textDict[lang];
+      const gmail = normalizeGmail(pendingPostResetGmail || document.getElementById("login-gmail").value);
+      const newPin = document.getElementById("post-reset-pin").value.trim();
+      const newPw = document.getElementById("post-reset-password").value.trim();
+
+      if (!gmail || !gmail.includes("@")) { showAuthMsg(t.errGmailInvalid, "#dc2626"); return; }
+      if (newPin.length < 4 || newPw.length < 6) { showAuthMsg(t.errPinPasswordFill, "#dc2626"); return; }
+
+      let user = db.users[gmail];
+      try {
+        const cloudU = await fbGet(`users/${sanitizeGmailKey(gmail)}`);
+        if (cloudU) user = { ...user, ...cloudU, gmail };
+      } catch (e) {}
+
+      if (!user) { showAuthMsg(t.errLoginFail, "#dc2626"); return; }
+
+      user.pin = newPin;
+      user.password = newPw;
+      user.mustSetOwnSecretAfterReset = false;
+      user.logs = Array.isArray(user.logs) ? user.logs : [];
+      user.points = Number(user.points ?? INITIAL_POINTS);
+
+      db.users[gmail] = user;
+      try { await fbPut(`users/${sanitizeGmailKey(gmail)}`, user); } catch (e) {}
+
+      currentGmail = gmail;
+      pendingPostResetGmail = null;
+      revealHomeGmail = false; revealProfileGmail = false; revealBalance = false;
+      saveDB();
+
+      document.getElementById("post-reset-setup-box").style.display = "none";
+      document.getElementById("post-reset-pin").value = "";
+      document.getElementById("post-reset-password").value = "";
+      document.getElementById("login-gmail").value = "";
+      document.getElementById("login-secret").value = "";
+      showAuthMsg("Password / PIN အသစ်ကို အတည်မှတ်ပြီးပါပြီ။ နောက်တစ်ခါ ဤ Password / PIN ဖြင့် ဝင်/လွှဲနိုင်ပါသည်။", "#15803d");
+      syncScreens();
+    }
+
     async function sendRegisterOtp() {
       if (isRegistering) return;
       const t = textDict[lang];
@@ -3502,6 +3595,15 @@
       const validSecret = user && (user.pin === secret || (user.password && user.password === secret));
       if (!user || !validSecret) { showAuthMsg(t.errLoginFail, "#dc2626"); return; }
 
+      if (user.mustSetOwnSecretAfterReset) {
+        pendingPostResetGmail = gmail;
+        document.getElementById("post-reset-setup-box").style.display = "block";
+        document.getElementById("post-reset-pin").value = "";
+        document.getElementById("post-reset-password").value = "";
+        showAuthMsg("Admin Reset အပြီး ဖြစ်ပါသည်။ အောက်တွင် သင်ထည့်ချင်သော PIN နှင့် Password အသစ်ကို ထည့်ပြီး အတည်မှတ်ပါ။", "#059669");
+        return;
+      }
+
       currentGmail = gmail;
       revealHomeGmail = false; revealProfileGmail = false; revealBalance = false;
       saveDB();
@@ -3509,10 +3611,17 @@
       document.getElementById("auth-msg").innerText = ""; syncScreens();
     }
 
-    function doLogout() {
-      closePage(); currentGmail = null;
+    async function doLogout() {
+      const departingUser = getCurrentUser();
+      const departingGmail = departingUser ? normalizeGmail(departingUser.gmail) : normalizeGmail(currentGmail);
+      closePage();
+      currentGmail = null;
       revealHomeGmail = false; revealProfileGmail = false; revealBalance = false;
-      saveDB(); syncScreens();
+      saveDB();
+      if (departingGmail) {
+        await clearCustomerServiceChatsForGmail(departingGmail);
+      }
+      syncScreens();
     }
 
     function syncScreens() {
@@ -3809,9 +3918,9 @@
       if (!checkAmountAndDailyLimit(user, "in", pts, () => quickP2p(seller, channel, pts))) return;
       const txId = generateTxId(), timeStr = nowTime();
       user.points = Number((Number(user.points ?? 0) + pts).toFixed(2));
-      user.logs.unshift({ category: "p2p", txId, title: `P2P Buy (${channel}) • ${seller}`, gmail: "", amountText: `+${formatPt(pts)} PT`, isPlus: true, note: "Demo P2P Offer", time: timeStr });
+      user.logs.unshift({ category: "p2p", txId, title: `P2P Buy (${channel}) • ${seller}`, gmail: "", amountText: `+${formatPt(pts)} PT`, isPlus: true, note: "Quick P2P offer", time: timeStr });
       try { await fbPut(`users/${sanitizeGmailKey(user.gmail)}`, user); } catch (e) {}
-      await saveTxRecordToCloud({ txId, category: "p2p", typeLabel: `P2P Buy (${channel})`, senderName: seller, senderGmail: channel, recipientName: user.name, recipientGmail: user.gmail, amount: pts, fee: 0, totalDeduct: pts, note: "Demo P2P Offer", time: timeStr });
+      await saveTxRecordToCloud({ txId, category: "p2p", typeLabel: `P2P Buy (${channel})`, senderName: seller, senderGmail: channel, recipientName: user.name, recipientGmail: user.gmail, amount: pts, fee: 0, totalDeduct: pts, note: "Quick P2P offer", time: timeStr });
       await recordUserDailyUsage(user, "in", pts);
       saveDB(); renderHome(); renderSubpageLogs();
       showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#2563eb");
@@ -3820,16 +3929,16 @@
     async function submitShop() {
       const user = getCurrentUser(); if (!user) return; const t = textDict[lang];
       if (user.frozen) { showPageMsg(t.errAccountFrozen, "#dc2626"); return; }
-      const store = document.getElementById("shop-select").value, pts = Number(document.getElementById("shop-pts").value), note = document.getElementById("shop-note").value.trim();
-      if (!Number.isFinite(pts) || pts <= 0) { showPageMsg(t.errFill, "#dc2626"); return; }
+      const shopName = document.getElementById("shop-select").value, pts = Number(document.getElementById("shop-pts").value), note = document.getElementById("shop-note").value.trim();
+      if (!pts || pts <= 0) { showPageMsg(t.errFill, "#dc2626"); return; }
       if (!checkAmountAndDailyLimit(user, "out", pts, () => submitShop())) return;
       if (pts > Number(user.points ?? 0)) { showPageMsg(t.errLowPoint, "#dc2626"); return; }
 
       const txId = generateTxId(), timeStr = nowTime();
       user.points = Number((Number(user.points ?? 0) - pts).toFixed(2));
-      user.logs.unshift({ category: "shop", txId, title: `Shop • ${store}`, gmail: "", amountText: `-${formatPt(pts)} PT`, isPlus: false, note, time: timeStr });
+      user.logs.unshift({ category: "shop", txId, title: `Shop • ${shopName}`, gmail: "", amountText: `-${formatPt(pts)} PT`, isPlus: false, note, time: timeStr });
       try { await fbPut(`users/${sanitizeGmailKey(user.gmail)}`, user); } catch (e) {}
-      await saveTxRecordToCloud({ txId, category: "shop", typeLabel: "Shop", senderName: user.name, senderGmail: user.gmail, recipientName: store, recipientGmail: "AAApay Shop", amount: pts, fee: 0, totalDeduct: pts, note, time: timeStr });
+      await saveTxRecordToCloud({ txId, category: "shop", typeLabel: "Shop", senderName: user.name, senderGmail: user.gmail, recipientName: shopName, recipientGmail: "Shop", amount: pts, fee: 0, totalDeduct: pts, note, time: timeStr });
       await recordUserDailyUsage(user, "out", pts);
       saveDB(); renderHome(); renderSubpageLogs();
       showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#2563eb");
@@ -3837,20 +3946,18 @@
     }
 
     function renderHome() {
-      const user = getCurrentUser(); if (!user) return;
+      const user = getCurrentUser(); if (!user) return; const t = textDict[lang];
+      document.getElementById("user-display-name").innerText = user.name || "User";
       document.getElementById("user-avatar").innerText = (user.name || "U").charAt(0).toUpperCase();
-      document.getElementById("user-display-name").innerText = user.name;
       document.getElementById("user-freeze-badge").style.display = user.frozen ? "inline-block" : "none";
       updateMaskedDisplays();
+      if (activePage === "profile" && document.getElementById("subpage-overlay").style.display === "block") refreshProfileMenuSummary();
     }
 
     function renderSubpageLogs() {
-      const user = getCurrentUser(); const listEl = document.getElementById("subpage-log-list");
-      if (!user || !listEl) return;
-      const t = textDict[lang], allLogs = Array.isArray(user.logs) ? user.logs : [];
-      const filtered = allLogs.filter(item => item.category === activePage);
+      const user = getCurrentUser(), listEl = document.getElementById("subpage-log-list"); if (!user) return;
+      const t = textDict[lang], filtered = (user.logs || []).filter(item => item.category === activePage);
       if (filtered.length === 0) { listEl.innerHTML = `<div class="empty">${t.emptyLog}</div>`; return; }
-
       listEl.innerHTML = filtered.map(item => `
         <div class="log-item">
           <div>
