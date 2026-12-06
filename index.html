@@ -36,6 +36,120 @@
       to { transform: rotate(360deg); }
     }
 
+    /* Password & Secret Eye Toggle Input */
+    .secret-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .secret-input-wrap input {
+      margin-top: 0;
+      padding-right: 42px;
+    }
+
+    .eye-toggle-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: rgba(15, 23, 42, 0.06);
+      color: #334155;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .eye-toggle-btn:active {
+      background: rgba(37, 99, 235, 0.16);
+    }
+
+    .eye-inline-btn {
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(255, 255, 255, 0.2);
+      color: inherit;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      cursor: pointer;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    .eye-inline-btn.light-surface {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+
+    /* OTP Box for Registration */
+    .otp-verify-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #eff6ff 0%, #f5f3ff 100%);
+      border: 1.5px solid #60a5fa;
+      display: none;
+    }
+
+    .otp-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin-bottom: 4px;
+    }
+
+    .otp-sub {
+      font-size: 11.5px;
+      color: #334155;
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+
+    .otp-code-input {
+      margin-top: 0 !important;
+      text-align: center;
+      font-weight: 800;
+      font-size: 16px !important;
+      letter-spacing: 6px;
+      background: #ffffff !important;
+    }
+
+    /* Final PIN Confirmation Modal Box inside Send Page */
+    .pin-confirm-box {
+      margin-top: 10px;
+      padding: 13px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #f59e0b;
+      display: none;
+    }
+
+    .pin-confirm-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+
+    .pin-confirm-sub {
+      font-size: 11.5px;
+      color: #78350f;
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+
     .lookup-status {
       font-size: 12px;
       font-weight: 700;
@@ -129,7 +243,7 @@
     /* KYC & Limit Badges inside Profile Modal */
     .kyc-pill {
       display: inline-block;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
@@ -137,31 +251,33 @@
     }
 
     .kyc-pill.lv1 {
-      background: #fef3c7;
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
       color: #92400e;
       border: 1px solid #f59e0b;
     }
 
     .kyc-pill.lv2 {
-      background: #dbeafe;
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
       color: #1e40af;
       border: 1px solid #3b82f6;
     }
 
     .kyc-pill.lv3 {
-      background: #dcfce7;
+      background: linear-gradient(135deg, #dcfce7, #bbf7d0);
       color: #166534;
       border: 1px solid #22c55e;
     }
 
+    /* Colorful Profile Summary Card & Below Details */
     .profile-summary-card {
       margin-bottom: 12px;
-      padding: 12px;
-      border-radius: 14px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      padding: 13px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #eff6ff 0%, #f5f3ff 52%, #fef2f2 100%);
+      border: 1.5px solid #c7d2fe;
       font-size: 12px;
-      color: #334155;
+      color: #1e293b;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.1);
     }
 
     .profile-summary-top {
@@ -169,9 +285,20 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-bottom: 8px;
-      margin-bottom: 8px;
-      border-bottom: 1px dashed #cbd5e1;
+      padding-bottom: 9px;
+      margin-bottom: 9px;
+      border-bottom: 1px dashed #a5b4fc;
+    }
+
+    .profile-gmail-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1d4ed8;
+      margin-top: 3px;
+      word-break: break-all;
     }
 
     .limit-row {
@@ -179,27 +306,32 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-top: 4px;
+      margin-top: 5px;
+      padding: 6px 9px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid #e0e7ff;
     }
-    .limit-row:first-child { margin-top: 0; }
+    .limit-row:first-of-type { margin-top: 0; }
 
-    /* Profile List Rows */
+    /* Colorful Profile List Rows */
     .profile-menu-list {
       margin-top: 4px;
-      border-radius: 14px;
-      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      border: 1.5px solid #dbeafe;
       background: #ffffff;
       overflow: hidden;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
     }
 
     .profile-group-header {
       padding: 9px 12px;
       font-size: 12px;
       font-weight: 800;
-      color: #475569;
-      background: #f8fafc;
-      border-top: 1px solid #e2e8f0;
-      border-bottom: 1px solid #e2e8f0;
+      color: #3730a3;
+      background: linear-gradient(90deg, #eef2ff 0%, #f5f3ff 100%);
+      border-top: 1px solid #e0e7ff;
+      border-bottom: 1px solid #e0e7ff;
     }
     .profile-group-header:first-child {
       border-top: none;
@@ -217,15 +349,39 @@
       cursor: pointer;
       border-bottom: 1px solid #f1f5f9;
       text-align: left;
-      transition: background 0.12s ease;
+      transition: background 0.12s ease, transform 0.12s ease;
     }
     .profile-row-btn:last-child {
       border-bottom: none;
     }
     .profile-row-btn:active {
-      background: #f1f5f9;
+      background: #eff6ff;
     }
 
+    .profile-row-btn.row-key .profile-row-icon {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+    }
+    .profile-row-btn.row-lock .profile-row-icon {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+    }
+    .profile-row-btn.row-lang .profile-row-icon {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: #ffffff;
+    }
+    .profile-row-btn.row-fees .profile-row-icon {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      color: #ffffff;
+    }
+    .profile-row-btn.row-kyc .profile-row-icon {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+    }
+
+    .profile-row-btn.danger-row {
+      background: linear-gradient(90deg, #fff5f5 0%, #ffffff 100%);
+    }
     .profile-row-btn.danger-row .profile-row-title {
       color: #b91c1c;
     }
@@ -238,22 +394,23 @@
     }
 
     .profile-row-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
       background: #eff6ff;
       color: #1d4ed8;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 800;
       flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
     }
 
     .profile-row-btn.danger-row .profile-row-icon {
-      background: #fef2f2;
-      color: #b91c1c;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #ffffff;
     }
 
     .profile-row-title {
@@ -267,8 +424,8 @@
       align-items: center;
       gap: 6px;
       font-size: 12px;
-      font-weight: 700;
-      color: #64748b;
+      font-weight: 800;
+      color: #4f46e5;
       flex-shrink: 0;
     }
 
@@ -595,11 +752,12 @@
 
     /* Clean Profile Bar on Main Home Screen */
     .profile-box {
-      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
-      border: 1px solid #dbeafe;
+      background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 65%, #fef2f2 100%);
+      border: 1.5px solid #c7d2fe;
       padding: 12px;
       border-radius: 16px;
       margin-bottom: 12px;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.08);
     }
 
     .profile-header-bar {
@@ -619,17 +777,17 @@
     }
 
     .profile-avatar {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #dc2626, #2563eb);
+      background: linear-gradient(135deg, #dc2626, #7c3aed, #2563eb);
       color: white;
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+      font-size: 17px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
       flex-shrink: 0;
     }
 
@@ -645,11 +803,18 @@
       word-break: break-word;
     }
 
+    .profile-sub-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+      flex-wrap: wrap;
+    }
+
     .profile-sub {
       font-size: 11.5px;
-      color: #475569;
-      margin-top: 2px;
-      font-weight: 600;
+      color: #334155;
+      font-weight: 700;
       word-break: break-all;
     }
 
@@ -657,9 +822,9 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #a5b4fc;
       background: #ffffff;
-      color: #0f172a;
+      color: #3730a3;
       font-size: 18px;
       font-weight: 800;
       cursor: pointer;
@@ -730,9 +895,17 @@
     }
 
     .bal-label { font-size: 12.5px; opacity: 0.94; font-weight: 600; }
-    .bal-amount { font-size: 28px; font-weight: 800; margin-top: 4px; letter-spacing: 0.3px; }
+    .bal-amount-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+      position: relative;
+      z-index: 1;
+    }
+    .bal-amount { font-size: 28px; font-weight: 800; letter-spacing: 0.3px; }
 
-    /* Enhanced Action Buttons Grid (PTလွှဲ / PTထုတ် / PTလက်ခံ / ဖုန်းဘေဖြည့် / P2P / Shop) */
+    /* Enhanced Action Buttons Grid */
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -806,99 +979,62 @@
       margin-top: 2px;
     }
 
-    /* 1. PTလွှဲ - Sapphire / Cobalt Blue */
     .menu-btn.btn-send {
       background: linear-gradient(145deg, #dbeafe 0%, #eff6ff 55%, #ffffff 100%);
       border: 1.5px solid #93c5fd;
       color: #1e3a8a;
       box-shadow: 0 6px 14px rgba(37, 99, 235, 0.14);
     }
-    .menu-btn.btn-send::before {
-      background: linear-gradient(90deg, #2563eb, #0284c7);
-    }
-    .menu-btn.btn-send:hover {
-      border-color: #3b82f6;
-      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
-    }
+    .menu-btn.btn-send::before { background: linear-gradient(90deg, #2563eb, #0284c7); }
     .menu-btn.btn-send .menu-btn-icon {
       background: linear-gradient(135deg, #2563eb, #0284c7);
       color: #ffffff;
       box-shadow: 0 4px 11px rgba(37, 99, 235, 0.34);
     }
-    .menu-btn.btn-send .menu-btn-sub {
-      color: #1d4ed8;
-    }
+    .menu-btn.btn-send .menu-btn-sub { color: #1d4ed8; }
 
-    /* 2. PTထုတ် - Warm Amber / Sunset Orange */
     .menu-btn.btn-withdraw {
       background: linear-gradient(145deg, #fef3c7 0%, #fffbeb 55%, #ffffff 100%);
       border: 1.5px solid #fcd34d;
       color: #78350f;
       box-shadow: 0 6px 14px rgba(245, 158, 11, 0.14);
     }
-    .menu-btn.btn-withdraw::before {
-      background: linear-gradient(90deg, #f59e0b, #ea580c);
-    }
-    .menu-btn.btn-withdraw:hover {
-      border-color: #f59e0b;
-      box-shadow: 0 8px 18px rgba(234, 88, 12, 0.22);
-    }
+    .menu-btn.btn-withdraw::before { background: linear-gradient(90deg, #f59e0b, #ea580c); }
     .menu-btn.btn-withdraw .menu-btn-icon {
       background: linear-gradient(135deg, #f59e0b, #ea580c);
       color: #ffffff;
       box-shadow: 0 4px 11px rgba(234, 88, 12, 0.34);
     }
-    .menu-btn.btn-withdraw .menu-btn-sub {
-      color: #b45309;
-    }
+    .menu-btn.btn-withdraw .menu-btn-sub { color: #b45309; }
 
-    /* 3. PTလက်ခံ - Emerald / Teal Mint */
     .menu-btn.btn-receive {
       background: linear-gradient(145deg, #d1fae5 0%, #ecfdf5 55%, #ffffff 100%);
       border: 1.5px solid #6ee7b7;
       color: #064e3b;
       box-shadow: 0 6px 14px rgba(16, 185, 129, 0.14);
     }
-    .menu-btn.btn-receive::before {
-      background: linear-gradient(90deg, #10b981, #0d9488);
-    }
-    .menu-btn.btn-receive:hover {
-      border-color: #10b981;
-      box-shadow: 0 8px 18px rgba(13, 148, 136, 0.22);
-    }
+    .menu-btn.btn-receive::before { background: linear-gradient(90deg, #10b981, #0d9488); }
     .menu-btn.btn-receive .menu-btn-icon {
       background: linear-gradient(135deg, #10b981, #0d9488);
       color: #ffffff;
       box-shadow: 0 4px 11px rgba(5, 150, 105, 0.34);
     }
-    .menu-btn.btn-receive .menu-btn-sub {
-      color: #047857;
-    }
+    .menu-btn.btn-receive .menu-btn-sub { color: #047857; }
 
-    /* 4. ဖုန်းဘေဖြည့် - Violet / Magenta Rose */
     .menu-btn.btn-topup {
       background: linear-gradient(145deg, #ede9fe 0%, #f5f3ff 55%, #ffffff 100%);
       border: 1.5px solid #c4b5fd;
       color: #4c1d95;
       box-shadow: 0 6px 14px rgba(139, 92, 246, 0.14);
     }
-    .menu-btn.btn-topup::before {
-      background: linear-gradient(90deg, #8b5cf6, #db2777);
-    }
-    .menu-btn.btn-topup:hover {
-      border-color: #8b5cf6;
-      box-shadow: 0 8px 18px rgba(219, 39, 119, 0.22);
-    }
+    .menu-btn.btn-topup::before { background: linear-gradient(90deg, #8b5cf6, #db2777); }
     .menu-btn.btn-topup .menu-btn-icon {
       background: linear-gradient(135deg, #8b5cf6, #db2777);
       color: #ffffff;
       box-shadow: 0 4px 11px rgba(124, 58, 237, 0.34);
     }
-    .menu-btn.btn-topup .menu-btn-sub {
-      color: #6d28d9;
-    }
+    .menu-btn.btn-topup .menu-btn-sub { color: #6d28d9; }
 
-    /* 5 & 6. P2P & Shop */
     .menu-btn.special-btn {
       background: linear-gradient(135deg, #dc2626, #2563eb);
       color: #ffffff;
@@ -908,9 +1044,7 @@
       padding: 13px 10px;
       box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
     }
-    .menu-btn.special-btn::before {
-      display: none;
-    }
+    .menu-btn.special-btn::before { display: none; }
 
     /* Scrollable Ad / Spotlight Banner Below P2P & Shop */
     .ad-section {
@@ -940,14 +1074,8 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    .ad-scroll-row::-webkit-scrollbar {
-      height: 5px;
-    }
-
-    .ad-scroll-row::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 10px;
-    }
+    .ad-scroll-row::-webkit-scrollbar { height: 5px; }
+    .ad-scroll-row::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
 
     .ad-card {
       flex: 0 0 142px;
@@ -992,7 +1120,6 @@
       cursor: pointer;
     }
 
-    /* Sub-page / Next Screen Modal */
     .subpage-overlay {
       display: none;
       position: fixed;
@@ -1092,7 +1219,6 @@
 
     #page-msg { margin-top: 10px; font-size: 13px; font-weight: 700; line-height: 1.45; }
 
-    /* Admin Sections */
     .admin-section {
       margin-top: 12px;
       padding: 12px;
@@ -1132,13 +1258,8 @@
       white-space: nowrap;
     }
 
-    .small-btn.danger {
-      background: #dc2626;
-    }
-
-    .small-btn.success {
-      background: #15803d;
-    }
+    .small-btn.danger { background: #dc2626; }
+    .small-btn.success { background: #15803d; }
 
     .tx-result-card {
       margin-top: 9px;
@@ -1162,7 +1283,6 @@
     .tx-res-label { color: #64748b; flex-shrink: 0; }
     .tx-res-val { font-weight: 700; color: #0f172a; text-align: right; word-break: break-all; }
 
-    /* P2P Market Demo Box */
     .p2p-box {
       margin-top: 14px;
       padding: 12px;
@@ -1200,7 +1320,6 @@
       white-space: nowrap;
     }
 
-    /* Page-specific History Section */
     .subpage-history-box {
       margin-top: 16px;
       padding-top: 12px;
@@ -1237,7 +1356,7 @@
   </style>
 </head>
 <body>
-  <!-- Login / Register Screen (Gmail + PIN + Password) -->
+  <!-- Login / Register Screen (Gmail + PIN + Password + OTP Verification + Eye Toggle) -->
   <div class="auth-screen" id="auth-screen">
     <div class="auth-card">
       <div class="auth-top-row">
@@ -1257,18 +1376,36 @@
       <!-- Login Form -->
       <div id="login-form">
         <input type="email" id="login-gmail" placeholder="Gmail (ဥပမာ user@gmail.com)">
-        <input type="password" id="login-secret" placeholder="PIN / Password">
+        <div class="secret-input-wrap">
+          <input type="password" id="login-secret" placeholder="PIN / Password">
+          <button type="button" class="eye-toggle-btn" onclick="togglePasswordVisibility('login-secret', this)" title="Show/Hide">👁</button>
+        </div>
         <button class="submit-btn" id="login-submit-btn" onclick="doLogin()">Login ဝင်မည်</button>
         <button type="button" class="link-action-btn" id="auth-forgot-btn" onclick="openForgotFromLogin()">ပတ်စဝှက်မေ့နေပါသလား?</button>
       </div>
 
-      <!-- Register Form (KYC Level 1: Gmail + PIN + Password) -->
+      <!-- Register Form (KYC Level 1: Gmail + PIN + Password + 6-Digit Gmail OTP) -->
       <div id="register-form" style="display:none;">
         <input type="text" id="reg-name" placeholder="အမည်">
-        <input type="email" id="reg-gmail" placeholder="Gmail (KYC Level 1)">
+        <input type="email" id="reg-gmail" placeholder="Gmail (KYC Level 1)" oninput="resetPendingOtpState()">
         <input type="tel" inputmode="numeric" maxlength="6" id="reg-pin" placeholder="PIN (၄-၆ လုံး)">
-        <input type="password" id="reg-password" placeholder="Password (စကားဝှက်)">
-        <button class="submit-btn" id="reg-submit-btn" onclick="doRegister()">အကောင့်ဖွင့်မည်</button>
+        <div class="secret-input-wrap">
+          <input type="password" id="reg-password" placeholder="Password (စကားဝှက်)">
+          <button type="button" class="eye-toggle-btn" onclick="togglePasswordVisibility('reg-password', this)" title="Show/Hide">👁</button>
+        </div>
+
+        <div id="reg-otp-box" class="otp-verify-box">
+          <div class="otp-title" id="otp-box-title">Gmail ၆ လုံး အတည်ပြုကုဒ် (OTP)</div>
+          <div class="otp-sub" id="otp-box-sub">ထည့်လိုက်သော Gmail သို့ ၆ လုံးကုဒ် ပို့ထားပါသည်။ မှန်ကန်မှ အကောင့်အတည်ပြုပေးပါမည်။</div>
+          <input type="tel" inputmode="numeric" maxlength="6" id="reg-otp-code" class="otp-code-input" placeholder="••••••">
+          <div id="otp-demo-hint" style="font-size:11px; color:#1d4ed8; font-weight:700; margin-top:6px;"></div>
+          <div class="inline-row" style="margin-top:8px;">
+            <button type="button" class="small-btn" style="flex:1;" id="otp-confirm-btn" onclick="confirmOtpAndCreateAccount()">ကုဒ်အတည်ပြုပြီး အကောင့်ဖွင့်မည်</button>
+            <button type="button" class="small-btn danger" id="otp-resend-btn" onclick="sendRegisterOtp()">ပြန်ပို့မည်</button>
+          </div>
+        </div>
+
+        <button class="submit-btn" id="reg-submit-btn" onclick="doRegister()">ကုဒ်ပို့ပြီး အကောင့်ဖွင့်မည်</button>
       </div>
 
       <div id="auth-msg"></div>
@@ -1277,14 +1414,17 @@
 
   <!-- Main Home Screen -->
   <div class="app-card" id="main-app" style="display:none;">
-    <!-- Clean Profile Bar -->
+    <!-- Profile Bar on Main Home Screen (Gmail Masked with Eye Toggle) -->
     <div class="profile-box">
       <div class="profile-header-bar" onclick="openProfileMenu()">
         <div class="profile-left">
           <div class="profile-avatar" id="user-avatar">U</div>
           <div class="profile-meta">
             <div class="profile-name" id="user-display-name">User</div>
-            <div class="profile-sub" id="user-display-gmail">user@gmail.com</div>
+            <div class="profile-sub-row">
+              <span class="profile-sub" id="user-display-gmail">***@gmail.com</span>
+              <button type="button" class="eye-inline-btn light-surface" id="home-gmail-eye-btn" onclick="event.stopPropagation(); toggleHomeGmailReveal();" title="Show/Hide Gmail">👁</button>
+            </div>
             <div id="user-freeze-badge" class="freeze-badge" style="display:none;">Account Frozen</div>
           </div>
         </div>
@@ -1292,10 +1432,13 @@
       </div>
     </div>
 
-    <!-- Single Point Balance Box -->
+    <!-- Single Point Balance Box (Masked with *** by default + Eye Toggle) -->
     <div class="point-box">
       <div class="bal-label" id="point-label">Point လက်ကျန်</div>
-      <div class="bal-amount"><span id="point-balance">0</span> PT</div>
+      <div class="bal-amount-row">
+        <div class="bal-amount"><span id="point-balance">***</span> PT</div>
+        <button type="button" class="eye-inline-btn" id="balance-eye-btn" onclick="toggleBalanceReveal()" title="Show/Hide Balance">👁</button>
+      </div>
     </div>
 
     <!-- Enhanced 6 Menu Buttons -->
@@ -1382,28 +1525,31 @@
         <button class="back-btn" id="back-btn" onclick="closePage()">← ပြန်သွားရန်</button>
       </div>
 
-      <!-- Profile & Settings Menu List -->
+      <!-- Profile & Settings Menu List (Colorful + Gmail Masked with Eye Toggle) -->
       <div id="page-profile-menu" style="display:none;">
         <div class="profile-summary-card">
           <div class="profile-summary-top">
             <div>
-              <div style="font-weight:800; color:#0f172a; font-size:13.5px;" id="pm-user-name">User</div>
-              <div style="font-size:11.5px; color:#64748b;" id="pm-user-gmail">user@gmail.com</div>
+              <div style="font-weight:800; color:#0f172a; font-size:14px;" id="pm-user-name">User</div>
+              <div class="profile-gmail-line">
+                <span id="pm-user-gmail">***@gmail.com</span>
+                <button type="button" class="eye-inline-btn light-surface" id="pm-gmail-eye-btn" onclick="toggleProfileGmailReveal()" title="Show/Hide Gmail">👁</button>
+              </div>
             </div>
             <span id="pm-kyc-badge" class="kyc-pill lv1">KYC Level 1 • ၅ သိန်း/နေ့</span>
           </div>
           <div class="limit-row">
             <span id="daily-in-label">ယနေ့ အသွင်း (Daily In):</span>
-            <b id="daily-in-val">0 / 500,000 PT</b>
+            <b style="color:#059669;" id="daily-in-val">0 / 500,000 PT</b>
           </div>
           <div class="limit-row">
             <span id="daily-out-label">ယနေ့ အထုတ် (Daily Out):</span>
-            <b id="daily-out-val">0 / 500,000 PT</b>
+            <b style="color:#dc2626;" id="daily-out-val">0 / 500,000 PT</b>
           </div>
         </div>
 
         <div class="profile-menu-list">
-          <button type="button" class="profile-row-btn" onclick="openChangePasswordModal()">
+          <button type="button" class="profile-row-btn row-key" onclick="openChangePasswordModal()">
             <div class="profile-row-left">
               <div class="profile-row-icon">🔑</div>
               <div class="profile-row-title" id="pm-change-pw">ပတ်စဝှက်ပြောင်း (Change PIN / Password)</div>
@@ -1411,7 +1557,7 @@
             <div class="profile-row-right">›</div>
           </button>
 
-          <button type="button" class="profile-row-btn" onclick="openForgotPasswordModal()">
+          <button type="button" class="profile-row-btn row-lock" onclick="openForgotPasswordModal()">
             <div class="profile-row-left">
               <div class="profile-row-icon">🔒</div>
               <div class="profile-row-title" id="pm-forgot-pw">ပတ်စဝှက်မေ့နေသလား? (Forgot Password)</div>
@@ -1419,7 +1565,7 @@
             <div class="profile-row-right">›</div>
           </button>
 
-          <button type="button" class="profile-row-btn" onclick="openLangModal()">
+          <button type="button" class="profile-row-btn row-lang" onclick="openLangModal()">
             <div class="profile-row-left">
               <div class="profile-row-icon">🌐</div>
               <div class="profile-row-title" id="pm-lang">ဘာသာစကားပြောင်းရန် (မြန်မာ / EN / 中文)</div>
@@ -1429,7 +1575,7 @@
 
           <div class="profile-group-header" id="pm-group-support">အကူအညီနှင့် အထောက်အပံ့</div>
 
-          <button type="button" class="profile-row-btn" onclick="openRulesAndFeesModal()">
+          <button type="button" class="profile-row-btn row-fees" onclick="openRulesAndFeesModal()">
             <div class="profile-row-left">
               <div class="profile-row-icon">📊</div>
               <div class="profile-row-title" id="pm-rules-fees">သတ်မှတ်ချက်နှင့် ဝန်ဆောင်ခများ</div>
@@ -1437,7 +1583,7 @@
             <div class="profile-row-right">›</div>
           </button>
 
-          <button type="button" class="profile-row-btn" onclick="openKycModal()">
+          <button type="button" class="profile-row-btn row-kyc" onclick="openKycModal()">
             <div class="profile-row-left">
               <div class="profile-row-icon">🪪</div>
               <div class="profile-row-title" id="pm-kyc">KYC အဆင့် (Level 1 / Level 2 / Level 3)</div>
@@ -1457,9 +1603,15 @@
 
       <!-- Change PIN / Password Form -->
       <div id="page-change-pw" style="display:none;">
-        <input type="password" id="cpw-old-secret" placeholder="လက်ရှိ PIN / Password">
+        <div class="secret-input-wrap">
+          <input type="password" id="cpw-old-secret" placeholder="လက်ရှိ PIN / Password">
+          <button type="button" class="eye-toggle-btn" onclick="togglePasswordVisibility('cpw-old-secret', this)">👁</button>
+        </div>
         <input type="tel" inputmode="numeric" maxlength="6" id="cpw-new-pin" placeholder="PIN အသစ် (၄-၆ လုံး)">
-        <input type="password" id="cpw-new-password" placeholder="Password အသစ် (၆ လုံးအထက်)">
+        <div class="secret-input-wrap">
+          <input type="password" id="cpw-new-password" placeholder="Password အသစ် (၆ လုံးအထက်)">
+          <button type="button" class="eye-toggle-btn" onclick="togglePasswordVisibility('cpw-new-password', this)">👁</button>
+        </div>
         <button type="button" class="submit-btn" id="cpw-submit-btn" onclick="submitChangePassword()">ပတ်စဝှက်ပြောင်းမည်</button>
       </div>
 
@@ -1468,7 +1620,10 @@
         <input type="email" id="fpw-gmail" placeholder="အကောင့် Gmail (ဥပမာ user@gmail.com)">
         <input type="text" id="fpw-nrc-or-name" placeholder="မှတ်ပုံတင်နံပါတ် သို့မဟုတ် အကောင့်အမည်">
         <input type="tel" inputmode="numeric" maxlength="6" id="fpw-new-pin" placeholder="PIN အသစ် (၄-၆ လုံး)">
-        <input type="password" id="fpw-new-password" placeholder="Password အသစ် (၆ လုံးအထက်)">
+        <div class="secret-input-wrap">
+          <input type="password" id="fpw-new-password" placeholder="Password အသစ် (၆ လုံးအထက်)">
+          <button type="button" class="eye-toggle-btn" onclick="togglePasswordVisibility('fpw-new-password', this)">👁</button>
+        </div>
         <button type="button" class="submit-btn claim-btn" id="fpw-submit-btn" onclick="submitForgotPassword()">ပတ်စဝှက်အသစ် သတ်မှတ်မည်</button>
       </div>
 
@@ -1591,7 +1746,7 @@
         </div>
       </div>
 
-      <!-- Form A: PTလွှဲ / ဖုန်းဘေဖြည့် -->
+      <!-- Form A: PTလွှဲ / ဖုန်းဘေဖြည့် (With Final PIN Verification Box for PTလွှဲ) -->
       <div id="page-std-form" style="display:none;">
         <div id="std-main-fields">
           <input type="email" id="target-gmail" placeholder="လက်ခံသူ Gmail (ဥပမာ user@gmail.com)" oninput="onRecipientGmailInput()">
@@ -1614,6 +1769,21 @@
           <input type="number" id="amount-input" placeholder="PT ပမာဏ" oninput="updateSendFeePreview()">
           <div id="send-fee-preview" class="fee-preview-box"></div>
           <input type="text" id="note-input" placeholder="မှတ်တမ်း">
+
+          <!-- Final Step PIN Input Box before transferring PT -->
+          <div id="send-pin-confirm-box" class="pin-confirm-box">
+            <div class="pin-confirm-title" id="pin-confirm-title">နောက်ဆုံးအဆင့် • PIN နံပါတ် အတည်ပြုပါ</div>
+            <div class="pin-confirm-sub" id="pin-confirm-sub">အချက်အလက်များ မှန်ကန်ပါက သင့်အကောင့် PIN နံပါတ်ကို ရိုက်ထည့်ပြီး PT လွှဲခြင်းကို အတည်ပြုပါ။</div>
+            <div class="secret-input-wrap" style="margin-top:0;">
+              <input type="password" inputmode="numeric" maxlength="6" id="send-confirm-pin-input" placeholder="သင့် PIN နံပါတ် ရိုက်ထည့်ပါ">
+              <button type="button" class="eye-toggle-btn" onclick="togglePasswordVisibility('send-confirm-pin-input', this)">👁</button>
+            </div>
+            <div class="inline-row" style="margin-top:8px;">
+              <button type="button" class="small-btn" style="flex:1;" id="pin-confirm-go-btn" onclick="confirmPinAndExecuteSend()">PIN မှန်လျှင် PT လွှဲမည်</button>
+              <button type="button" class="small-btn danger" id="pin-confirm-cancel-btn" onclick="cancelPinConfirmBox()">မလွှဲတော့ပါ</button>
+            </div>
+          </div>
+
           <button class="submit-btn" id="std-submit-btn" onclick="submitStd()">အတည်ပြုမည်</button>
         </div>
 
@@ -1750,6 +1920,19 @@
     let torchEnabled = false;
     let pendingSendGmail = null;
 
+    // Mask/Reveal states for Gmail & Balance
+    let revealHomeGmail = false;
+    let revealProfileGmail = false;
+    let revealBalance = false;
+
+    // Pending Registration OTP state
+    let pendingRegDraft = null;
+    let pendingRegOtpCode = null;
+    let pendingRegOtpExpires = 0;
+
+    // Pending PIN Confirmation for PT Send
+    let awaitingSendPinConfirm = false;
+
     let faceStream = null;
     let faceScannedDataUrl = "";
     let faceScannedVerified = false;
@@ -1767,9 +1950,21 @@
         regGmailPh: "Gmail (KYC Level 1)",
         regPinPh: "PIN (၄-၆ လုံး)",
         regPasswordPh: "Password (စကားဝှက်)",
-        regBtn: "အကောင့်ဖွင့်မည်",
+        regBtn: "ကုဒ်ပို့ပြီး အကောင့်ဖွင့်မည်",
         regLoading: "စစ်ဆေးနေပါသည်...",
-        regSuccess: "KYC Level 1 အကောင့်ဖွင့်တာ အောင်မြင်ပါသည်။ (1,000 PT ရရှိထားပါသည်။)",
+        regSuccess: "Gmail OTP အတည်ပြုပြီး KYC Level 1 အကောင့်ဖွင့်တာ အောင်မြင်ပါသည်။ (1,000 PT ရရှိထားပါသည်။)",
+        otpSentMsg: "Gmail ဆီ ၆ လုံး အတည်ပြုကုဒ် ပို့ပြီးပါပြီ။ ကုဒ်ထည့်ပြီး အတည်ပြုပါ။",
+        otpRequiredMsg: "၆ လုံး အတည်ပြုကုဒ် ထည့်ပါ။",
+        otpInvalidMsg: "၆ လုံး အတည်ပြုကုဒ် မှားနေပါသည် သို့မဟုတ် သက်တမ်းကုန်သွားပါပြီ။",
+        otpDemoPrefix: "စမ်းသပ် OTP ကုဒ်: ",
+        otpConfirmBtn: "ကုဒ်အတည်ပြုပြီး အကောင့်ဖွင့်မည်",
+        otpResendBtn: "ပြန်ပို့မည်",
+        pinConfirmTitle: "နောက်ဆုံးအဆင့် • PIN နံပါတ် အတည်ပြုပါ",
+        pinConfirmSub: "အချက်အလက်များ မှန်ကန်ပါက သင့်အကောင့် PIN နံပါတ်ကို ရိုက်ထည့်ပြီး PT လွှဲခြင်းကို အတည်ပြုပါ။",
+        pinConfirmPh: "သင့် PIN နံပါတ် ရိုက်ထည့်ပါ",
+        pinConfirmGoBtn: "PIN မှန်လျှင် PT လွှဲမည်",
+        pinConfirmCancelBtn: "မလွှဲတော့ပါ",
+        pinWrongMsg: "PIN နံပါတ် မှားနေပါသည်။ မှန်ကန်သော PIN ကို ထည့်ပါ။",
         errNetwork: "လိုင်းမကောင်းပါ သို့မဟုတ် ချိတ်ဆက်မှု နှေးနေပါသည်။ ထပ်မံကြိုးစားပါ။",
         logoutBtn: "Logout",
         pointLabel: "Point လက်ကျန်",
@@ -1945,9 +2140,21 @@
         regGmailPh: "Gmail (KYC Level 1)",
         regPinPh: "PIN (4-6 digits)",
         regPasswordPh: "Password",
-        regBtn: "Create Account",
-        regLoading: "Checking connection...",
-        regSuccess: "KYC Level 1 account created. (1,000 PT added.)",
+        regBtn: "Send OTP & Register",
+        regLoading: "Checking...",
+        regSuccess: "Gmail OTP verified. KYC Level 1 account created (1,000 PT added).",
+        otpSentMsg: "6-digit OTP sent to your Gmail. Enter the code to verify your account.",
+        otpRequiredMsg: "Please enter the 6-digit OTP code.",
+        otpInvalidMsg: "Invalid or expired 6-digit OTP code.",
+        otpDemoPrefix: "Demo OTP Code: ",
+        otpConfirmBtn: "Verify OTP & Create Account",
+        otpResendBtn: "Resend",
+        pinConfirmTitle: "Final Step • Confirm Your PIN",
+        pinConfirmSub: "Enter your account PIN to confirm and complete the PT transfer.",
+        pinConfirmPh: "Enter your account PIN",
+        pinConfirmGoBtn: "Confirm PIN & Send PT",
+        pinConfirmCancelBtn: "Cancel",
+        pinWrongMsg: "Incorrect PIN. Please enter your valid account PIN.",
         errNetwork: "Weak connection or timeout. Please try again.",
         logoutBtn: "Logout",
         pointLabel: "Point Balance",
@@ -1964,7 +2171,7 @@
         pmLang: "Language (မြန်မာ / EN / 中文)",
         pmGroupSupport: "Help & Support",
         pmRulesFees: "Limits & Service Fees",
-        pmKyc: "KYC Tier (Level 1 / 2 / 3)",
+        pmKyc: "KYC Tier (Level 1 / Level 2 / Level 3)",
         changePwTitle: "Change Password",
         cpwOldPh: "Current PIN / Password",
         cpwNewPinPh: "New PIN (4-6 digits)",
@@ -2123,9 +2330,21 @@
         regGmailPh: "Gmail (KYC Level 1)",
         regPinPh: "PIN (4-6位数字)",
         regPasswordPh: "密码 (至少6位)",
-        regBtn: "创建账号",
+        regBtn: "发送验证码并注册",
         regLoading: "正在验证...",
-        regSuccess: "KYC Level 1 账号创建成功（已赠送 1,000 PT）。",
+        regSuccess: "Gmail 验证码已通过，KYC Level 1 账号创建成功（已赠送 1,000 PT）。",
+        otpSentMsg: "已向您的 Gmail 发送6位验证码，请输入验证码完成注册。",
+        otpRequiredMsg: "请输入6位验证码。",
+        otpInvalidMsg: "验证码错误或已过期。",
+        otpDemoPrefix: "测试验证码: ",
+        otpConfirmBtn: "验证并创建账号",
+        otpResendBtn: "重新发送",
+        pinConfirmTitle: "最后一步 • 确认您的 PIN 码",
+        pinConfirmSub: "核对信息无误后，输入您的账号 PIN 码以确认转账 PT。",
+        pinConfirmPh: "输入您的账号 PIN 码",
+        pinConfirmGoBtn: "验证 PIN 并转账",
+        pinConfirmCancelBtn: "取消",
+        pinWrongMsg: "PIN 码错误，请输入正确的账号 PIN 码。",
         errNetwork: "网络连接不佳或超时，请重试。",
         logoutBtn: "退出",
         pointLabel: "积分余额",
@@ -2292,6 +2511,85 @@
       }
     };
 
+    function togglePasswordVisibility(inputId, btnEl) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      const isHidden = inp.type === "password";
+      inp.type = isHidden ? "text" : "password";
+      if (btnEl) {
+        btnEl.innerText = isHidden ? "🙈" : "👁";
+      }
+    }
+
+    function maskGmailAddress(email) {
+      const clean = normalizeGmail(email);
+      if (!clean || !clean.includes("@")) return "***@gmail.com";
+      const parts = clean.split("@");
+      const local = parts[0];
+      const domain = parts[1];
+      const prefix = local.slice(0, 2);
+      return `${prefix}***@${domain}`;
+    }
+
+    function updateMaskedDisplays() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const fullGmail = user.gmail || "";
+      const maskedGmail = maskGmailAddress(fullGmail);
+
+      const homeGmailEl = document.getElementById("user-display-gmail");
+      const homeEyeBtn = document.getElementById("home-gmail-eye-btn");
+      if (homeGmailEl) {
+        homeGmailEl.innerText = revealHomeGmail ? fullGmail : maskedGmail;
+      }
+      if (homeEyeBtn) {
+        homeEyeBtn.innerText = revealHomeGmail ? "🙈" : "👁";
+      }
+
+      const pmGmailEl = document.getElementById("pm-user-gmail");
+      const pmEyeBtn = document.getElementById("pm-gmail-eye-btn");
+      if (pmGmailEl) {
+        pmGmailEl.innerText = revealProfileGmail ? fullGmail : maskedGmail;
+      }
+      if (pmEyeBtn) {
+        pmEyeBtn.innerText = revealProfileGmail ? "🙈" : "👁";
+      }
+
+      const balEl = document.getElementById("point-balance");
+      const balEyeBtn = document.getElementById("balance-eye-btn");
+      if (balEl) {
+        balEl.innerText = revealBalance ? formatPt(user.points || 0) : "***";
+      }
+      if (balEyeBtn) {
+        balEyeBtn.innerText = revealBalance ? "🙈" : "👁";
+      }
+    }
+
+    function toggleHomeGmailReveal() {
+      revealHomeGmail = !revealHomeGmail;
+      updateMaskedDisplays();
+    }
+
+    function toggleProfileGmailReveal() {
+      revealProfileGmail = !revealProfileGmail;
+      updateMaskedDisplays();
+    }
+
+    function toggleBalanceReveal() {
+      revealBalance = !revealBalance;
+      updateMaskedDisplays();
+    }
+
+    function resetPendingOtpState() {
+      pendingRegDraft = null;
+      pendingRegOtpCode = null;
+      pendingRegOtpExpires = 0;
+      const otpBox = document.getElementById("reg-otp-box");
+      if (otpBox) otpBox.style.display = "none";
+      const otpCodeInp = document.getElementById("reg-otp-code");
+      if (otpCodeInp) otpCodeInp.value = "";
+    }
+
     function normalizeGmail(email) {
       return String(email || "").trim().toLowerCase();
     }
@@ -2440,7 +2738,6 @@
       const usage = getUserDailyUsage(user);
 
       document.getElementById("pm-user-name").innerText = user.name || "User";
-      document.getElementById("pm-user-gmail").innerText = user.gmail || "";
       document.getElementById("pm-current-lang-label").innerText = lang === "mm" ? "မြန်မာ" : (lang === "zh" ? "中文" : "EN");
       document.getElementById("pm-kyc-cur").innerText = `Lv.${limits.level}`;
 
@@ -2458,6 +2755,7 @@
 
       document.getElementById("daily-in-val").innerText = `${formatPt(usage.inAmt)} / ${formatPt(limits.inLimit)} PT`;
       document.getElementById("daily-out-val").innerText = `${formatPt(usage.outAmt)} / ${formatPt(limits.outLimit)} PT`;
+      updateMaskedDisplays();
     }
 
     function openProfileMenu() {
@@ -3623,7 +3921,15 @@
       document.getElementById("reg-gmail").placeholder = t.regGmailPh;
       document.getElementById("reg-pin").placeholder = t.regPinPh;
       document.getElementById("reg-password").placeholder = t.regPasswordPh;
+      document.getElementById("otp-confirm-btn").innerText = t.otpConfirmBtn;
+      document.getElementById("otp-resend-btn").innerText = t.otpResendBtn;
       setRegisterButtonLoading(isRegistering);
+
+      document.getElementById("pin-confirm-title").innerText = t.pinConfirmTitle;
+      document.getElementById("pin-confirm-sub").innerText = t.pinConfirmSub;
+      document.getElementById("send-confirm-pin-input").placeholder = t.pinConfirmPh;
+      document.getElementById("pin-confirm-go-btn").innerText = t.pinConfirmGoBtn;
+      document.getElementById("pin-confirm-cancel-btn").innerText = t.pinConfirmCancelBtn;
 
       document.getElementById("logout-btn").innerText = t.logoutBtn;
       document.getElementById("point-label").innerText = t.pointLabel;
@@ -3693,6 +3999,7 @@
       }
       applyQrLabels();
       setSendButtonLoading(isSendingPt);
+      updateMaskedDisplays();
     }
 
     function switchAuthTab(tab) {
@@ -3710,7 +4017,7 @@
       el.innerText = text;
     }
 
-    async function doRegister() {
+    async function sendRegisterOtp() {
       if (isRegistering) return;
       const t = textDict[lang];
       const name = document.getElementById("reg-name").value.trim();
@@ -3752,9 +4059,74 @@
         return;
       }
 
+      const otpCode = generatePin6();
+      const expiresAt = Date.now() + 5 * 60 * 1000;
+      pendingRegDraft = { name, gmail, pin, password };
+      pendingRegOtpCode = otpCode;
+      pendingRegOtpExpires = expiresAt;
+
+      try {
+        await fbPut(`otp_verifications/${key}`, {
+          gmail: gmail,
+          code: otpCode,
+          expiresAt: expiresAt,
+          verified: false,
+          createdAt: nowTime()
+        });
+      } catch (e) {}
+
+      setRegisterButtonLoading(false);
+      document.getElementById("reg-otp-box").style.display = "block";
+      document.getElementById("reg-otp-code").value = "";
+      document.getElementById("otp-demo-hint").innerText = `${t.otpDemoPrefix}${otpCode}`;
+      showAuthMsg(`${t.otpSentMsg} (${gmail})`, "#1d4ed8");
+    }
+
+    async function doRegister() {
+      if (!pendingRegDraft || !pendingRegOtpCode) {
+        await sendRegisterOtp();
+        return;
+      }
+      await confirmOtpAndCreateAccount();
+    }
+
+    async function confirmOtpAndCreateAccount() {
+      if (isRegistering) return;
+      const t = textDict[lang];
+      const enteredOtp = document.getElementById("reg-otp-code").value.trim().replace(/\D/g, "");
+
+      if (!pendingRegDraft || !pendingRegOtpCode) {
+        await sendRegisterOtp();
+        return;
+      }
+
+      if (!enteredOtp || enteredOtp.length !== 6) {
+        showAuthMsg(t.otpRequiredMsg, "#dc2626");
+        return;
+      }
+
+      if (Date.now() > pendingRegOtpExpires || enteredOtp !== pendingRegOtpCode) {
+        showAuthMsg(t.otpInvalidMsg, "#dc2626");
+        return;
+      }
+
+      const { name, gmail, pin, password } = pendingRegDraft;
+      const key = sanitizeGmailKey(gmail);
+
+      setRegisterButtonLoading(true);
+      try {
+        const existingCloud = await fbGet(`users/${key}`);
+        if (existingCloud || db.users[gmail]) {
+          setRegisterButtonLoading(false);
+          showAuthMsg(t.errGmailExists, "#dc2626");
+          return;
+        }
+      } catch (e) {}
+
       const newUser = {
         name: name,
         gmail: gmail,
+        gmailVerified: true,
         pin: pin,
         password: password,
         kycLevel: 1,
@@ -3766,6 +4138,12 @@
 
       try {
         await fbPut(`users/${key}`, newUser);
+        await fbPut(`otp_verifications/${key}`, {
+          gmail: gmail,
+          code: enteredOtp,
+          verified: true,
+          verifiedAt: nowTime()
+        });
       } catch (e) {
         setRegisterButtonLoading(false);
         showAuthMsg(t.errNetwork, "#dc2626");
@@ -3774,6 +4152,10 @@
 
       db.users[gmail] = newUser;
       currentGmail = gmail;
+      revealHomeGmail = false;
+      revealProfileGmail = false;
+      revealBalance = false;
+      resetPendingOtpState();
       saveDB();
 
       document.getElementById("reg-name").value = "";
@@ -3821,6 +4203,9 @@
       }
 
       currentGmail = gmail;
+      revealHomeGmail = false;
+      revealProfileGmail = false;
+      revealBalance = false;
       saveDB();
       document.getElementById("login-gmail").value = "";
       document.getElementById("login-secret").value = "";
@@ -3831,6 +4216,9 @@
     function doLogout() {
       closePage();
       currentGmail = null;
+      revealHomeGmail = false;
+      revealProfileGmail = false;
+      revealBalance = false;
       saveDB();
       syncScreens();
     }
@@ -3848,8 +4236,19 @@
       }
     }
 
+    function cancelPinConfirmBox() {
+      awaitingSendPinConfirm = false;
+      const box = document.getElementById("send-pin-confirm-box");
+      const pinInp = document.getElementById("send-confirm-pin-input");
+      const submitBtn = document.getElementById("std-submit-btn");
+      if (box) box.style.display = "none";
+      if (pinInp) pinInp.value = "";
+      if (submitBtn) submitBtn.style.display = "block";
+    }
+
     function resetStdFormFields() {
       resolvedRecipient = null;
+      cancelPinConfirmBox();
       const nameInput = document.getElementById("person-name");
       const gmailInput = document.getElementById("target-gmail");
       const phoneInput = document.getElementById("topup-phone");
@@ -3923,7 +4322,7 @@
         if (cloudRec && cloudRec.name) {
           cloudRec.logs = Array.isArray(cloudRec.logs) ? cloudRec.logs : [];
           cloudRec.points = Number(cloudRec.points ?? 0);
-          cloudRec.gmail = normalizeGmail(cloudRec.gmail || targetEmail);
+          cloudRec.gmail = normalizeGmail(cloudRec.gmail || emailNorm);
           db.users[emailNorm] = cloudRec;
           found = cloudRec;
         }
@@ -4016,6 +4415,7 @@
       stopQrCamera();
       stopFaceCamera();
       clearTimeout(lookupTimer);
+      cancelPinConfirmBox();
       document.getElementById("subpage-overlay").style.display = "none";
     }
 
@@ -4040,7 +4440,53 @@
       return now.toLocaleDateString() + " " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     }
 
+    function confirmPinAndExecuteSend() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const t = textDict[lang];
+      const enteredPin = document.getElementById("send-confirm-pin-input").value.trim();
+
+      if (!enteredPin || enteredPin !== String(user.pin || "").trim()) {
+        showPageMsg(t.pinWrongMsg, "#dc2626");
+        return;
+      }
+
+      document.getElementById("page-msg").innerText = "";
+      executeSubmitStd(true);
+    }
+
     async function submitStd() {
+      if (isSendingPt) return;
+      const user = getCurrentUser();
+      if (!user) return;
+      const t = textDict[lang];
+
+      if (activePage === "send") {
+        const targetEmail = normalizeGmail(document.getElementById("target-gmail").value);
+        const pts = Number(document.getElementById("amount-input").value);
+        const senderGmail = normalizeGmail(user.gmail);
+
+        if (!targetEmail || !targetEmail.includes("@") || !Number.isFinite(pts) || pts <= 0) {
+          showPageMsg(t.errFill, "#dc2626");
+          return;
+        }
+        if (targetEmail === senderGmail) {
+          showPageMsg(t.errSelfTransfer, "#dc2626");
+          return;
+        }
+
+        awaitingSendPinConfirm = true;
+        document.getElementById("send-pin-confirm-box").style.display = "block";
+        document.getElementById("send-confirm-pin-input").value = "";
+        document.getElementById("std-submit-btn").style.display = "none";
+        document.getElementById("send-confirm-pin-input").focus();
+        return;
+      }
+
+      await executeSubmitStd(false);
+    }
+
+    async function executeSubmitStd(pinAlreadyVerified) {
       if (isSendingPt) return;
       const user = getCurrentUser();
       if (!user) return;
@@ -4063,6 +4509,13 @@
           showPageMsg(t.errFill, "#dc2626");
           return;
         }
+        if (!pinAlreadyVerified) {
+          const enteredPin = document.getElementById("send-confirm-pin-input").value.trim();
+          if (!enteredPin || enteredPin !== String(user.pin || "").trim()) {
+            showPageMsg(t.pinWrongMsg, "#dc2626");
+            return;
+          }
+        }
       } else if (!name || !topupPhone || !Number.isFinite(pts) || pts <= 0) {
         showPageMsg(t.errFill, "#dc2626");
         return;
@@ -4082,7 +4535,7 @@
       const totalDeduct = Number((pts + fee).toFixed(2));
       const checkAmt = isPlus ? pts : totalDeduct;
 
-      if (!checkAmountAndDailyLimit(user, isPlus ? "in" : "out", checkAmt, () => submitStd())) {
+      if (!checkAmountAndDailyLimit(user, isPlus ? "in" : "out", checkAmt, () => executeSubmitStd(true))) {
         setSendButtonLoading(false);
         return;
       }
@@ -4570,14 +5023,12 @@
     function renderHome() {
       const user = getCurrentUser();
       if (!user) return;
-      const t = textDict[lang];
 
       const initialChar = user.name ? user.name.trim().charAt(0).toUpperCase() : "U";
       document.getElementById("user-avatar").innerText = initialChar;
       document.getElementById("user-display-name").innerText = user.name;
-      document.getElementById("user-display-gmail").innerText = user.gmail || "";
-      document.getElementById("point-balance").innerText = formatPt(user.points || 0);
       document.getElementById("user-freeze-badge").style.display = user.frozen ? "inline-block" : "none";
+      updateMaskedDisplays();
 
       if (activePage === "profile" && document.getElementById("subpage-overlay").style.display === "block") {
         refreshProfileMenuSummary();
