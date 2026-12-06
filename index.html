@@ -1670,11 +1670,10 @@
 
           <div id="admin-reset-secret-box" class="io-box" style="display:none; border-color:#c7d2fe; background:#eef2ff;">
             <div class="io-box-title" style="color:#1e3a8a;">🔑 PIN/Password Reset</div>
-            <div class="inline-row" style="margin-top:4px;">
-              <input type="tel" inputmode="numeric" maxlength="6" id="admin-reset-pin" placeholder="PIN အသစ် (၄-၆ လုံး)">
-              <input type="text" id="admin-reset-pw" placeholder="Password အသစ်">
+            <div style="font-size:11.5px; color:#334155; margin-bottom:6px; line-height:1.45;">
+              Admin ဘက်မှ PIN/Password အသစ် ထည့်ပေးစရာ မလိုပါ။ Reset ဖွင့်ပေးပြီးနောက် User ကိုယ်တိုင် Login ဝင်၍ ကိုယ်ပိုင် PIN/Password အသစ် သတ်မှတ်နိုင်ပါမည်။
             </div>
-            <div class="inline-row" style="margin-top:6px;">
+            <div class="inline-row" style="margin-top:4px;">
               <button type="button" class="small-btn" style="flex:1;" onclick="adminResetUserPinPassword()">PIN/Password Reset လုပ်မည်</button>
             </div>
           </div>
@@ -1841,7 +1840,7 @@
         adminAccNotFound: "ဤ Gmail ဖြင့် အကောင့် မတွေ့ပါ။", adminSelectAccFirst: "အရင်ဆုံး Gmail ထည့်ပြီး အကောင့်ရှာပါ။",
         adminStaffRequired: "စစ်ဆေးသူ ဝန်ထမ်းနံပါတ် (Staff ID) အရင်ထည့်ပါ (ဥပမာ STF-001)။",
         adminFrozenOk: "အကောင့်ကို Freeze (ပိတ်) လိုက်ပါပြီ။", adminUnfrozenOk: "အကောင့်ကို Unfreeze (ပြန်ဖွင့်) လိုက်ပါပြီ။",
-        adminPtsOk: "လက်ကျန် PT ကို ချိန်ညှိပြီးပါပြီ။", adminSecretResetOk: "PIN/Password Reset ပြီးပါပြီ။ User Login ဝင်၍ ကိုယ်ပိုင် PIN/Password အသစ် သတ်မှတ်နိုင်ပါသည်။"
+        adminPtsOk: "လက်ကျန် PT ကို ချိန်ညှိပြီးပါပြီ။", adminSecretResetOk: "PIN/Password Reset ဖွင့်ပေးပြီးပါပြီ။ User ကိုယ်တိုင် Login ဝင်၍ PIN/Password အသစ် သတ်မှတ်နိုင်ပါသည်။"
       },
       en: {
         tabLogin: "Login", tabRegister: "Register",
@@ -1909,7 +1908,7 @@
         claimSuccessPrefix: "PT credited: +", savedMsg: "Record saved.",
         adminAccNotFound: "Account not found.", adminSelectAccFirst: "Search account first.", adminStaffRequired: "Enter Staff ID first.",
         adminFrozenOk: "Account frozen.", adminUnfrozenOk: "Account unfrozen.", adminPtsOk: "PT updated.",
-        adminSecretResetOk: "PIN/Password Reset done. User can set their own PIN/Password on login."
+        adminSecretResetOk: "Reset enabled. User can set their own new PIN/Password on login."
       },
       zh: {
         tabLogin: "登录", tabRegister: "注册账号",
@@ -1969,7 +1968,7 @@
         claimSuccessPrefix: "已入账: +", savedMsg: "已保存。",
         adminAccNotFound: "未找到账号。", adminSelectAccFirst: "请先查找账号。", adminStaffRequired: "请先填写员工编号。",
         adminFrozenOk: "已冻结。", adminUnfrozenOk: "已解冻。", adminPtsOk: "已更新。",
-        adminSecretResetOk: "重置完成。"
+        adminSecretResetOk: "已开启重置，用户登录时可自行设置新密码/PIN。"
       }
     };
 
@@ -3143,19 +3142,12 @@
       if (!adminLoadedUser) { showPageMsg(t.adminSelectAccFirst, "#dc2626"); return; }
       if (!getStaffId()) { showPageMsg(t.adminStaffRequired, "#dc2626"); return; }
 
-      const newPin = document.getElementById("admin-reset-pin").value.trim();
-      const newPw = document.getElementById("admin-reset-pw").value.trim();
-      if (newPin.length < 4 || newPw.length < 6) { showPageMsg(t.errPinPasswordFill, "#dc2626"); return; }
-
       const norm = normalizeGmail(adminLoadedUser.gmail);
-      adminLoadedUser.pin = newPin;
-      adminLoadedUser.password = newPw;
       adminLoadedUser.mustSetOwnSecretAfterReset = true;
       db.users[norm] = adminLoadedUser;
       try { await fbPut(`users/${sanitizeGmailKey(norm)}`, adminLoadedUser); } catch (e) {}
       saveDB(); renderAdminAccountCard(adminLoadedUser);
-      await appendStaffAuditLog(`PIN/Password Reset (Temp PIN: ${newPin})`, norm);
-      document.getElementById("admin-reset-pin").value = ""; document.getElementById("admin-reset-pw").value = "";
+      await appendStaffAuditLog("Enabled Self PIN/Password Reset", norm);
       showPageMsg(t.adminSecretResetOk, "#15803d");
     }
 
@@ -3576,7 +3568,7 @@
       const t = textDict[lang];
       const gmail = normalizeGmail(document.getElementById("login-gmail").value);
       const secret = document.getElementById("login-secret").value.trim();
-      if (!gmail || !secret) { showAuthMsg(t.errAuthFill, "#dc2626"); return; }
+      if (!gmail) { showAuthMsg(t.errAuthFill, "#dc2626"); return; }
 
       let user = null;
       try {
@@ -3592,17 +3584,18 @@
       } catch (e) {}
       if (!user) user = db.users[gmail];
 
-      const validSecret = user && (user.pin === secret || (user.password && user.password === secret));
-      if (!user || !validSecret) { showAuthMsg(t.errLoginFail, "#dc2626"); return; }
-
-      if (user.mustSetOwnSecretAfterReset) {
+      if (user && user.mustSetOwnSecretAfterReset) {
         pendingPostResetGmail = gmail;
         document.getElementById("post-reset-setup-box").style.display = "block";
         document.getElementById("post-reset-pin").value = "";
         document.getElementById("post-reset-password").value = "";
-        showAuthMsg("Admin Reset အပြီး ဖြစ်ပါသည်။ အောက်တွင် သင်ထည့်ချင်သော PIN နှင့် Password အသစ်ကို ထည့်ပြီး အတည်မှတ်ပါ။", "#059669");
+        showAuthMsg("Admin Reset ဖွင့်ပေးထားပါသည်။ အောက်တွင် သင်ထည့်ချင်သော PIN နှင့် Password အသစ်ကို ထည့်ပြီး အတည်မှတ်ပါ။", "#059669");
         return;
       }
+
+      if (!secret) { showAuthMsg(t.errAuthFill, "#dc2626"); return; }
+      const validSecret = user && (user.pin === secret || (user.password && user.password === secret));
+      if (!user || !validSecret) { showAuthMsg(t.errLoginFail, "#dc2626"); return; }
 
       currentGmail = gmail;
       revealHomeGmail = false; revealProfileGmail = false; revealBalance = false;
@@ -3938,7 +3931,7 @@
       user.points = Number((Number(user.points ?? 0) - pts).toFixed(2));
       user.logs.unshift({ category: "shop", txId, title: `Shop • ${shopName}`, gmail: "", amountText: `-${formatPt(pts)} PT`, isPlus: false, note, time: timeStr });
       try { await fbPut(`users/${sanitizeGmailKey(user.gmail)}`, user); } catch (e) {}
-      await saveTxRecordToCloud({ txId, category: "shop", typeLabel: "Shop", senderName: user.name, senderGmail: user.gmail, recipientName: shopName, recipientGmail: "Shop", amount: pts, fee: 0, totalDeduct: pts, note, time: timeStr });
+      await saveTxRecordToCloud({ txId, category: "shop", typeLabel: "Shop", senderName: user.name, senderGmail: user.gmail, recipientName: shopName, recipientGmail: "AAApay Shop", amount: pts, fee: 0, totalDeduct: pts, note, time: timeStr });
       await recordUserDailyUsage(user, "out", pts);
       saveDB(); renderHome(); renderSubpageLogs();
       showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#2563eb");
@@ -3947,16 +3940,17 @@
 
     function renderHome() {
       const user = getCurrentUser(); if (!user) return; const t = textDict[lang];
-      document.getElementById("user-display-name").innerText = user.name || "User";
       document.getElementById("user-avatar").innerText = (user.name || "U").charAt(0).toUpperCase();
+      document.getElementById("user-display-name").innerText = user.name || "User";
       document.getElementById("user-freeze-badge").style.display = user.frozen ? "inline-block" : "none";
       updateMaskedDisplays();
-      if (activePage === "profile" && document.getElementById("subpage-overlay").style.display === "block") refreshProfileMenuSummary();
+      if (activePage === "profile") refreshProfileMenuSummary();
     }
 
     function renderSubpageLogs() {
-      const user = getCurrentUser(), listEl = document.getElementById("subpage-log-list"); if (!user) return;
-      const t = textDict[lang], filtered = (user.logs || []).filter(item => item.category === activePage);
+      const user = getCurrentUser(); const listEl = document.getElementById("subpage-log-list");
+      if (!user) return; const t = textDict[lang];
+      const filtered = (user.logs || []).filter(item => item.category === activePage);
       if (filtered.length === 0) { listEl.innerHTML = `<div class="empty">${t.emptyLog}</div>`; return; }
       listEl.innerHTML = filtered.map(item => `
         <div class="log-item">
@@ -3973,7 +3967,10 @@
       `).join("");
     }
 
-    applyLanguage(); syncScreens();
+    applyLanguage();
+    if (authTab === "register") switchAuthTab("register");
+    else switchAuthTab("login");
+    syncScreens();
   </script>
 </body>
 </html>
