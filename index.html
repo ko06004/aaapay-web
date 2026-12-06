@@ -126,16 +126,14 @@
     }
     .fee-preview-row:first-child { margin-top: 0; }
 
-    /* KYC & Limit Badges */
+    /* KYC & Limit Badges inside Profile Modal */
     .kyc-pill {
       display: inline-block;
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 800;
-      margin-top: 5px;
-      cursor: pointer;
-      max-width: 100%;
+      margin-top: 4px;
     }
 
     .kyc-pill.lv1 {
@@ -156,14 +154,24 @@
       border: 1px solid #22c55e;
     }
 
-    .limit-summary-box {
-      margin-bottom: 14px;
-      padding: 11px 12px;
+    .profile-summary-card {
+      margin-bottom: 12px;
+      padding: 12px;
       border-radius: 14px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      font-size: 11.5px;
+      font-size: 12px;
       color: #334155;
+    }
+
+    .profile-summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px dashed #cbd5e1;
     }
 
     .limit-row {
@@ -175,20 +183,7 @@
     }
     .limit-row:first-child { margin-top: 0; }
 
-    .kyc-upgrade-btn {
-      margin-top: 9px;
-      width: 100%;
-      padding: 9px 10px;
-      border-radius: 10px;
-      border: 1px solid #93c5fd;
-      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-      color: #1e3a8a;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    /* Profile List Rows (Screenshot style) */
+    /* Profile List Rows */
     .profile-menu-list {
       margin-top: 4px;
       border-radius: 14px;
@@ -231,6 +226,10 @@
       background: #f1f5f9;
     }
 
+    .profile-row-btn.danger-row .profile-row-title {
+      color: #b91c1c;
+    }
+
     .profile-row-left {
       display: flex;
       align-items: center;
@@ -250,6 +249,11 @@
       font-size: 13px;
       font-weight: 800;
       flex-shrink: 0;
+    }
+
+    .profile-row-btn.danger-row .profile-row-icon {
+      background: #fef2f2;
+      color: #b91c1c;
     }
 
     .profile-row-title {
@@ -589,7 +593,7 @@
       box-shadow: 0 18px 40px rgba(15, 23, 42, 0.32);
     }
 
-    /* Profile Box */
+    /* Clean Profile Bar on Main Home Screen */
     .profile-box {
       background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
       border: 1px solid #dbeafe;
@@ -598,17 +602,12 @@
       margin-bottom: 12px;
     }
 
-    .profile-top {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
     .profile-header-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      cursor: pointer;
     }
 
     .profile-left {
@@ -661,7 +660,7 @@
       border: 1px solid #cbd5e1;
       background: #ffffff;
       color: #0f172a;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -679,15 +678,6 @@
       font-weight: 800;
       background: #fee2e2;
       color: #b91c1c;
-    }
-
-    .profile-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed #cbd5e1;
     }
 
     .lang-switch {
@@ -713,18 +703,6 @@
     .lang-btn.active {
       background: linear-gradient(135deg, #dc2626, #2563eb);
       color: #ffffff;
-    }
-
-    .logout-btn {
-      border: 1px solid #fecaca;
-      background: #fef2f2;
-      color: #b91c1c;
-      border-radius: 10px;
-      padding: 6px 11px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
     }
 
     /* Single Point Balance Box */
@@ -754,36 +732,184 @@
     .bal-label { font-size: 12.5px; opacity: 0.94; font-weight: 600; }
     .bal-amount { font-size: 28px; font-weight: 800; margin-top: 4px; letter-spacing: 0.3px; }
 
-    /* 6 Action Buttons Grid */
+    /* Enhanced Action Buttons Grid (PTလွှဲ / PTထုတ် / PTလက်ခံ / ဖုန်းဘေဖြည့် / P2P / Shop) */
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
-      margin-bottom: 12px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .menu-btn {
-      padding: 12px 10px;
-      border: 1.5px solid #bfdbfe;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-      color: #1d4ed8;
-      border-radius: 13px;
+      position: relative;
+      overflow: hidden;
+      padding: 12px 12px;
+      border-radius: 16px;
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-      transition: transform 0.12s ease, border-color 0.12s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
+    }
+
+    .menu-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      opacity: 0.9;
+    }
+
+    .menu-btn:hover {
+      transform: translateY(-2px);
+      filter: saturate(1.06);
     }
 
     .menu-btn:active {
-      transform: scale(0.98);
+      transform: scale(0.97);
     }
 
+    .menu-btn-icon {
+      width: 35px;
+      height: 35px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .menu-btn-text-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .menu-btn-label {
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .menu-btn-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    /* 1. PTလွှဲ - Sapphire / Cobalt Blue */
+    .menu-btn.btn-send {
+      background: linear-gradient(145deg, #dbeafe 0%, #eff6ff 55%, #ffffff 100%);
+      border: 1.5px solid #93c5fd;
+      color: #1e3a8a;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.14);
+    }
+    .menu-btn.btn-send::before {
+      background: linear-gradient(90deg, #2563eb, #0284c7);
+    }
+    .menu-btn.btn-send:hover {
+      border-color: #3b82f6;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
+    }
+    .menu-btn.btn-send .menu-btn-icon {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #ffffff;
+      box-shadow: 0 4px 11px rgba(37, 99, 235, 0.34);
+    }
+    .menu-btn.btn-send .menu-btn-sub {
+      color: #1d4ed8;
+    }
+
+    /* 2. PTထုတ် - Warm Amber / Sunset Orange */
+    .menu-btn.btn-withdraw {
+      background: linear-gradient(145deg, #fef3c7 0%, #fffbeb 55%, #ffffff 100%);
+      border: 1.5px solid #fcd34d;
+      color: #78350f;
+      box-shadow: 0 6px 14px rgba(245, 158, 11, 0.14);
+    }
+    .menu-btn.btn-withdraw::before {
+      background: linear-gradient(90deg, #f59e0b, #ea580c);
+    }
+    .menu-btn.btn-withdraw:hover {
+      border-color: #f59e0b;
+      box-shadow: 0 8px 18px rgba(234, 88, 12, 0.22);
+    }
+    .menu-btn.btn-withdraw .menu-btn-icon {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      box-shadow: 0 4px 11px rgba(234, 88, 12, 0.34);
+    }
+    .menu-btn.btn-withdraw .menu-btn-sub {
+      color: #b45309;
+    }
+
+    /* 3. PTလက်ခံ - Emerald / Teal Mint */
+    .menu-btn.btn-receive {
+      background: linear-gradient(145deg, #d1fae5 0%, #ecfdf5 55%, #ffffff 100%);
+      border: 1.5px solid #6ee7b7;
+      color: #064e3b;
+      box-shadow: 0 6px 14px rgba(16, 185, 129, 0.14);
+    }
+    .menu-btn.btn-receive::before {
+      background: linear-gradient(90deg, #10b981, #0d9488);
+    }
+    .menu-btn.btn-receive:hover {
+      border-color: #10b981;
+      box-shadow: 0 8px 18px rgba(13, 148, 136, 0.22);
+    }
+    .menu-btn.btn-receive .menu-btn-icon {
+      background: linear-gradient(135deg, #10b981, #0d9488);
+      color: #ffffff;
+      box-shadow: 0 4px 11px rgba(5, 150, 105, 0.34);
+    }
+    .menu-btn.btn-receive .menu-btn-sub {
+      color: #047857;
+    }
+
+    /* 4. ဖုန်းဘေဖြည့် - Violet / Magenta Rose */
+    .menu-btn.btn-topup {
+      background: linear-gradient(145deg, #ede9fe 0%, #f5f3ff 55%, #ffffff 100%);
+      border: 1.5px solid #c4b5fd;
+      color: #4c1d95;
+      box-shadow: 0 6px 14px rgba(139, 92, 246, 0.14);
+    }
+    .menu-btn.btn-topup::before {
+      background: linear-gradient(90deg, #8b5cf6, #db2777);
+    }
+    .menu-btn.btn-topup:hover {
+      border-color: #8b5cf6;
+      box-shadow: 0 8px 18px rgba(219, 39, 119, 0.22);
+    }
+    .menu-btn.btn-topup .menu-btn-icon {
+      background: linear-gradient(135deg, #8b5cf6, #db2777);
+      color: #ffffff;
+      box-shadow: 0 4px 11px rgba(124, 58, 237, 0.34);
+    }
+    .menu-btn.btn-topup .menu-btn-sub {
+      color: #6d28d9;
+    }
+
+    /* 5 & 6. P2P & Shop */
     .menu-btn.special-btn {
       background: linear-gradient(135deg, #dc2626, #2563eb);
       color: #ffffff;
       border: none;
+      justify-content: center;
+      text-align: center;
+      padding: 13px 10px;
       box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
+    }
+    .menu-btn.special-btn::before {
+      display: none;
     }
 
     /* Scrollable Ad / Spotlight Banner Below P2P & Shop */
@@ -1151,29 +1277,18 @@
 
   <!-- Main Home Screen -->
   <div class="app-card" id="main-app" style="display:none;">
-    <!-- Profile & Language & Logout -->
+    <!-- Clean Profile Bar -->
     <div class="profile-box">
-      <div class="profile-top">
-        <div class="profile-header-bar">
-          <div class="profile-left" onclick="openProfileMenu()" style="cursor:pointer;">
-            <div class="profile-avatar" id="user-avatar">U</div>
-            <div class="profile-meta">
-              <div class="profile-name" id="user-display-name">User</div>
-              <div class="profile-sub" id="user-display-gmail">user@gmail.com</div>
-              <span id="user-kyc-badge" class="kyc-pill lv1" onclick="event.stopPropagation(); openKycModal()">KYC Level 1</span>
-              <div id="user-freeze-badge" class="freeze-badge" style="display:none;">Account Frozen</div>
-            </div>
+      <div class="profile-header-bar" onclick="openProfileMenu()">
+        <div class="profile-left">
+          <div class="profile-avatar" id="user-avatar">U</div>
+          <div class="profile-meta">
+            <div class="profile-name" id="user-display-name">User</div>
+            <div class="profile-sub" id="user-display-gmail">user@gmail.com</div>
+            <div id="user-freeze-badge" class="freeze-badge" style="display:none;">Account Frozen</div>
           </div>
-          <button type="button" class="profile-chevron-btn" id="profile-open-btn" onclick="openProfileMenu()" title="Profile Settings">›</button>
         </div>
-        <div class="profile-actions">
-          <div class="lang-switch">
-            <button class="lang-btn active" id="btn-mm" onclick="setLang('mm')">မြန်မာ</button>
-            <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
-            <button class="lang-btn" id="btn-zh" onclick="setLang('zh')">中文</button>
-          </div>
-          <button class="logout-btn" id="logout-btn" onclick="doLogout()">Logout</button>
-        </div>
+        <button type="button" class="profile-chevron-btn" id="profile-open-btn" onclick="event.stopPropagation(); openProfileMenu();" title="Profile Settings">›</button>
       </div>
     </div>
 
@@ -1183,32 +1298,45 @@
       <div class="bal-amount"><span id="point-balance">0</span> PT</div>
     </div>
 
-    <!-- Daily In / Out Limit Summary & KYC Button -->
-    <div class="limit-summary-box" id="daily-limit-box">
-      <div class="limit-row">
-        <span id="daily-in-label">ယနေ့ အသွင်း (Daily In):</span>
-        <b id="daily-in-val">0 / 500,000 PT</b>
-      </div>
-      <div class="limit-row">
-        <span id="daily-out-label">ယနေ့ အထုတ် (Daily Out):</span>
-        <b id="daily-out-val">0 / 500,000 PT</b>
-      </div>
-      <button type="button" class="kyc-upgrade-btn" id="kyc-action-btn" onclick="openKycModal()">
-        KYC အဆင့်မြှင့်ရန် (Level 1 / 2 / 3 + မျက်နှာစကန်)
-      </button>
-    </div>
-
-    <!-- 6 Buttons: PTလွှဲ / PTထုတ် / PTလက်ခံ / ဖုန်းဘေဖြည့် / P2P / Shop -->
+    <!-- Enhanced 6 Menu Buttons -->
     <div class="menu-grid">
-      <button class="menu-btn" id="btn-send" onclick="openPage('send')">PTလွှဲ</button>
-      <button class="menu-btn" id="btn-withdraw" onclick="openPage('withdraw')">PTထုတ်</button>
-      <button class="menu-btn" id="btn-receive" onclick="openPage('receive')">PTလက်ခံ</button>
-      <button class="menu-btn" id="btn-topup" onclick="openPage('topup')">ဖုန်းဘေဖြည့်</button>
+      <button class="menu-btn btn-send" id="btn-send" onclick="openPage('send')">
+        <span class="menu-btn-icon">↗</span>
+        <span class="menu-btn-text-wrap">
+          <span class="menu-btn-label" id="lbl-send">PTလွှဲ</span>
+          <span class="menu-btn-sub" id="sub-send">Gmail / PIN</span>
+        </span>
+      </button>
+
+      <button class="menu-btn btn-withdraw" id="btn-withdraw" onclick="openPage('withdraw')">
+        <span class="menu-btn-icon">↘</span>
+        <span class="menu-btn-text-wrap">
+          <span class="menu-btn-label" id="lbl-withdraw">PTထုတ်</span>
+          <span class="menu-btn-sub" id="sub-withdraw">TxID + PIN</span>
+        </span>
+      </button>
+
+      <button class="menu-btn btn-receive" id="btn-receive" onclick="openPage('receive')">
+        <span class="menu-btn-icon">▦</span>
+        <span class="menu-btn-text-wrap">
+          <span class="menu-btn-label" id="lbl-receive">PTလက်ခံ</span>
+          <span class="menu-btn-sub" id="sub-receive">QR / Scan</span>
+        </span>
+      </button>
+
+      <button class="menu-btn btn-topup" id="btn-topup" onclick="openPage('topup')">
+        <span class="menu-btn-icon">📱</span>
+        <span class="menu-btn-text-wrap">
+          <span class="menu-btn-label" id="lbl-topup">ဖုန်းဘေဖြည့်</span>
+          <span class="menu-btn-sub" id="sub-topup">MPT / Atom / U9</span>
+        </span>
+      </button>
+
       <button class="menu-btn special-btn" id="btn-p2p" onclick="openPage('p2p')">P2P</button>
       <button class="menu-btn special-btn" id="btn-shop" onclick="openPage('shop')">Shop</button>
     </div>
 
-    <!-- Scrollable Ad / Partner Box Below P2P & Shop -->
+    <!-- Scrollable Ad / Spotlight Banner Below P2P & Shop -->
     <div class="ad-section">
       <div class="ad-header">
         <span id="ad-title">ကြော်ညာ / Partner စာရင်း</span>
@@ -1254,8 +1382,26 @@
         <button class="back-btn" id="back-btn" onclick="closePage()">← ပြန်သွားရန်</button>
       </div>
 
-      <!-- Profile Menu List (Screenshot Style) -->
+      <!-- Profile & Settings Menu List -->
       <div id="page-profile-menu" style="display:none;">
+        <div class="profile-summary-card">
+          <div class="profile-summary-top">
+            <div>
+              <div style="font-weight:800; color:#0f172a; font-size:13.5px;" id="pm-user-name">User</div>
+              <div style="font-size:11.5px; color:#64748b;" id="pm-user-gmail">user@gmail.com</div>
+            </div>
+            <span id="pm-kyc-badge" class="kyc-pill lv1">KYC Level 1 • ၅ သိန်း/နေ့</span>
+          </div>
+          <div class="limit-row">
+            <span id="daily-in-label">ယနေ့ အသွင်း (Daily In):</span>
+            <b id="daily-in-val">0 / 500,000 PT</b>
+          </div>
+          <div class="limit-row">
+            <span id="daily-out-label">ယနေ့ အထုတ် (Daily Out):</span>
+            <b id="daily-out-val">0 / 500,000 PT</b>
+          </div>
+        </div>
+
         <div class="profile-menu-list">
           <button type="button" class="profile-row-btn" onclick="openChangePasswordModal()">
             <div class="profile-row-left">
@@ -1298,6 +1444,14 @@
             </div>
             <div class="profile-row-right"><span id="pm-kyc-cur">Lv.1</span> ›</div>
           </button>
+
+          <button type="button" class="profile-row-btn danger-row" onclick="doLogout()">
+            <div class="profile-row-left">
+              <div class="profile-row-icon">⎋</div>
+              <div class="profile-row-title" id="logout-btn">Logout</div>
+            </div>
+            <div class="profile-row-right">›</div>
+          </button>
         </div>
       </div>
 
@@ -1331,7 +1485,7 @@
         </div>
       </div>
 
-      <!-- Rules & Fees Modal (Level 1: 5 Lakhs, Level 2: 50 Lakhs, Level 3: 500 Lakhs) -->
+      <!-- Rules & Fees Modal -->
       <div id="page-rules-fees" style="display:none;">
         <div class="info-rule-card" id="rules-limits-card">
           <div style="font-weight:800; color:#1e3a8a; margin-bottom:4px;" id="rules-lim-heading">နေ့စဉ် အသွင်း / အထုတ် သတ်မှတ်ချက်များ</div>
@@ -1550,7 +1704,7 @@
         </div>
 
         <div class="admin-section">
-          <div class="admin-sec-title" id="admin-reset-title">၃။ လက်ရှိအကောင့် မှတ်တမ်း Reset</div>
+          <div class="admin-sec-title" id="admin-reset-title">၃။ လက်ရှိအကောင့် Reset</div>
           <button class="small-btn danger" id="reset-btn" onclick="resetCurrentUserLogs()">Reset (1,000 PT &amp; Clear Logs)</button>
         </div>
       </div>
@@ -1626,15 +1780,13 @@
         kycLv3Badge: "KYC Level 3 • ၅၀၀ သိန်း/နေ့",
         dailyInLabel: "ယနေ့ အသွင်း (Daily In):",
         dailyOutLabel: "ယနေ့ အထုတ် (Daily Out):",
-        kycUpgradeBtn: "KYC အဆင့်မြှင့်ရန် (Level 1 / 2 / 3 + မျက်နှာစကန်)",
-        kycVerifiedBtn: "KYC အဆင့် / မျက်နှာစကန် စစ်ဆေးရန်",
-        profileTitle: "ပရိုဖိုင်နှင့် ဆက်တင်များ",
+        profileTitle: "ပရိုဖိုင်နှင့် စက်တင်",
         pmChangePw: "ပတ်စဝှက်ပြောင်း (Change PIN / Password)",
         pmForgotPw: "ပတ်စဝှက်မေ့နေသလား? (Forgot Password)",
         pmLang: "ဘာသာစကားပြောင်းရန် (မြန်မာ / EN / 中文)",
         pmGroupSupport: "အကူအညီနှင့် အထောက်အပံ့",
         pmRulesFees: "သတ်မှတ်ချက်နှင့် ဝန်ဆောင်ခများ",
-        pmKyc: "KYC အဆင့် (Level 1 / 2 / 3)",
+        pmKyc: "KYC အဆင့် (Level 1 / Level 2 / Level 3)",
         changePwTitle: "ပတ်စဝှက်ပြောင်းရန်",
         cpwOldPh: "လက်ရှိ PIN / Password",
         cpwNewPinPh: "PIN အသစ် (၄-၆ လုံး)",
@@ -1684,9 +1836,13 @@
         errDailyOutLimitLv2: "Level 2 တစ်ရက် အထုတ်ကန့်သတ်ချက် 5,000,000 PT (၅၀ သိန်း) ကျော်လွန်နေပါသည်။ Level 3 သို့ မြှင့်ပါ။",
         errDailyOutLimitLv3: "Level 3 တစ်ရက် အထုတ်ကန့်သတ်ချက် 50,000,000 PT (၅၀၀ သိန်း) ကျော်လွန်နေပါသည်။",
         send: "PTလွှဲ",
+        subSend: "Gmail / PIN",
         withdraw: "PTထုတ်",
+        subWithdraw: "TxID + PIN",
         receive: "PTလက်ခံ",
+        subReceive: "QR / Scan",
         topup: "ဖုန်းဘေဖြည့်",
+        subTopup: "MPT / Atom / U9",
         p2p: "P2P",
         shop: "Shop",
         admin: "Admin / စစ်ဆေးရေး",
@@ -1802,8 +1958,6 @@
         kycLv3Badge: "KYC Level 3 • 50M/day",
         dailyInLabel: "Daily In Today:",
         dailyOutLabel: "Daily Out Today:",
-        kycUpgradeBtn: "Upgrade KYC (Level 1 / 2 / 3 + Face Scan)",
-        kycVerifiedBtn: "View KYC / Re-scan Face",
         profileTitle: "Profile & Settings",
         pmChangePw: "Change PIN / Password",
         pmForgotPw: "Forgot Password?",
@@ -1860,9 +2014,13 @@
         errDailyOutLimitLv2: "Level 2 daily Out limit (5,000,000 PT) exceeded. Upgrade to Level 3.",
         errDailyOutLimitLv3: "Level 3 daily Out limit (50,000,000 PT) exceeded.",
         send: "Send PT",
+        subSend: "Gmail / PIN",
         withdraw: "Withdraw PT",
+        subWithdraw: "TxID + PIN",
         receive: "Receive PT",
+        subReceive: "QR / Scan",
         topup: "Mobile Top-up",
+        subTopup: "MPT / Atom / U9",
         p2p: "P2P",
         shop: "Shop",
         admin: "Admin / Support",
@@ -1978,8 +2136,6 @@
         kycLv3Badge: "KYC Level 3 • 5000万/日",
         dailyInLabel: "今日转入 (Daily In):",
         dailyOutLabel: "今日转出 (Daily Out):",
-        kycUpgradeBtn: "升级 KYC (Level 1 / 2 / 3 + 人脸扫描)",
-        kycVerifiedBtn: "查看 KYC / 重新人脸扫描",
         profileTitle: "个人资料与设置",
         pmChangePw: "修改密码 / PIN",
         pmForgotPw: "忘记密码？",
@@ -2036,9 +2192,13 @@
         errDailyOutLimitLv2: "已超出 Level 2 每日转出限额 5,000,000 PT，请升级至 Level 3。",
         errDailyOutLimitLv3: "已超出 Level 3 每日转出限额 50,000,000 PT。",
         send: "转账 PT",
+        subSend: "Gmail / PIN",
         withdraw: "提取 PT",
+        subWithdraw: "TxID + PIN",
         receive: "收款 PT",
+        subReceive: "QR / Scan",
         topup: "手机充值",
+        subTopup: "MPT / Atom / U9",
         p2p: "P2P",
         shop: "商城",
         admin: "管理 / 核查",
@@ -2210,7 +2370,6 @@
       const limits = getDailyLimitsForUser(user);
       const usage = getUserDailyUsage(user);
 
-      // Above 1,000,000 requires KYC Level 2 or 3 + Face Scan
       if (amt > FACE_SCAN_THRESHOLD) {
         if (limits.level < 2) {
           pendingKycAction = onApproved || null;
@@ -2273,6 +2432,34 @@
       document.getElementById("page-msg").innerText = "";
     }
 
+    function refreshProfileMenuSummary() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const t = textDict[lang];
+      const limits = getDailyLimitsForUser(user);
+      const usage = getUserDailyUsage(user);
+
+      document.getElementById("pm-user-name").innerText = user.name || "User";
+      document.getElementById("pm-user-gmail").innerText = user.gmail || "";
+      document.getElementById("pm-current-lang-label").innerText = lang === "mm" ? "မြန်မာ" : (lang === "zh" ? "中文" : "EN");
+      document.getElementById("pm-kyc-cur").innerText = `Lv.${limits.level}`;
+
+      const badge = document.getElementById("pm-kyc-badge");
+      if (limits.level === 3) {
+        badge.className = "kyc-pill lv3";
+        badge.innerText = t.kycLv3Badge;
+      } else if (limits.level === 2) {
+        badge.className = "kyc-pill lv2";
+        badge.innerText = t.kycLv2Badge;
+      } else {
+        badge.className = "kyc-pill lv1";
+        badge.innerText = t.kycLv1Badge;
+      }
+
+      document.getElementById("daily-in-val").innerText = `${formatPt(usage.inAmt)} / ${formatPt(limits.inLimit)} PT`;
+      document.getElementById("daily-out-val").innerText = `${formatPt(usage.outAmt)} / ${formatPt(limits.outLimit)} PT`;
+    }
+
     function openProfileMenu() {
       stopQrCamera();
       stopFaceCamera();
@@ -2282,8 +2469,7 @@
       activePage = "profile";
       hideAllSubpagePanels();
       document.getElementById("subpage-title").innerText = t.profileTitle;
-      document.getElementById("pm-current-lang-label").innerText = lang === "mm" ? "မြန်မာ" : (lang === "zh" ? "中文" : "EN");
-      document.getElementById("pm-kyc-cur").innerText = `Lv.${getUserKycLevel(user)}`;
+      refreshProfileMenuSummary();
       document.getElementById("page-profile-menu").style.display = "block";
       document.getElementById("subpage-overlay").style.display = "block";
     }
@@ -3425,9 +3611,6 @@
       document.getElementById("auth-btn-mm").classList.toggle("active", lang === "mm");
       document.getElementById("auth-btn-en").classList.toggle("active", lang === "en");
       document.getElementById("auth-btn-zh").classList.toggle("active", lang === "zh");
-      document.getElementById("btn-mm").classList.toggle("active", lang === "mm");
-      document.getElementById("btn-en").classList.toggle("active", lang === "en");
-      document.getElementById("btn-zh").classList.toggle("active", lang === "zh");
 
       document.getElementById("tab-login").innerText = t.tabLogin;
       document.getElementById("tab-register").innerText = t.tabRegister;
@@ -3455,10 +3638,14 @@
       document.getElementById("pm-rules-fees").innerText = t.pmRulesFees;
       document.getElementById("pm-kyc").innerText = t.pmKyc;
 
-      document.getElementById("btn-send").innerText = t.send;
-      document.getElementById("btn-withdraw").innerText = t.withdraw;
-      document.getElementById("btn-receive").innerText = t.receive;
-      document.getElementById("btn-topup").innerText = t.topup;
+      document.getElementById("lbl-send").innerText = t.send;
+      document.getElementById("sub-send").innerText = t.subSend;
+      document.getElementById("lbl-withdraw").innerText = t.withdraw;
+      document.getElementById("sub-withdraw").innerText = t.subWithdraw;
+      document.getElementById("lbl-receive").innerText = t.receive;
+      document.getElementById("sub-receive").innerText = t.subReceive;
+      document.getElementById("lbl-topup").innerText = t.topup;
+      document.getElementById("sub-topup").innerText = t.subTopup;
       document.getElementById("btn-p2p").innerText = t.p2p;
       document.getElementById("btn-shop").innerText = t.shop;
       document.getElementById("admin-entry-btn").innerText = t.adminEntryBtn;
@@ -3497,7 +3684,10 @@
       document.getElementById("shop-note").placeholder = t.shopNotePh;
       document.getElementById("shop-submit-btn").innerText = t.shopSubmit;
 
-      if (t[activePage]) {
+      if (activePage === "profile") {
+        document.getElementById("subpage-title").innerText = t.profileTitle;
+        refreshProfileMenuSummary();
+      } else if (t[activePage]) {
         document.getElementById("subpage-title").innerText = t[activePage];
         document.getElementById("subpage-history-title").innerText = t.pageHistoryPrefix + t[activePage];
       }
@@ -3729,13 +3919,13 @@
       const targetKey = sanitizeGmailKey(emailNorm);
       let found = null;
       try {
-        const cloudUser = await fbGet(`users/${targetKey}`);
-        if (cloudUser && cloudUser.name) {
-          cloudUser.logs = Array.isArray(cloudUser.logs) ? cloudUser.logs : [];
-          cloudUser.points = Number(cloudUser.points ?? 0);
-          cloudUser.gmail = normalizeGmail(cloudUser.gmail || emailNorm);
-          db.users[emailNorm] = cloudUser;
-          found = cloudUser;
+        const cloudRec = await fbGet(`users/${targetKey}`);
+        if (cloudRec && cloudRec.name) {
+          cloudRec.logs = Array.isArray(cloudRec.logs) ? cloudRec.logs : [];
+          cloudRec.points = Number(cloudRec.points ?? 0);
+          cloudRec.gmail = normalizeGmail(cloudRec.gmail || targetEmail);
+          db.users[emailNorm] = cloudRec;
+          found = cloudRec;
         }
       } catch (e) {
         if (db.users[emailNorm]) found = db.users[emailNorm];
@@ -4389,27 +4579,9 @@
       document.getElementById("point-balance").innerText = formatPt(user.points || 0);
       document.getElementById("user-freeze-badge").style.display = user.frozen ? "inline-block" : "none";
 
-      const limits = getDailyLimitsForUser(user);
-      const usage = getUserDailyUsage(user);
-      const kycBadge = document.getElementById("user-kyc-badge");
-      const kycBtn = document.getElementById("kyc-action-btn");
-
-      if (limits.level === 3) {
-        kycBadge.className = "kyc-pill lv3";
-        kycBadge.innerText = t.kycLv3Badge;
-        kycBtn.innerText = t.kycVerifiedBtn;
-      } else if (limits.level === 2) {
-        kycBadge.className = "kyc-pill lv2";
-        kycBadge.innerText = t.kycLv2Badge;
-        kycBtn.innerText = t.kycUpgradeBtn;
-      } else {
-        kycBadge.className = "kyc-pill lv1";
-        kycBadge.innerText = t.kycLv1Badge;
-        kycBtn.innerText = t.kycUpgradeBtn;
+      if (activePage === "profile" && document.getElementById("subpage-overlay").style.display === "block") {
+        refreshProfileMenuSummary();
       }
-
-      document.getElementById("daily-in-val").innerText = `${formatPt(usage.inAmt)} / ${formatPt(limits.inLimit)} PT`;
-      document.getElementById("daily-out-val").innerText = `${formatPt(usage.outAmt)} / ${formatPt(limits.outLimit)} PT`;
 
       if (document.getElementById("subpage-overlay").style.display === "block" && !["profile", "change_pw", "forgot_pw", "lang", "rules", "kyc"].includes(activePage)) {
         renderSubpageLogs();
