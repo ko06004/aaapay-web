@@ -324,6 +324,164 @@
       color: #1e293b;
     }
 
+    /* Customer Service Chat & Media Styles */
+    .cs-media-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .cs-media-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cs-media-btn.active-attach {
+      background: #eff6ff;
+      border-color: #2563eb;
+      color: #1d4ed8;
+    }
+
+    .cs-attachment-preview {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      display: none;
+    }
+
+    .cs-attachment-preview img {
+      max-width: 100%;
+      max-height: 170px;
+      border-radius: 10px;
+      display: block;
+      margin-top: 6px;
+    }
+
+    .cs-attachment-preview video {
+      max-width: 100%;
+      max-height: 180px;
+      border-radius: 10px;
+      display: block;
+      margin-top: 6px;
+      background: #000000;
+    }
+
+    .cs-ticket-card {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+    }
+
+    .cs-ticket-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0f172a;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .cs-gmail-badge {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      font-size: 11.5px;
+      font-weight: 800;
+      word-break: break-all;
+    }
+
+    .cs-thread-list {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .cs-bubble {
+      padding: 9px 11px;
+      border-radius: 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .cs-bubble.customer {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+    }
+
+    .cs-bubble.staff {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+    }
+
+    .cs-bubble-meta {
+      font-size: 10.5px;
+      font-weight: 800;
+      margin-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cs-bubble img {
+      max-width: 100%;
+      max-height: 180px;
+      border-radius: 9px;
+      margin-top: 6px;
+      display: block;
+    }
+
+    .cs-bubble video {
+      max-width: 100%;
+      max-height: 190px;
+      border-radius: 9px;
+      margin-top: 6px;
+      display: block;
+      background: #000000;
+    }
+
+    .cs-reply-box {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    .cs-reply-box input, .cs-reply-box textarea {
+      margin-top: 6px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      background: #ffffff;
+    }
+
     .face-scan-box {
       margin-top: 10px;
       padding: 12px;
@@ -1089,7 +1247,7 @@
     </div>
 
     <div class="home-footer-row">
-      <button class="cs-headset-btn" id="home-cs-btn" onclick="openCustomerServiceModal()">🎧 Customer Service</button>
+      <button class="cs-headset-btn" id="home-cs-btn" onclick="openCustomerServiceModal('customer')">🎧 Customer Service</button>
       <button class="admin-entry-btn" id="admin-entry-btn" onclick="openPage('admin')">Admin / စစ်ဆေး</button>
     </div>
   </div>
@@ -1152,7 +1310,7 @@
 
           <div class="profile-group-header" id="pm-group-support">အကူအညီနှင့် အထောက်အပံ့</div>
 
-          <button type="button" class="profile-row-btn row-cs" onclick="openCustomerServiceModal()">
+          <button type="button" class="profile-row-btn row-cs" onclick="openCustomerServiceModal('customer')">
             <div class="profile-row-left">
               <div class="profile-row-icon">🎧</div>
               <div class="profile-row-title" id="pm-customer-service">Customer Service Support</div>
@@ -1186,20 +1344,46 @@
         </div>
       </div>
 
-      <!-- Customer Service Support Modal -->
+      <!-- Customer Service Support Modal (Customer <-> Staff Chat + Photo + Video + Gmail) -->
       <div id="page-customer-service" style="display:none;">
         <div class="claim-voucher-card">
-          <div class="claim-voucher-title">🎧 AAApay Customer Service Support</div>
-          <div class="claim-voucher-sub">
-            Password / PIN မေ့သွားခြင်း၊ KYC အတည်ပြုခြင်း သို့မဟုတ် လုပ်ငန်းစဉ်နံပါတ် စစ်ဆေးလိုပါက အောက်ပါအတိုင်း တင်ပြနိုင်ပါသည်။<br>
-            • <b>Service Hours:</b> 08:00 AM – 10:00 PM (Daily)<br>
-            • <b>Support Gmail:</b> support.aaapay@gmail.com
+          <div class="claim-voucher-title" id="cs-heading-title">🎧 AAApay Customer Service Support</div>
+          <div class="claim-voucher-sub" id="cs-heading-sub">
+            စာရေးပို့ခြင်း၊ ဓာတ်ပုံ ပို့ခြင်း၊ Video file ပို့ခြင်းဖြင့် အပြန်လှန် ဆက်သွယ်နိုင်ပါသည်။ Customer စာပို့သည့် Gmail ကို စစ်ဆေးသူဝန်ထမ်းဘက်တွင် ပြသပေးပါသည်။
+          </div>
+          <div id="cs-active-identity" style="font-size:12px; font-weight:800; color:#1e3a8a;"></div>
+        </div>
+
+        <div id="cs-staff-id-bar" class="admin-section" style="display:none; margin-top:8px;">
+          <div class="admin-sec-title">🪪 စစ်ဆေးသူ ဝန်ထမ်းနံပါတ် (Staff ID)</div>
+          <div class="inline-row">
+            <input type="text" id="cs-staff-id-input" placeholder="ဝန်ထမ်းနံပါတ် ထည့်ပါ (ဥပမာ STF-001)" oninput="syncStaffIdFromCs(this.value)">
+            <button type="button" class="small-btn" onclick="loadAllCsTickets()">↻ Refresh</button>
           </div>
         </div>
 
-        <input type="text" id="cs-tx-input" placeholder="သက်ဆိုင်ရာ လုပ်ငန်းစဉ်နံပါတ် (ရှိလျှင်)">
-        <textarea id="cs-msg-input" rows="3" placeholder="အကူအညီလိုအပ်သည့် အကြောင်းအရာ ရေးပါ (ဥပမာ Password/PIN မေ့၍ ပြန်ဖွင့်ပေးပါ)"></textarea>
-        <button type="button" class="submit-btn claim-btn" onclick="submitCustomerServiceTicket()">🎧 Support သို့ တင်ပြမည်</button>
+        <div id="cs-new-ticket-box" class="admin-section" style="margin-top:8px;">
+          <div class="admin-sec-title">✉️ Message အသစ် ပို့ရန်</div>
+          <input type="text" id="cs-tx-input" placeholder="သက်ဆိုင်ရာ လုပ်ငန်းစဉ်နံပါတ် (ရှိလျှင်)">
+          <textarea id="cs-msg-input" rows="2" placeholder="စာရေးပါ (ဥပမာ Password/PIN မေ့၍ ပြန်ဖွင့်ပေးပါ)"></textarea>
+
+          <input type="file" id="cs-new-image-file" accept="image/*" style="display:none;" onchange="handleCsFileSelected(event, 'new', 'image')">
+          <input type="file" id="cs-new-video-file" accept="video/*" style="display:none;" onchange="handleCsFileSelected(event, 'new', 'video')">
+
+          <div class="cs-media-bar">
+            <button type="button" class="cs-media-btn" onclick="document.getElementById('cs-new-image-file').click()">🖼 ပုံပို့ရန်</button>
+            <button type="button" class="cs-media-btn" onclick="document.getElementById('cs-new-video-file').click()">🎬 Video file ပို့ရန်</button>
+            <button type="button" class="cs-media-btn" id="cs-new-clear-attach-btn" style="display:none; color:#dc2626;" onclick="clearCsAttachment('new')">✕ ဖိုင်ဖြုတ်ရန်</button>
+          </div>
+
+          <div id="cs-new-attach-preview" class="cs-attachment-preview"></div>
+          <button type="button" class="submit-btn claim-btn" onclick="submitCustomerServiceTicket()">📤 Support သို့ ပို့မည်</button>
+        </div>
+
+        <!-- Hidden file inputs for replying inside existing ticket threads -->
+        <input type="file" id="cs-reply-image-file" accept="image/*" style="display:none;" onchange="handleCsFileSelected(event, 'reply', 'image')">
+        <input type="file" id="cs-reply-video-file" accept="video/*" style="display:none;" onchange="handleCsFileSelected(event, 'reply', 'video')">
+
         <div id="cs-ticket-list" style="margin-top:12px;"></div>
       </div>
 
@@ -1442,7 +1626,7 @@
           <div class="admin-sec-title">🪪 စစ်ဆေးသူ ဝန်ထမ်းနံပါတ် (Staff ID)</div>
           <div class="inline-row">
             <input type="text" id="admin-staff-id" placeholder="ဝန်ထမ်းနံပါတ် ထည့်ပါ (ဥပမာ STF-001)" oninput="saveAdminStaffId()">
-            <button type="button" class="small-btn" onclick="openCustomerServiceModal()">🎧 CS</button>
+            <button type="button" class="small-btn" onclick="openCustomerServiceModal('staff')">🎧 Staff CS</button>
           </div>
         </div>
 
@@ -1530,7 +1714,7 @@
     const DB_KEY = "aaapay_accounts_gmail_v2";
     const TX_LOCAL_KEY = "aaapay_tx_records_v1";
     const STAFF_LOG_KEY = "aaapay_staff_audit_logs_v1";
-    const CS_TICKET_KEY = "aaapay_cs_tickets_v1";
+    const CS_TICKET_KEY = "aaapay_cs_tickets_v2";
     const STAFF_ID_KEY = "aaapay_current_staff_id_v1";
     const INITIAL_POINTS = 1000;
     const SEND_FEE_RATE = 50 / 100000;
@@ -1573,89 +1757,52 @@
     let faceScannedVerified = false;
     let pendingKycAction = null;
 
+    // Customer Service state
+    let csViewMode = "customer"; // "customer" | "staff"
+    let csTicketsCache = [];
+    let csNewAttachment = null; // { type: "image" | "video", name: string, dataUrl: string }
+    let csReplyAttachment = null; // { type: "image" | "video", name: string, dataUrl: string }
+    let csActiveReplyTicketId = null;
+
     const textDict = {
       mm: {
-        tabLogin: "Login",
-        tabRegister: "အကောင့်ဖွင့်ရန်",
-        loginGmailPh: "Gmail (ဥပမာ user@gmail.com)",
-        loginSecretPh: "PIN / Password",
-        loginBtn: "Login ဝင်မည်",
-        forgotLink: "ပတ်စဝှက်မေ့နေပါသလား?",
-        regNamePh: "အမည်",
-        regGmailPh: "Gmail (KYC Level 1)",
-        regPinPh: "PIN (၄-၆ လုံး)",
-        regPasswordPh: "Password (စကားဝှက်)",
-        regBtn: "ကုဒ်ပို့ပြီး အကောင့်ဖွင့်မည်",
-        regLoading: "စစ်ဆေးနေပါသည်...",
+        tabLogin: "Login", tabRegister: "အကောင့်ဖွင့်ရန်",
+        loginGmailPh: "Gmail (ဥပမာ user@gmail.com)", loginSecretPh: "PIN / Password",
+        loginBtn: "Login ဝင်မည်", forgotLink: "ပတ်စဝှက်မေ့နေပါသလား?",
+        regNamePh: "အမည်", regGmailPh: "Gmail (KYC Level 1)", regPinPh: "PIN (၄-၆ လုံး)", regPasswordPh: "Password (စကားဝှက်)",
+        regBtn: "ကုဒ်ပို့ပြီး အကောင့်ဖွင့်မည်", regLoading: "စစ်ဆေးနေပါသည်...",
         regSuccess: "Gmail OTP အတည်ပြုပြီး KYC Level 1 အကောင့်ဖွင့်တာ အောင်မြင်ပါသည်။ (1,000 PT ရရှိထားပါသည်။)",
         otpSentMsg: "Gmail ဆီ ၆ လုံး အတည်ပြုကုဒ် ပို့ပြီးပါပြီ။ ကုဒ်ထည့်ပြီး အတည်ပြုပါ။",
-        otpRequiredMsg: "၆ လုံး အတည်ပြုကုဒ် ထည့်ပါ။",
-        otpInvalidMsg: "၆ လုံး အတည်ပြုကုဒ် မှားနေပါသည် သို့မဟုတ် သက်တမ်းကုန်သွားပါပြီ။",
-        otpDemoPrefix: "စမ်းသပ် OTP ကုဒ်: ",
-        otpConfirmBtn: "ကုဒ်အတည်ပြုပြီး အကောင့်ဖွင့်မည်",
-        otpResendBtn: "ပြန်ပို့မည်",
-        pinConfirmTitle: "နောက်ဆုံးအဆင့် • PIN နံပါတ် အတည်ပြုပါ",
-        pinConfirmSub: "အချက်အလက်များ မှန်ကန်ပါက သင့်အကောင့် PIN နံပါတ်ကို ရိုက်ထည့်ပြီး PT လွှဲခြင်းကို အတည်ပြုပါ။",
-        pinConfirmPh: "သင့် PIN နံပါတ် ရိုက်ထည့်ပါ",
-        pinConfirmGoBtn: "PIN မှန်လျှင် PT လွှဲမည်",
-        pinConfirmCancelBtn: "မလွှဲတော့ပါ",
-        pinWrongMsg: "PIN နံပါတ် မှားနေပါသည်။ မှန်ကန်သော PIN ကို ထည့်ပါ။",
-        errNetwork: "လိုင်းမကောင်းပါ သို့မဟုတ် ချိတ်ဆက်မှု နှေးနေပါသည်။ ထပ်မံကြိုးစားပါ။",
-        logoutBtn: "Logout",
-        pointLabel: "Point လက်ကျန်",
-        frozenBadge: "အကောင့် Freeze ဖြစ်နေပါသည်",
+        otpRequiredMsg: "၆ လုံး အတည်ပြုကုဒ် ထည့်ပါ။", otpInvalidMsg: "၆ လုံး အတည်ပြုကုဒ် မှားနေပါသည် သို့မဟုတ် သက်တမ်းကုန်သွားပါပြီ။",
+        otpDemoPrefix: "စမ်းသပ် OTP ကုဒ်: ", otpConfirmBtn: "ကုဒ်အတည်ပြုပြီး အကောင့်ဖွင့်မည်", otpResendBtn: "ပြန်ပို့မည်",
+        pinConfirmTitle: "နောက်ဆုံးအဆင့် • PIN နံပါတ် အတည်ပြုပါ", pinConfirmSub: "အချက်အလက်များ မှန်ကန်ပါက သင့်အကောင့် PIN နံပါတ်ကို ရိုက်ထည့်ပြီး PT လွှဲခြင်းကို အတည်ပြုပါ။",
+        pinConfirmPh: "သင့် PIN နံပါတ် ရိုက်ထည့်ပါ", pinConfirmGoBtn: "PIN မှန်လျှင် PT လွှဲမည်", pinConfirmCancelBtn: "မလွှဲတော့ပါ",
+        pinWrongMsg: "PIN နံပါတ် မှားနေပါသည်။ မှန်ကန်သော PIN ကို ထည့်ပါ။", errNetwork: "လိုင်းမကောင်းပါ သို့မဟုတ် ချိတ်ဆက်မှု နှေးနေပါသည်။ ထပ်မံကြိုးစားပါ။",
+        logoutBtn: "Logout", pointLabel: "Point လက်ကျန်", frozenBadge: "အကောင့် Freeze ဖြစ်နေပါသည်",
         errAccountFrozen: "ဤအကောင့်ကို Freeze လုပ်ထားသဖြင့် လုပ်ဆောင်၍ မရပါ။ Admin/Call Center သို့ ဆက်သွယ်ပါ။",
-        kycLv1Badge: "KYC Level 1 • ၅ သိန်း/နေ့",
-        kycLv2Badge: "KYC Level 2 • ၅၀ သိန်း/နေ့",
-        kycLv3Badge: "KYC Level 3 • ၅၀၀ သိန်း/နေ့",
-        dailyInLabel: "ယနေ့ အသွင်း (Daily In):",
-        dailyOutLabel: "ယနေ့ အထုတ် (Daily Out):",
-        profileTitle: "ပရိုဖိုင်နှင့် စက်တင်",
-        pmChangePw: "ပတ်စဝှက်ပြောင်း (Change PIN / Password)",
-        pmForgotPw: "ပတ်စဝှက်မေ့နေသလား? (Forgot Password)",
-        pmLang: "ဘာသာစကားပြောင်းရန် (မြန်မာ / EN / 中文)",
-        pmGroupSupport: "အကူအညီနှင့် အထောက်အပံ့",
-        pmCustomerService: "Customer Service Support",
-        pmRulesFees: "သတ်မှတ်ချက်နှင့် ဝန်ဆောင်ခများ",
-        pmKyc: "KYC အဆင့် (Level 1 / Level 2 / Level 3)",
-        changePwTitle: "ပတ်စဝှက်ပြောင်းရန်",
-        cpwOldPh: "လက်ရှိ PIN / Password",
-        cpwNewPinPh: "PIN အသစ် (၄-၆ လုံး)",
-        cpwNewPwPh: "Password အသစ် (၆ လုံးအထက်)",
-        cpwBtn: "ပတ်စဝှက်ပြောင်းမည်",
-        cpwWrongOld: "လက်ရှိ PIN / Password မှားနေပါသည်။",
-        cpwSuccess: "PIN / Password အသစ် ပြောင်းလဲပြီးပါပြီ။",
-        forgotPwTitle: "ပတ်စဝှက်မေ့နေပါသလား?",
-        fpwGmailPh: "အကောင့် Gmail (ဥပမာ user@gmail.com)",
-        fpwVerifyPh: "မှတ်ပုံတင်နံပါတ် သို့မဟုတ် အကောင့်အမည်",
-        fpwNewPinPh: "PIN အသစ် (၄-၆ လုံး)",
-        fpwNewPwPh: "Password အသစ် (၆ လုံးအထက်)",
-        fpwBtn: "ပတ်စဝှက်အသစ် သတ်မှတ်မည်",
-        fpwVerifyFail: "Gmail သို့မဟုတ် မှတ်ပုံတင်/အမည် အချက်အလက် မကိုက်ညီပါ။",
-        fpwSuccess: "ပတ်စဝှက်အသစ် သတ်မှတ်ပြီးပါပြီ။ Login ဝင်နိုင်ပါပြီ။",
-        langModalTitle: "ဘာသာစကား ရွေးချယ်ပါ",
-        langModalSub: "မြန်မာ / English / 中文",
-        rulesFeesTitle: "သတ်မှတ်ချက်နှင့် ဝန်ဆောင်ခများ",
-        kycTitle: "KYC Level 1 / 2 / 3 & မျက်နှာစကန်",
+        kycLv1Badge: "KYC Level 1 • ၅ သိန်း/နေ့", kycLv2Badge: "KYC Level 2 • ၅၀ သိန်း/နေ့", kycLv3Badge: "KYC Level 3 • ၅၀၀ သိန်း/နေ့",
+        dailyInLabel: "ယနေ့ အသွင်း (Daily In):", dailyOutLabel: "ယနေ့ အထုတ် (Daily Out):",
+        profileTitle: "ပရိုဖိုင်နှင့် စက်တင်", pmChangePw: "ပတ်စဝှက်ပြောင်း (Change PIN / Password)", pmForgotPw: "ပတ်စဝှက်မေ့နေသလား? (Forgot Password)",
+        pmLang: "ဘာသာစကားပြောင်းရန် (မြန်မာ / EN / 中文)", pmGroupSupport: "အကူအညီနှင့် အထောက်အပံ့", pmCustomerService: "Customer Service Support",
+        pmRulesFees: "သတ်မှတ်ချက်နှင့် ဝန်ဆောင်ခများ", pmKyc: "KYC အဆင့် (Level 1 / Level 2 / Level 3)",
+        changePwTitle: "ပတ်စဝှက်ပြောင်းရန်", cpwOldPh: "လက်ရှိ PIN / Password", cpwNewPinPh: "PIN အသစ် (၄-၆ လုံး)",
+        cpwNewPwPh: "Password အသစ် (၆ လုံးအထက်)", cpwBtn: "ပတ်စဝှက်ပြောင်းမည်", cpwWrongOld: "လက်ရှိ PIN / Password မှားနေပါသည်။",
+        cpwSuccess: "PIN / Password အသစ် ပြောင်းလဲပြီးပါပြီ။", forgotPwTitle: "ပတ်စဝှက်မေ့နေပါသလား?",
+        fpwGmailPh: "အကောင့် Gmail (ဥပမာ user@gmail.com)", fpwVerifyPh: "မှတ်ပုံတင်နံပါတ် သို့မဟုတ် အကောင့်အမည်",
+        fpwNewPinPh: "PIN အသစ် (၄-၆ လုံး)", fpwNewPwPh: "Password အသစ် (၆ လုံးအထက်)", fpwBtn: "ပတ်စဝှက်အသစ် သတ်မှတ်မည်",
+        fpwVerifyFail: "Gmail သို့မဟုတ် မှတ်ပုံတင်/အမည် အချက်အလက် မကိုက်ညီပါ။", fpwSuccess: "ပတ်စဝှက်အသစ် သတ်မှတ်ပြီးပါပြီ။ Login ဝင်နိုင်ပါပြီ။",
+        langModalTitle: "ဘာသာစကား ရွေးချယ်ပါ", langModalSub: "မြန်မာ / English / 中文",
+        rulesFeesTitle: "သတ်မှတ်ချက်နှင့် ဝန်ဆောင်ခများ", kycTitle: "KYC Level 1 / 2 / 3 & မျက်နှာစကန်",
         kycHeading: "KYC Level 1 / 2 / 3 & မျက်နှာစကန်",
         kycDesc: "Level 1: ၅ သိန်း (500,000 PT) • Gmail + PIN + Password<br>Level 2: ၅၀ သိန်း (5,000,000 PT) • မှတ်ပုံတင် + မျက်နှာစကန်<br>Level 3: ၅၀၀ သိန်း (50,000,000 PT) • မှတ်ပုံတင် + လိပ်စာ + မျက်နှာစကန်",
-        kycNrcPh: "မှတ်ပုံတင်နံပါတ် (ဥပမာ 12/MAKANA(N)123456)",
-        kycAddrPh: "နေရပ်လိပ်စာ (Level 3 အတွက်)",
-        kycNrcPhotoLabel: "မှတ်ပုံတင် ဓာတ်ပုံ (ရွေးချယ်စရာ)",
-        faceScanTitle: "မျက်နှာစကန် (Face Scan)",
+        kycNrcPh: "မှတ်ပုံတင်နံပါတ် (ဥပမာ 12/MAKANA(N)123456)", kycAddrPh: "နေရပ်လိပ်စာ (Level 3 အတွက်)",
+        kycNrcPhotoLabel: "မှတ်ပုံတင် ဓာတ်ပုံ (ရွေးချယ်စရာ)", faceScanTitle: "မျက်နှာစကန် (Face Scan)",
         faceScanSub: "၁,၀၀၀,၀၀၀ အထက် လုပ်ဆောင်ရန် သို့မဟုတ် KYC အတွက် မျက်နှာစကန်ဖတ်ပါ",
-        faceStartCamBtn: "Camera ဖွင့်",
-        faceCaptureBtn: "မျက်နှာစကန်ဖတ်မည်",
-        faceSimBtn: "Demo Scan",
-        kycSubmitBtn: "KYC အတည်ပြုမည်",
-        errGmailInvalid: "မှန်ကန်သော Gmail လိပ်စာ ထည့်ပါ။",
-        errPinPasswordFill: "Gmail၊ PIN (၄ လုံးအထက်) နှင့် Password (၆ လုံးအထက်) ထည့်ပါ။",
-        errNrcRequired: "KYC Level 2 / Level 3 အတွက် မှတ်ပုံတင်နံပါတ် ထည့်ပါ။",
-        errAddrRequired: "KYC Level 3 အတွက် နေရပ်လိပ်စာ ထည့်ပါ။",
-        errFaceRequired: "ကျေးဇူးပြု၍ မျက်နှာစကန် (Face Scan) ကို အရင်ဖတ်ပေးပါ။",
-        faceScanning: "မျက်နှာစကန် ဖတ်နေပါသည်...",
-        faceScanDone: "မျက်နှာစကန် အောင်မြင်စွာ ဖတ်ပြီးပါပြီ။",
-        faceCamError: "ကင်မရာ ဖွင့်မရပါ။ Demo Scan ဖြင့် စမ်းသပ်နိုင်ပါသည်။",
+        faceStartCamBtn: "Camera ဖွင့်", faceCaptureBtn: "မျက်နှာစကန်ဖတ်မည်", faceSimBtn: "Demo Scan", kycSubmitBtn: "KYC အတည်ပြုမည်",
+        errGmailInvalid: "မှန်ကန်သော Gmail လိပ်စာ ထည့်ပါ။", errPinPasswordFill: "Gmail၊ PIN (၄ လုံးအထက်) နှင့် Password (၆ လုံးအထက်) ထည့်ပါ။",
+        errNrcRequired: "KYC Level 2 / Level 3 အတွက် မှတ်ပုံတင်နံပါတ် ထည့်ပါ။", errAddrRequired: "KYC Level 3 အတွက် နေရပ်လိပ်စာ ထည့်ပါ။",
+        errFaceRequired: "ကျေးဇူးပြု၍ မျက်နှာစကန် (Face Scan) ကို အရင်ဖတ်ပေးပါ။", faceScanning: "မျက်နှာစကန် ဖတ်နေပါသည်...",
+        faceScanDone: "မျက်နှာစကန် အောင်မြင်စွာ ဖတ်ပြီးပါပြီ။", faceCamError: "ကင်မရာ ဖွင့်မရပါ။ Demo Scan ဖြင့် စမ်းသပ်နိုင်ပါသည်။",
         kycApprovedLv2: "KYC Level 2 အတည်ပြုပြီးပါပြီ။ တစ်ရက် ကန့်သတ်ချက်မှာ 5,000,000 PT (၅၀ သိန်း) ဖြစ်ပါသည်။",
         kycApprovedLv3: "KYC Level 3 အတည်ပြုပြီးပါပြီ။ တစ်ရက် ကန့်သတ်ချက်မှာ 50,000,000 PT (၅၀၀ သိန်း) ဖြစ်ပါသည်။",
         errOverMillionNeedLv2: "၁,၀၀၀,၀၀၀ အထက် လုပ်ဆောင်ရန် KYC Level 2 / 3 နှင့် မျက်နှာစကန် လိုအပ်ပါသည်။",
@@ -1666,320 +1813,212 @@
         errDailyOutLimitLv1: "Level 1 တစ်ရက် အထုတ်ကန့်သတ်ချက် 500,000 PT (၅ သိန်း) ကျော်လွန်နေပါသည်။ KYC အဆင့်မြှင့်ပါ။",
         errDailyOutLimitLv2: "Level 2 တစ်ရက် အထုတ်ကန့်သတ်ချက် 5,000,000 PT (၅၀ သိန်း) ကျော်လွန်နေပါသည်။ Level 3 သို့ မြှင့်ပါ။",
         errDailyOutLimitLv3: "Level 3 တစ်ရက် အထုတ်ကန့်သတ်ချက် 50,000,000 PT (၅၀၀ သိန်း) ကျော်လွန်နေပါသည်။",
-        send: "PTလွှဲ",
-        subSend: "Gmail / PIN",
-        withdraw: "PTထုတ်",
-        subWithdraw: "TxID + PIN",
-        receive: "PTလက်ခံ",
-        subReceive: "QR / Scan",
-        topup: "ဖုန်းဘေဖြည့်",
-        subTopup: "MPT / Atom / U9",
-        p2p: "P2P",
-        shop: "Shop",
-        admin: "Admin / စစ်ဆေးရေး",
-        adminEntryBtn: "Admin / စစ်ဆေး",
-        qrTabMy: "ကျွန်ုပ်QR",
-        qrTabScan: "ဖတ်",
-        qrReceiveTitle: "PT လက်ခံရန် QR Code",
-        qrReceiveSub: "ပေးပို့သူမှ ဤ QR Code ကို Scan ဖတ်၍ Gmail ဖြင့် PT လွှဲနိုင်ပါသည်။",
-        qrCopyGmailBtn: "Gmail Copy",
-        qrSaveImgBtn: "QR သိမ်းမည်",
-        qrCopiedMsg: "Gmail ကူးယူပြီးပါပြီ။",
-        qrScanTitle: "QR ဖတ်ပါ",
-        qrScanSub: "QR ကုဒ်ကို ဘောင်အတွင်း ချိန်ပါ",
-        qrTorchBtn: "မီး",
-        qrGalleryBtn: "ဓာတ်ပုံ",
-        qrRestartCamBtn: "Camera ပြန်ဖွင့်",
-        qrManualGmailPh: "Gmail ထည့်ပါ",
-        qrUseGmailBtn: "PTလွှဲ",
-        qrStartingCam: "ကင်မရာ ဖွင့်နေပါသည်...",
-        qrCamReady: "QR Code ကို ဘောင်အတွင်း ချိန်ထားပါ။",
-        qrCamError: "ကင်မရာ ဖွင့်မရပါ။ ဓာတ်ပုံရွေးပါ သို့မဟုတ် Gmail ထည့်ပါ။",
-        qrDetectedPrefix: "QR ဖတ်ရရှိပါပြီ: ",
-        qrNoCodeInImg: "ဓာတ်ပုံထဲတွင် QR Code ရှာမတွေ့ပါ။",
+        send: "PTလွှဲ", subSend: "Gmail / PIN", withdraw: "PTထုတ်", subWithdraw: "TxID + PIN",
+        receive: "PTလက်ခံ", subReceive: "QR / Scan", topup: "ဖုန်းဘေဖြည့်", subTopup: "MPT / Atom / U9",
+        p2p: "P2P", shop: "Shop", admin: "Admin / စစ်ဆေးရေး", adminEntryBtn: "Admin / စစ်ဆေး",
+        qrTabMy: "ကျွန်ုပ်QR", qrTabScan: "ဖတ်", qrReceiveTitle: "PT လက်ခံရန် QR Code",
+        qrReceiveSub: "ပေးပို့သူမှ ဤ QR Code ကို Scan ဖတ်၍ Gmail ဖြင့် PT လွှဲနိုင်ပါသည်။", qrCopyGmailBtn: "Gmail Copy", qrSaveImgBtn: "QR သိမ်းမည်",
+        qrCopiedMsg: "Gmail ကူးယူပြီးပါပြီ။", qrScanTitle: "QR ဖတ်ပါ", qrScanSub: "QR ကုဒ်ကို ဘောင်အတွင်း ချိန်ပါ",
+        qrTorchBtn: "မီး", qrGalleryBtn: "ဓာတ်ပုံ", qrRestartCamBtn: "Camera ပြန်ဖွင့်", qrManualGmailPh: "Gmail ထည့်ပါ",
+        qrUseGmailBtn: "PTလွှဲ", qrStartingCam: "ကင်မရာ ဖွင့်နေပါသည်...", qrCamReady: "QR Code ကို ဘောင်အတွင်း ချိန်ထားပါ။",
+        qrCamError: "ကင်မရာ ဖွင့်မရပါ။ ဓာတ်ပုံရွေးပါ သို့မဟုတ် Gmail ထည့်ပါ။", qrDetectedPrefix: "QR ဖတ်ရရှိပါပြီ: ", qrNoCodeInImg: "ဓာတ်ပုံထဲတွင် QR Code ရှာမတွေ့ပါ။",
         adminTxTitle: "၁။ လုပ်ငန်းစဉ်နံပါတ် စစ်ဆေးရန်",
         adminAccTitle: "၂။ အကောင့် စစ်ဆေး / KYC တိုက်စစ် / အဝင်၂ အထွက်၂ / Password & PIN Reset",
         adminResetTitle: "၃။ လက်ရှိအကောင့် Reset",
-        txSearchPh: "လုပ်ငန်းစဉ်အမှတ် ထည့်ပါ",
-        txSearchBtn: "စစ်ဆေးမည်",
-        txSearching: "လုပ်ငန်းစဉ် ရှာဖွေနေပါသည်...",
-        txNotFound: "ဤလုပ်ငန်းစဉ်အမှတ်ဖြင့် မှတ်တမ်း မတွေ့ပါ။",
-        txEnterId: "လုပ်ငန်းစဉ်အမှတ် ရိုက်ထည့်ပါ။",
-        txSender: "လွှဲသူ",
-        txRecipient: "လက်ခံသူ",
-        txType: "အမျိုးအစား",
-        txAmount: "လွှဲသည့်ပမာဏ",
-        txTime: "ရက်စွဲနှင့် အချိန်",
-        adTitle: "ကြော်ညာ / Partner စာရင်း",
-        backBtn: "← ပြန်သွားရန်",
-        namePh: "အမည်",
-        targetGmailPh: "လက်ခံသူ Gmail (ဥပမာ user@gmail.com)",
-        topupPhonePh: "ဘေဖြည့်မည့် ဖုန်းနံပါတ်",
-        amountPh: "PT ပမာဏ",
-        notePh: "မှတ်တမ်း",
-        p2pUserPh: "ရောင်းသူ/ဝယ်သူ အမည်",
-        p2pPtsPh: "PT ပမာဏ",
-        p2pRefPh: "မှတ်တမ်း / Pay Reference",
-        p2pMarketTitle: "Demo P2P Market",
-        shopPtsPh: "ပေးချေမည့် PT ပမာဏ",
-        shopNotePh: "ဝယ်ယူသည့်ပစ္စည်း မှတ်တမ်း",
-        shopSubmit: "Shop PT ဖြင့် ငွေရှင်းမည်",
-        pageHistoryPrefix: "မှတ်တမ်း - ",
-        emptyLog: "ဤစာမျက်နှာတွင် မှတ်တမ်း မရှိသေးပါ။",
-        gmailLabel: "Gmail",
-        txIdLabel: "လုပ်ငန်းစဉ်အမှတ်",
-        feeLabel: "ဝန်ဆောင်ခ",
-        totalDeductLabel: "စုစုပေါင်း နုတ်ယူမည်",
-        noteLabel: "မှတ်တမ်း",
-        errAuthFill: "Gmail နှင့် PIN / Password ကို ထည့်ပါ။",
-        errRegFill: "အမည်၊ Gmail၊ PIN နှင့် Password ထည့်ပါ။",
-        errGmailExists: "ဤ Gmail ဖြင့် အကောင့်ဖွင့်ပြီးသား ဖြစ်ပါသည်။ နောက်ထပ် အကောင့်ဖွင့်၍ မရပါ။",
-        errLoginFail: "Gmail သို့မဟုတ် PIN / Password မှားနေပါသည်။",
-        errFill: "လိုအပ်သော အချက်အလက်နှင့် PT ပမာဏကို ထည့်ပါ။",
-        errLowPoint: "PT ပမာဏ မလုံလောက်ပါ။ (ဝန်ဆောင်ခ အပါအဝင် စစ်ဆေးပါ)",
-        errSelfTransfer: "မိမိအကောင့်ကိုယ်တိုင်သို့ PT လွှဲ၍ မရပါ။",
-        errPin6Invalid: "၆ လုံး Password ကို ဂဏန်း ၆ လုံး မှန်ကန်စွာ ထည့်ပါ။",
-        lookupSearching: "လက်ခံသူ အကောင့် ရှာနေပါသည်...",
-        lookupFoundPrefix: "လက်ခံသူ အမည်: ",
-        lookupNotFound: "ဤ Gmail ဖြင့် အကောင့် မရှိသေးပါ • ၆ လုံး Password ခံ၍ လွှဲနိုင်ပါသည်။",
-        lookupSelf: "မိမိ Gmail ဖြစ်နေပါသည်။",
-        sendingLoading: "PT လွှဲနေပါသည်...",
-        sendSuccess: "PT လွှဲခြင်း အောင်မြင်ပါသည်။",
-        voucherSentTitle: "၆ လုံး Password ခံ၍ လွှဲပြီးပါပြီ (Pending Voucher)",
-        voucherPinLabel: "၆ လုံး Password",
-        claimTitle: "လုပ်ငန်းစဉ်နံပါတ် + ၆ လုံး Password ဖြင့် PT ပေါင်းထည့်ရန်",
-        claimSub: "၆ လုံး Password ခံပြီး လွှဲထားသော လုပ်ငန်းစဉ်နံပါတ်နှင့် Password ကို ထည့်ပြီး လက်ကျန်ပေါင်းပါ။",
-        claimTxPh: "လုပ်ငန်းစဉ်နံပါတ် (၁၀ လုံး)",
-        claimPinPh: "၆ လုံး Password",
-        claimBtn: "လုပ်ငန်းစဉ်နံပါတ်နှင့် Password ထည့်ပြီး PT ပေါင်းမည်",
-        claimNeedBoth: "လုပ်ငန်းစဉ်နံပါတ်နှင့် ၆ လုံး Password နှစ်ခုလုံး ထည့်ပါ။",
-        claimNotFound: "လုပ်ငန်းစဉ်နံပါတ် မှားနေပါသည် သို့မဟုတ် မှတ်တမ်း မရှိပါ။",
-        claimWrongPin: "၆ လုံး Password မှားနေပါသည်။",
-        claimAlreadyUsed: "ဤလုပ်ငန်းစဉ်နံပါတ်ဖြင့် PT ထုတ်ယူပြီးသား ဖြစ်ပါသည်။",
-        claimSuccessPrefix: "PT ပေါင်းထည့်ပြီးပါပြီ: +",
-        savedMsg: "မှတ်တမ်း သိမ်းပြီးပါပြီ။",
-        resetMsg: "မူလ 1,000 PT နှင့် မှတ်တမ်းများ ပြန်သတ်မှတ်ပြီးပါပြီ။",
-        adminAccNotFound: "ဤ Gmail ဖြင့် အကောင့် မတွေ့ပါ။",
-        adminSelectAccFirst: "အရင်ဆုံး Gmail ထည့်ပြီး အကောင့်ရှာပါ။",
-        adminStaffRequired: "စစ်ဆေးသူ ဝန်ထမ်းနံပါတ် (Staff ID) အရင်ထည့်ပါ (ဥပမာ STF-001)။",
-        adminFrozenOk: "အကောင့်ကို Freeze (ပိတ်) လိုက်ပါပြီ။",
-        adminUnfrozenOk: "အကောင့်ကို Unfreeze (ပြန်ဖွင့်) လိုက်ပါပြီ။",
-        adminPtsOk: "လက်ကျန် PT ကို ချိန်ညှိပြီးပါပြီ။",
-        adminSecretResetOk: "PIN / Password အသစ် ပြောင်းလဲပြီး ဝန်ထမ်းမှတ်တမ်း သိမ်းဆည်းပြီးပါပြီ။"
+        txSearchPh: "လုပ်ငန်းစဉ်အမှတ် ထည့်ပါ", txSearchBtn: "စစ်ဆေးမည်", txSearching: "လုပ်ငန်းစဉ် ရှာဖွေနေပါသည်...",
+        txNotFound: "ဤလုပ်ငန်းစဉ်အမှတ်ဖြင့် မှတ်တမ်း မတွေ့ပါ။", txEnterId: "လုပ်ငန်းစဉ်အမှတ် ရိုက်ထည့်ပါ။",
+        txSender: "လွှဲသူ", txRecipient: "လက်ခံသူ", txType: "အမျိုးအစား", txAmount: "လွှဲသည့်ပမာဏ", txTime: "ရက်စွဲနှင့် အချိန်",
+        adTitle: "ကြော်ညာ / Partner စာရင်း", backBtn: "← ပြန်သွားရန်", namePh: "အမည်", targetGmailPh: "လက်ခံသူ Gmail (ဥပမာ user@gmail.com)",
+        topupPhonePh: "ဘေဖြည့်မည့် ဖုန်းနံပါတ်", amountPh: "PT ပမာဏ", notePh: "မှတ်တမ်း",
+        p2pUserPh: "ရောင်းသူ/ဝယ်သူ အမည်", p2pPtsPh: "PT ပမာဏ", p2pRefPh: "မှတ်တမ်း / Pay Reference",
+        p2pMarketTitle: "Demo P2P Market", shopPtsPh: "ပေးချေမည့် PT ပမာဏ", shopNotePh: "ဝယ်ယူသည့်ပစ္စည်း မှတ်တမ်း", shopSubmit: "Shop PT ဖြင့် ငွေရှင်းမည်",
+        pageHistoryPrefix: "မှတ်တမ်း - ", emptyLog: "ဤစာမျက်နှာတွင် မှတ်တမ်း မရှိသေးပါ။",
+        gmailLabel: "Gmail", txIdLabel: "လုပ်ငန်းစဉ်အမှတ်", feeLabel: "ဝန်ဆောင်ခ", totalDeductLabel: "စုစုပေါင်း နုတ်ယူမည်", noteLabel: "မှတ်တမ်း",
+        errAuthFill: "Gmail နှင့် PIN / Password ကို ထည့်ပါ။", errRegFill: "အမည်၊ Gmail၊ PIN နှင့် Password ထည့်ပါ။",
+        errGmailExists: "ဤ Gmail ဖြင့် အကောင့်ဖွင့်ပြီးသား ဖြစ်ပါသည်။ နောက်ထပ် အကောင့်ဖွင့်၍ မရပါ။", errLoginFail: "Gmail သို့မဟုတ် PIN / Password မှားနေပါသည်။",
+        errFill: "လိုအပ်သော အချက်အလက်နှင့် PT ပမာဏကို ထည့်ပါ။", errLowPoint: "PT ပမာဏ မလုံလောက်ပါ။ (ဝန်ဆောင်ခ အပါအဝင် စစ်ဆေးပါ)",
+        errSelfTransfer: "မိမိအကောင့်ကိုယ်တိုင်သို့ PT လွှဲ၍ မရပါ။", errPin6Invalid: "၆ လုံး Password ကို ဂဏန်း ၆ လုံး မှန်ကန်စွာ ထည့်ပါ။",
+        lookupSearching: "လက်ခံသူ အကောင့် ရှာနေပါသည်...", lookupFoundPrefix: "လက်ခံသူ အမည်: ",
+        lookupNotFound: "ဤ Gmail ဖြင့် အကောင့် မရှိသေးပါ • ၆ လုံး Password ခံ၍ လွှဲနိုင်ပါသည်။", lookupSelf: "မိမိ Gmail ဖြစ်နေပါသည်။",
+        sendingLoading: "PT လွှဲနေပါသည်...", sendSuccess: "PT လွှဲခြင်း အောင်မြင်ပါသည်။",
+        voucherSentTitle: "၆ လုံး Password ခံ၍ လွှဲပြီးပါပြီ (Pending Voucher)", voucherPinLabel: "၆ လုံး Password",
+        claimTitle: "လုပ်ငန်းစဉ်နံပါတ် + ၆ လုံး Password ဖြင့် PT ပေါင်းထည့်ရန်", claimSub: "၆ လုံး Password ခံပြီး လွှဲထားသော လုပ်ငန်းစဉ်နံပါတ်နှင့် Password ကို ထည့်ပြီး လက်ကျန်ပေါင်းပါ။",
+        claimTxPh: "လုပ်ငန်းစဉ်နံပါတ် (၁၀ လုံး)", claimPinPh: "၆ လုံး Password", claimBtn: "လုပ်ငန်းစဉ်နံပါတ်နှင့် Password ထည့်ပြီး PT ပေါင်းမည်",
+        claimNeedBoth: "လုပ်ငန်းစဉ်နံပါတ်နှင့် ၆ လုံး Password နှစ်ခုလုံး ထည့်ပါ။", claimNotFound: "လုပ်ငန်းစဉ်နံပါတ် မှားနေပါသည် သို့မဟုတ် မှတ်တမ်း မရှိပါ။",
+        claimWrongPin: "၆ လုံး Password မှားနေပါသည်။", claimAlreadyUsed: "ဤလုပ်ငန်းစဉ်နံပါတ်ဖြင့် PT ထုတ်ယူပြီးသား ဖြစ်ပါသည်။",
+        claimSuccessPrefix: "PT ပေါင်းထည့်ပြီးပါပြီ: +", savedMsg: "မှတ်တမ်း သိမ်းပြီးပါပြီ။",
+        resetMsg: "မူလ 1,000 PT နှင့် မှတ်တမ်းများ ပြန်သတ်မှတ်ပြီးပါပြီ။", adminAccNotFound: "ဤ Gmail ဖြင့် အကောင့် မတွေ့ပါ။",
+        adminSelectAccFirst: "အရင်ဆုံး Gmail ထည့်ပြီး အကောင့်ရှာပါ။", adminStaffRequired: "စစ်ဆေးသူ ဝန်ထမ်းနံပါတ် (Staff ID) အရင်ထည့်ပါ (ဥပမာ STF-001)။",
+        adminFrozenOk: "အကောင့်ကို Freeze (ပိတ်) လိုက်ပါပြီ။", adminUnfrozenOk: "အကောင့်ကို Unfreeze (ပြန်ဖွင့်) လိုက်ပါပြီ။",
+        adminPtsOk: "လက်ကျန် PT ကို ချိန်ညှိပြီးပါပြီ။", adminSecretResetOk: "PIN / Password အသစ် ပြောင်းလဲပြီး ဝန်ထမ်းမှတ်တမ်း သိမ်းဆည်းပြီးပါပြီ။"
       },
       en: {
-        tabLogin: "Login", tabRegister: "Register",
-        loginGmailPh: "Gmail (e.g. user@gmail.com)", loginSecretPh: "PIN / Password",
-        loginBtn: "Login", forgotLink: "Forgot Password?",
-        regNamePh: "Full Name", regGmailPh: "Gmail (KYC Level 1)", regPinPh: "PIN (4-6 digits)", regPasswordPh: "Password",
-        regBtn: "Send OTP & Register", regLoading: "Checking...",
-        regSuccess: "Gmail OTP verified. KYC Level 1 account created (1,000 PT added).",
-        otpSentMsg: "6-digit OTP sent to your Gmail. Enter the code to verify your account.",
+        tabLogin: "Login", tabRegister: "Register", loginGmailPh: "Gmail (e.g. user@gmail.com)", loginSecretPh: "PIN / Password",
+        loginBtn: "Login", forgotLink: "Forgot Password?", regNamePh: "Full Name", regGmailPh: "Gmail (KYC Level 1)",
+        regPinPh: "PIN (4-6 digits)", regPasswordPh: "Password", regBtn: "Send OTP & Register", regLoading: "Checking...",
+        regSuccess: "Gmail OTP verified. KYC Level 1 account created (1,000 PT added).", otpSentMsg: "6-digit OTP sent to your Gmail.",
         otpRequiredMsg: "Please enter the 6-digit OTP code.", otpInvalidMsg: "Invalid or expired 6-digit OTP code.",
         otpDemoPrefix: "Demo OTP Code: ", otpConfirmBtn: "Verify OTP & Create Account", otpResendBtn: "Resend",
         pinConfirmTitle: "Final Step • Confirm Your PIN", pinConfirmSub: "Enter your account PIN to confirm and complete the PT transfer.",
         pinConfirmPh: "Enter your account PIN", pinConfirmGoBtn: "Confirm PIN & Send PT", pinConfirmCancelBtn: "Cancel",
-        pinWrongMsg: "Incorrect PIN. Please enter your valid account PIN.", errNetwork: "Weak connection or timeout. Please try again.",
-        logoutBtn: "Logout", pointLabel: "Point Balance", frozenBadge: "Account Frozen",
-        errAccountFrozen: "This account is frozen. Please contact Admin / Call Center.",
+        pinWrongMsg: "Incorrect PIN.", errNetwork: "Weak connection or timeout.", logoutBtn: "Logout", pointLabel: "Point Balance",
+        frozenBadge: "Account Frozen", errAccountFrozen: "This account is frozen.",
         kycLv1Badge: "KYC Level 1 • 500K/day", kycLv2Badge: "KYC Level 2 • 5M/day", kycLv3Badge: "KYC Level 3 • 50M/day",
-        dailyInLabel: "Daily In Today:", dailyOutLabel: "Daily Out Today:",
-        profileTitle: "Profile & Settings", pmChangePw: "Change PIN / Password", pmForgotPw: "Forgot Password?",
-        pmLang: "Language (မြန်မာ / EN / 中文)", pmGroupSupport: "Help & Support", pmCustomerService: "Customer Service Support",
-        pmRulesFees: "Limits & Service Fees", pmKyc: "KYC Tier (Level 1 / Level 2 / Level 3)",
-        changePwTitle: "Change Password", cpwOldPh: "Current PIN / Password", cpwNewPinPh: "New PIN (4-6 digits)",
-        cpwNewPwPh: "New Password (min 6 chars)", cpwBtn: "Update Password", cpwWrongOld: "Current PIN / Password is incorrect.",
-        cpwSuccess: "PIN / Password updated successfully.", forgotPwTitle: "Forgot Password",
-        fpwGmailPh: "Account Gmail (e.g. user@gmail.com)", fpwVerifyPh: "NRC Number or Account Name",
+        dailyInLabel: "Daily In Today:", dailyOutLabel: "Daily Out Today:", profileTitle: "Profile & Settings",
+        pmChangePw: "Change PIN / Password", pmForgotPw: "Forgot Password?", pmLang: "Language (မြန်မာ / EN / 中文)",
+        pmGroupSupport: "Help & Support", pmCustomerService: "Customer Service Support", pmRulesFees: "Limits & Service Fees",
+        pmKyc: "KYC Tier (Level 1 / Level 2 / Level 3)", changePwTitle: "Change Password", cpwOldPh: "Current PIN / Password",
+        cpwNewPinPh: "New PIN (4-6 digits)", cpwNewPwPh: "New Password (min 6 chars)", cpwBtn: "Update Password",
+        cpwWrongOld: "Current PIN / Password is incorrect.", cpwSuccess: "PIN / Password updated successfully.",
+        forgotPwTitle: "Forgot Password", fpwGmailPh: "Account Gmail", fpwVerifyPh: "NRC Number or Account Name",
         fpwNewPinPh: "New PIN (4-6 digits)", fpwNewPwPh: "New Password (min 6 chars)", fpwBtn: "Reset Password",
-        fpwVerifyFail: "Gmail and NRC / Account Name do not match.", fpwSuccess: "Password reset complete. You can now login.",
-        langModalTitle: "Select Language", langModalSub: "မြန်မာ / English / 中文",
-        rulesFeesTitle: "Limits & Service Fees", kycTitle: "KYC Level 1 / 2 / 3 & Face Scan",
-        kycHeading: "KYC Level 1 / 2 / 3 & Face Scan",
-        kycDesc: "Level 1: 500,000 PT/day • Gmail + PIN + Password<br>Level 2: 5,000,000 PT/day • NRC + Face Scan<br>Level 3: 50,000,000 PT/day • NRC + Address + Face Scan",
-        kycNrcPh: "NRC Number (e.g. 12/MAKANA(N)123456)", kycAddrPh: "Residential Address (Required for Level 3)",
-        kycNrcPhotoLabel: "NRC Photo (Optional)", faceScanTitle: "Face Scan",
-        faceScanSub: "Required for transactions above 1,000,000 PT or KYC verification",
-        faceStartCamBtn: "Open Camera", faceCaptureBtn: "Scan Face", faceSimBtn: "Demo Scan", kycSubmitBtn: "Verify KYC",
-        errGmailInvalid: "Please enter a valid Gmail address.", errPinPasswordFill: "Please enter Gmail, PIN (min 4 digits), and Password (min 6 chars).",
-        errNrcRequired: "Please enter an NRC number for KYC Level 2 / 3.", errAddrRequired: "Please enter your residential address for KYC Level 3.",
-        errFaceRequired: "Please complete the Face Scan first.", faceScanning: "Scanning face...", faceScanDone: "Face scan completed.",
-        faceCamError: "Unable to open camera. You can use Demo Scan.",
-        kycApprovedLv2: "KYC Level 2 verified! Daily limit is now 5,000,000 PT.",
-        kycApprovedLv3: "KYC Level 3 verified! Daily limit is now 50,000,000 PT.",
-        errOverMillionNeedLv2: "Transactions above 1,000,000 PT require KYC Level 2 / 3 and Face Scan.",
-        errOverMillionNeedFace: "Transactions above 1,000,000 PT require a Face Scan.",
-        errDailyInLimitLv1: "Level 1 daily In limit (500,000 PT) exceeded. Upgrade KYC.",
-        errDailyInLimitLv2: "Level 2 daily In limit (5,000,000 PT) exceeded. Upgrade to Level 3.",
-        errDailyInLimitLv3: "Level 3 daily In limit (50,000,000 PT) exceeded.",
-        errDailyOutLimitLv1: "Level 1 daily Out limit (500,000 PT) exceeded. Upgrade KYC.",
-        errDailyOutLimitLv2: "Level 2 daily Out limit (5,000,000 PT) exceeded. Upgrade to Level 3.",
-        errDailyOutLimitLv3: "Level 3 daily Out limit (50,000,000 PT) exceeded.",
-        send: "Send PT", subSend: "Gmail / PIN", withdraw: "Withdraw PT", subWithdraw: "TxID + PIN",
-        receive: "Receive PT", subReceive: "QR / Scan", topup: "Mobile Top-up", subTopup: "MPT / Atom / U9",
-        p2p: "P2P", shop: "Shop", admin: "Admin / Support", adminEntryBtn: "Admin / Support",
-        qrTabMy: "My QR", qrTabScan: "Scan", qrReceiveTitle: "Receive PT QR Code",
-        qrReceiveSub: "Scan this QR code to send PT via Gmail to this account.", qrCopyGmailBtn: "Copy Gmail", qrSaveImgBtn: "Save QR",
-        qrCopiedMsg: "Gmail copied.", qrScanTitle: "Scan QR", qrScanSub: "Align QR code inside the frame",
+        fpwVerifyFail: "Gmail and NRC / Account Name do not match.", fpwSuccess: "Password reset complete.",
+        langModalTitle: "Select Language", langModalSub: "မြန်မာ / English / 中文", rulesFeesTitle: "Limits & Service Fees",
+        kycTitle: "KYC Level 1 / 2 / 3 & Face Scan", kycHeading: "KYC Level 1 / 2 / 3 & Face Scan",
+        kycDesc: "Level 1: 500,000 PT/day • Level 2: 5,000,000 PT/day • Level 3: 50,000,000 PT/day",
+        kycNrcPh: "NRC Number", kycAddrPh: "Residential Address", kycNrcPhotoLabel: "NRC Photo (Optional)",
+        faceScanTitle: "Face Scan", faceScanSub: "Required for > 1,000,000 PT or KYC", faceStartCamBtn: "Open Camera",
+        faceCaptureBtn: "Scan Face", faceSimBtn: "Demo Scan", kycSubmitBtn: "Verify KYC",
+        errGmailInvalid: "Please enter a valid Gmail address.", errPinPasswordFill: "Please enter Gmail, PIN, and Password.",
+        errNrcRequired: "Please enter an NRC number.", errAddrRequired: "Please enter residential address.",
+        errFaceRequired: "Please complete Face Scan first.", faceScanning: "Scanning face...", faceScanDone: "Face scan completed.",
+        faceCamError: "Unable to open camera.", kycApprovedLv2: "KYC Level 2 verified!", kycApprovedLv3: "KYC Level 3 verified!",
+        errOverMillionNeedLv2: "> 1,000,000 PT requires KYC Level 2 / 3 and Face Scan.",
+        errOverMillionNeedFace: "> 1,000,000 PT requires Face Scan.",
+        errDailyInLimitLv1: "Level 1 daily In limit (500,000 PT) exceeded.", errDailyInLimitLv2: "Level 2 daily In limit (5,000,000 PT) exceeded.",
+        errDailyInLimitLv3: "Level 3 daily In limit (50,000,000 PT) exceeded.", errDailyOutLimitLv1: "Level 1 daily Out limit (500,000 PT) exceeded.",
+        errDailyOutLimitLv2: "Level 2 daily Out limit (5,000,000 PT) exceeded.", errDailyOutLimitLv3: "Level 3 daily Out limit (50,000,000 PT) exceeded.",
+        send: "Send PT", subSend: "Gmail / PIN", withdraw: "Withdraw PT", subWithdraw: "TxID + PIN", receive: "Receive PT",
+        subReceive: "QR / Scan", topup: "Mobile Top-up", subTopup: "MPT / Atom / U9", p2p: "P2P", shop: "Shop",
+        admin: "Admin / Support", adminEntryBtn: "Admin / Support", qrTabMy: "My QR", qrTabScan: "Scan",
+        qrReceiveTitle: "Receive PT QR Code", qrReceiveSub: "Scan this QR code to send PT via Gmail.", qrCopyGmailBtn: "Copy Gmail",
+        qrSaveImgBtn: "Save QR", qrCopiedMsg: "Gmail copied.", qrScanTitle: "Scan QR", qrScanSub: "Align QR code inside frame",
         qrTorchBtn: "Torch", qrGalleryBtn: "Photo", qrRestartCamBtn: "Restart Camera", qrManualGmailPh: "Enter Gmail",
-        qrUseGmailBtn: "Send PT", qrStartingCam: "Starting camera...", qrCamReady: "Align QR code inside the frame.",
-        qrCamError: "Camera unavailable. Choose a photo or enter Gmail.", qrDetectedPrefix: "QR detected: ", qrNoCodeInImg: "No QR code found in the selected photo.",
-        adminTxTitle: "1. Check Transaction ID",
-        adminAccTitle: "2. Account Lookup / KYC Match / Last 2 In & Out / PIN & PW Reset",
-        adminResetTitle: "3. Reset Current Account",
-        txSearchPh: "Enter Transaction ID", txSearchBtn: "Check", txSearching: "Searching transaction...",
-        txNotFound: "No transaction found with this ID.", txEnterId: "Please enter a Transaction ID.",
+        qrUseGmailBtn: "Send PT", qrStartingCam: "Starting camera...", qrCamReady: "Align QR code.",
+        qrCamError: "Camera unavailable.", qrDetectedPrefix: "QR detected: ", qrNoCodeInImg: "No QR code found.",
+        adminTxTitle: "1. Check Transaction ID", adminAccTitle: "2. Account Lookup / KYC Match / Last 2 In & Out / PIN & PW Reset",
+        adminResetTitle: "3. Reset Current Account", txSearchPh: "Enter Transaction ID", txSearchBtn: "Check",
+        txSearching: "Searching transaction...", txNotFound: "Transaction not found.", txEnterId: "Enter Transaction ID.",
         txSender: "Sender", txRecipient: "Recipient", txType: "Type", txAmount: "Amount", txTime: "Date & Time",
-        adTitle: "Ads / Partners", backBtn: "← Back", namePh: "Name", targetGmailPh: "Recipient Gmail (e.g. user@gmail.com)",
-        topupPhonePh: "Mobile Number for Top-up", amountPh: "PT Amount", notePh: "Note",
-        p2pUserPh: "Counterparty Name", p2pPtsPh: "PT Amount", p2pRefPh: "Note / Pay Reference",
-        p2pMarketTitle: "Demo P2P Market", shopPtsPh: "PT Amount to Pay", shopNotePh: "Purchase Note", shopSubmit: "Pay Shop with PT",
-        pageHistoryPrefix: "History - ", emptyLog: "No history in this page yet.",
-        gmailLabel: "Gmail", txIdLabel: "Transaction ID", feeLabel: "Service Fee", totalDeductLabel: "Total Deduction", noteLabel: "Note",
-        errAuthFill: "Please enter Gmail and PIN / Password.", errRegFill: "Please enter name, Gmail, PIN, and Password.",
-        errGmailExists: "An account with this Gmail already exists.", errLoginFail: "Invalid Gmail or PIN / Password.",
-        errFill: "Please fill required details and PT amount.", errLowPoint: "Insufficient PT balance (including service fee).",
-        errSelfTransfer: "Cannot send PT to your own account.", errPin6Invalid: "Please enter a valid 6-digit Password.",
-        lookupSearching: "Looking up recipient...", lookupFoundPrefix: "Recipient Name: ",
-        lookupNotFound: "Not registered yet • Send with a 6-digit Password.", lookupSelf: "This is your own Gmail.",
-        sendingLoading: "Sending PT...", sendSuccess: "PT transfer succeeded.",
-        voucherSentTitle: "Sent with 6-Digit Password (Pending Voucher)", voucherPinLabel: "6-Digit Password",
-        claimTitle: "Add PT with TxID + 6-Digit Password", claimSub: "Enter the 10-digit Transaction ID and 6-digit Password to credit PT into your balance.",
-        claimTxPh: "Transaction ID (10 digits)", claimPinPh: "6-Digit Password", claimBtn: "Enter TxID & Password to Add PT",
-        claimNeedBoth: "Please enter both Transaction ID and 6-digit Password.", claimNotFound: "Transaction ID not found.",
-        claimWrongPin: "Incorrect 6-digit Password.", claimAlreadyUsed: "This voucher has already been claimed.",
-        claimSuccessPrefix: "PT credited to balance: +", savedMsg: "Record saved.",
-        resetMsg: "Reset to 1,000 PT and cleared history.", adminAccNotFound: "Account not found for this Gmail.",
-        adminSelectAccFirst: "Please search a Gmail first.", adminStaffRequired: "Please enter Staff ID first (e.g. STF-001).",
-        adminFrozenOk: "Account has been frozen.", adminUnfrozenOk: "Account has been unfrozen.",
-        adminPtsOk: "Account PT balance updated.", adminSecretResetOk: "New PIN / Password updated and staff log saved."
+        adTitle: "Ads / Partners", backBtn: "← Back", namePh: "Name", targetGmailPh: "Recipient Gmail",
+        topupPhonePh: "Mobile Number", amountPh: "PT Amount", notePh: "Note", p2pUserPh: "Counterparty Name",
+        p2pPtsPh: "PT Amount", p2pRefPh: "Note / Pay Reference", p2pMarketTitle: "Demo P2P Market",
+        shopPtsPh: "PT Amount to Pay", shopNotePh: "Purchase Note", shopSubmit: "Pay Shop with PT",
+        pageHistoryPrefix: "History - ", emptyLog: "No history yet.", gmailLabel: "Gmail", txIdLabel: "Transaction ID",
+        feeLabel: "Service Fee", totalDeductLabel: "Total Deduction", noteLabel: "Note", errAuthFill: "Enter Gmail and PIN / Password.",
+        errRegFill: "Fill all registration fields.", errGmailExists: "Gmail already registered.", errLoginFail: "Invalid credentials.",
+        errFill: "Fill required fields and amount.", errLowPoint: "Insufficient PT balance.", errSelfTransfer: "Cannot send to yourself.",
+        errPin6Invalid: "Enter a valid 6-digit password.", lookupSearching: "Looking up...", lookupFoundPrefix: "Recipient: ",
+        lookupNotFound: "Not registered • Send with 6-digit password.", lookupSelf: "Your own Gmail.",
+        sendingLoading: "Sending PT...", sendSuccess: "PT transfer succeeded.", voucherSentTitle: "Pending 6-Digit Voucher",
+        voucherPinLabel: "6-Digit Password", claimTitle: "Claim PT with TxID + 6-Digit PIN", claimSub: "Enter TxID and 6-digit password.",
+        claimTxPh: "Transaction ID", claimPinPh: "6-Digit Password", claimBtn: "Claim PT", claimNeedBoth: "Enter TxID and 6-digit password.",
+        claimNotFound: "Transaction not found.", claimWrongPin: "Incorrect 6-digit password.", claimAlreadyUsed: "Already claimed.",
+        claimSuccessPrefix: "PT credited: +", savedMsg: "Record saved.", resetMsg: "Account reset.",
+        adminAccNotFound: "Account not found.", adminSelectAccFirst: "Search account first.", adminStaffRequired: "Enter Staff ID first.",
+        adminFrozenOk: "Account frozen.", adminUnfrozenOk: "Account unfrozen.", adminPtsOk: "PT updated.",
+        adminSecretResetOk: "PIN / Password reset & logged."
       },
       zh: {
-        tabLogin: "登录", tabRegister: "注册账号",
-        loginGmailPh: "Gmail (例如 user@gmail.com)", loginSecretPh: "PIN / 密码",
-        loginBtn: "登录", forgotLink: "忘记密码？",
-        regNamePh: "姓名", regGmailPh: "Gmail (KYC Level 1)", regPinPh: "PIN (4-6位数字)", regPasswordPh: "密码 (至少6位)",
-        regBtn: "发送验证码并注册", regLoading: "正在验证...",
-        regSuccess: "Gmail 验证码已通过，KYC Level 1 账号创建成功（已赠送 1,000 PT）。",
-        otpSentMsg: "已向您的 Gmail 发送6位验证码，请输入验证码完成注册。",
-        otpRequiredMsg: "请输入6位验证码。", otpInvalidMsg: "验证码错误或已过期。",
-        otpDemoPrefix: "测试验证码: ", otpConfirmBtn: "验证并创建账号", otpResendBtn: "重新发送",
-        pinConfirmTitle: "最后一步 • 确认您的 PIN 码", pinConfirmSub: "核对信息无误后，输入您的账号 PIN 码以确认转账 PT。",
-        pinConfirmPh: "输入您的账号 PIN 码", pinConfirmGoBtn: "验证 PIN 并转账", pinConfirmCancelBtn: "取消",
-        pinWrongMsg: "PIN 码错误，请输入正确的账号 PIN 码。", errNetwork: "网络连接不佳或超时，请重试。",
-        logoutBtn: "退出", pointLabel: "积分余额", frozenBadge: "账号已冻结",
-        errAccountFrozen: "此账号已被冻结，请联系管理员或客服。",
-        kycLv1Badge: "KYC Level 1 • 50万/日", kycLv2Badge: "KYC Level 2 • 500万/日", kycLv3Badge: "KYC Level 3 • 5000万/日",
-        dailyInLabel: "今日转入 (Daily In):", dailyOutLabel: "今日转出 (Daily Out):",
-        profileTitle: "个人资料与设置", pmChangePw: "修改密码 / PIN", pmForgotPw: "忘记密码？",
-        pmLang: "语言设置 (မြန်မာ / EN / 中文)", pmGroupSupport: "帮助与支持", pmCustomerService: "客服支持 (Customer Service)",
-        pmRulesFees: "限额与手续费说明", pmKyc: "KYC 等级 (Level 1 / 2 / 3)",
-        changePwTitle: "修改密码 / PIN", cpwOldPh: "当前 PIN / 密码", cpwNewPinPh: "新 PIN (4-6位数字)",
-        cpwNewPwPh: "新密码 (至少6位)", cpwBtn: "确认修改", cpwWrongOld: "当前 PIN / 密码错误。",
-        cpwSuccess: "PIN / 密码修改成功。", forgotPwTitle: "找回/重置密码",
-        fpwGmailPh: "账号 Gmail (例如 user@gmail.com)", fpwVerifyPh: "身份证号或账号姓名",
-        fpwNewPinPh: "新 PIN (4-6位数字)", fpwNewPwPh: "新密码 (至少6位)", fpwBtn: "重置密码",
-        fpwVerifyFail: "Gmail 与身份证号/姓名不匹配。", fpwSuccess: "密码已重置，请重新登录。",
-        langModalTitle: "选择语言", langModalSub: "မြန်မာ / English / 中文",
-        rulesFeesTitle: "限额与手续费说明", kycTitle: "KYC Level 1 / 2 / 3 与人脸扫描",
-        kycHeading: "KYC Level 1 / 2 / 3 与人脸扫描",
-        kycDesc: "Level 1: 500,000 PT/日 • Gmail + PIN + 密码<br>Level 2: 5,000,000 PT/日 • 证件 + 人脸扫描<br>Level 3: 50,000,000 PT/日 • 证件 + 地址 + 人脸扫描",
-        kycNrcPh: "证件号码 (例如 12/MAKANA(N)123456)", kycAddrPh: "居住地址 (Level 3 必填)",
-        kycNrcPhotoLabel: "证件照片 (可选)", faceScanTitle: "人脸扫描 (Face Scan)",
-        faceScanSub: "超过 1,000,000 PT 或 KYC 认证需要进行人脸扫描",
-        faceStartCamBtn: "打开相机", faceCaptureBtn: "扫描人脸", faceSimBtn: "模拟扫描", kycSubmitBtn: "提交 KYC 认证",
-        errGmailInvalid: "请输入有效的 Gmail 地址。", errPinPasswordFill: "请输入 Gmail、PIN（至少4位）和密码（至少6位）。",
-        errNrcRequired: "KYC Level 2 / 3 需要填写证件号码。", errAddrRequired: "KYC Level 3 需要填写居住地址。",
-        errFaceRequired: "请先完成人脸扫描。", faceScanning: "正在扫描人脸...", faceScanDone: "人脸扫描已完成。",
-        faceCamError: "无法打开相机，可使用模拟扫描。",
-        kycApprovedLv2: "KYC Level 2 认证成功！每日限额为 5,000,000 PT。",
-        kycApprovedLv3: "KYC Level 3 认证成功！每日限额为 50,000,000 PT。",
-        errOverMillionNeedLv2: "超过 1,000,000 PT 需完成 KYC Level 2 / 3 及人脸扫描。",
-        errOverMillionNeedFace: "超过 1,000,000 PT 需要进行人脸扫描。",
-        errDailyInLimitLv1: "已超出 Level 1 每日转入限额 500,000 PT，请升级 KYC。",
-        errDailyInLimitLv2: "已超出 Level 2 每日转入限额 5,000,000 PT，请升级至 Level 3。",
-        errDailyInLimitLv3: "已超出 Level 3 每日转入限额 50,000,000 PT。",
-        errDailyOutLimitLv1: "已超出 Level 1 每日转出限额 500,000 PT，请升级 KYC。",
-        errDailyOutLimitLv2: "已超出 Level 2 每日转出限额 5,000,000 PT，请升级至 Level 3。",
-        errDailyOutLimitLv3: "已超出 Level 3 每日转出限额 50,000,000 PT。",
-        send: "转账 PT", subSend: "Gmail / PIN", withdraw: "提取 PT", subWithdraw: "TxID + PIN",
-        receive: "收款 PT", subReceive: "QR / Scan", topup: "手机充值", subTopup: "MPT / Atom / U9",
-        p2p: "P2P", shop: "商城", admin: "管理 / 核查", adminEntryBtn: "管理 / 核查",
-        qrTabMy: "我的二维码", qrTabScan: "扫一扫", qrReceiveTitle: "收款二维码",
-        qrReceiveSub: "扫描此二维码可通过 Gmail 向此账号转账 PT。", qrCopyGmailBtn: "复制 Gmail", qrSaveImgBtn: "保存二维码",
-        qrCopiedMsg: "已复制 Gmail。", qrScanTitle: "扫描二维码", qrScanSub: "请将二维码放入框内",
+        tabLogin: "登录", tabRegister: "注册账号", loginGmailPh: "Gmail", loginSecretPh: "PIN / 密码",
+        loginBtn: "登录", forgotLink: "忘记密码？", regNamePh: "姓名", regGmailPh: "Gmail",
+        regPinPh: "PIN", regPasswordPh: "密码", regBtn: "发送验证码并注册", regLoading: "正在验证...",
+        regSuccess: "注册成功（已赠送 1,000 PT）。", otpSentMsg: "已发送6位验证码。", otpRequiredMsg: "请输入6位验证码。",
+        otpInvalidMsg: "验证码错误。", otpDemoPrefix: "测试验证码: ", otpConfirmBtn: "验证并创建账号", otpResendBtn: "重发",
+        pinConfirmTitle: "确认 PIN 码", pinConfirmSub: "输入 PIN 码确认转账。", pinConfirmPh: "输入 PIN 码",
+        pinConfirmGoBtn: "确认并转账", pinConfirmCancelBtn: "取消", pinWrongMsg: "PIN 码错误。", errNetwork: "网络错误。",
+        logoutBtn: "退出", pointLabel: "积分余额", frozenBadge: "账号已冻结", errAccountFrozen: "账号已冻结。",
+        kycLv1Badge: "KYC Level 1", kycLv2Badge: "KYC Level 2", kycLv3Badge: "KYC Level 3",
+        dailyInLabel: "今日转入:", dailyOutLabel: "今日转出:", profileTitle: "个人资料与设置",
+        pmChangePw: "修改 PIN / 密码", pmForgotPw: "忘记密码？", pmLang: "语言设置", pmGroupSupport: "帮助与支持",
+        pmCustomerService: "客服支持", pmRulesFees: "限额与手续费", pmKyc: "KYC 等级", changePwTitle: "修改密码",
+        cpwOldPh: "当前 PIN / 密码", cpwNewPinPh: "新 PIN", cpwNewPwPh: "新密码", cpwBtn: "确认修改",
+        cpwWrongOld: "当前密码错误。", cpwSuccess: "修改成功。", forgotPwTitle: "找回密码", fpwGmailPh: "账号 Gmail",
+        fpwVerifyPh: "证件号或姓名", fpwNewPinPh: "新 PIN", fpwNewPwPh: "新密码", fpwBtn: "重置密码",
+        fpwVerifyFail: "信息不匹配。", fpwSuccess: "重置成功。", langModalTitle: "选择语言", langModalSub: "မြန်မာ / English / 中文",
+        rulesFeesTitle: "限额与手续费", kycTitle: "KYC 与人脸扫描", kycHeading: "KYC 与人脸扫描",
+        kycDesc: "Level 1: 500K/日 • Level 2: 5M/日 • Level 3: 50M/日", kycNrcPh: "证件号", kycAddrPh: "居住地址",
+        kycNrcPhotoLabel: "证件照片", faceScanTitle: "人脸扫描", faceScanSub: "超过 1,000,000 PT 需人脸扫描",
+        faceStartCamBtn: "打开相机", faceCaptureBtn: "扫描人脸", faceSimBtn: "模拟扫描", kycSubmitBtn: "提交认证",
+        errGmailInvalid: "请输入有效的 Gmail。", errPinPasswordFill: "请填写完整信息。", errNrcRequired: "请填写证件号。",
+        errAddrRequired: "请填写地址。", errFaceRequired: "请先完成人脸扫描。", faceScanning: "扫描中...",
+        faceScanDone: "扫描完成。", faceCamError: "无法打开相机。", kycApprovedLv2: "Level 2 已通过。",
+        kycApprovedLv3: "Level 3 已通过。", errOverMillionNeedLv2: "超过 1,000,000 PT 需 Level 2/3 及人脸扫描。",
+        errOverMillionNeedFace: "超过 1,000,000 PT 需人脸扫描。", errDailyInLimitLv1: "超出 Level 1 转入限额。",
+        errDailyInLimitLv2: "超出 Level 2 转入限额。", errDailyInLimitLv3: "超出 Level 3 转入限额。",
+        errDailyOutLimitLv1: "超出 Level 1 转出限额。", errDailyOutLimitLv2: "超出 Level 2 转出限额。",
+        errDailyOutLimitLv3: "超出 Level 3 转出限额。", send: "转账 PT", subSend: "Gmail / PIN", withdraw: "提取 PT",
+        subWithdraw: "TxID + PIN", receive: "收款 PT", subReceive: "QR / Scan", topup: "手机充值", subTopup: "MPT / Atom / U9",
+        p2p: "P2P", shop: "商城", admin: "管理 / 核查", adminEntryBtn: "管理 / 核查", qrTabMy: "我的二维码",
+        qrTabScan: "扫一扫", qrReceiveTitle: "收款二维码", qrReceiveSub: "扫码转账 PT。", qrCopyGmailBtn: "复制 Gmail",
+        qrSaveImgBtn: "保存二维码", qrCopiedMsg: "已复制。", qrScanTitle: "扫描二维码", qrScanSub: "对准二维码",
         qrTorchBtn: "手电筒", qrGalleryBtn: "相册", qrRestartCamBtn: "重启相机", qrManualGmailPh: "输入 Gmail",
-        qrUseGmailBtn: "转账 PT", qrStartingCam: "正在启动相机...", qrCamReady: "请将二维码对准扫描框。",
-        qrCamError: "无法使用相机，请选择图片或输入 Gmail。", qrDetectedPrefix: "已识别二维码: ", qrNoCodeInImg: "图片中未检测到二维码。",
-        adminTxTitle: "1. 查询交易单号",
-        adminAccTitle: "2. 账号查询 / KYC 核对 / 近2进2出 / 重置 PIN & 密码",
-        adminResetTitle: "3. 重置当前账号",
-        txSearchPh: "输入交易单号", txSearchBtn: "查询", txSearching: "正在查询...",
-        txNotFound: "未找到该交易单号记录。", txEnterId: "请输入交易单号。",
-        txSender: "转出方", txRecipient: "接收方", txType: "类型", txAmount: "金额", txTime: "日期与时间",
-        adTitle: "广告 / 合作伙伴", backBtn: "← 返回", namePh: "姓名", targetGmailPh: "接收方 Gmail (例如 user@gmail.com)",
-        topupPhonePh: "充值手机号", amountPh: "PT 数量", notePh: "备注",
-        p2pUserPh: "交易对手姓名", p2pPtsPh: "PT 数量", p2pRefPh: "备注 / 支付单号",
-        p2pMarketTitle: "演示 P2P 市场", shopPtsPh: "支付 PT 数量", shopNotePh: "商品备注", shopSubmit: "使用 PT 支付",
-        pageHistoryPrefix: "记录 - ", emptyLog: "该页面暂无记录。",
-        gmailLabel: "Gmail", txIdLabel: "交易单号", feeLabel: "手续费", totalDeductLabel: "合计扣除", noteLabel: "备注",
-        errAuthFill: "请输入 Gmail 和 PIN / 密码。", errRegFill: "请填写姓名、Gmail、PIN 和密码。",
-        errGmailExists: "该 Gmail 已注册。", errLoginFail: "Gmail 或 PIN / 密码错误。",
-        errFill: "请填写完整信息和 PT 数量。", errLowPoint: "PT 余额不足（含手续费）。",
-        errSelfTransfer: "不能向自己的账号转账。", errPin6Invalid: "请输入有效的6位数字密码。",
-        lookupSearching: "正在查找接收方...", lookupFoundPrefix: "接收方姓名: ",
-        lookupNotFound: "尚未注册 • 可设置6位密码转账。", lookupSelf: "这是您自己的 Gmail。",
-        sendingLoading: "正在转账...", sendSuccess: "PT 转账成功。",
-        voucherSentTitle: "已设置6位密码转账（待领取）", voucherPinLabel: "6位密码",
-        claimTitle: "使用交易单号 + 6位密码领取 PT", claimSub: "输入10位交易单号和6位密码，将 PT 入账到您的余额。",
-        claimTxPh: "交易单号 (10位)", claimPinPh: "6位密码", claimBtn: "输入单号与密码领取 PT",
-        claimNeedBoth: "请同时输入交易单号和6位密码。", claimNotFound: "未找到该交易单号。",
-        claimWrongPin: "6位密码错误。", claimAlreadyUsed: "该单号已被领取。",
-        claimSuccessPrefix: "PT 已入账: +", savedMsg: "记录已保存。",
-        resetMsg: "已重置为 1,000 PT 并清空记录。", adminAccNotFound: "未找到该 Gmail 对应的账号。",
-        adminSelectAccFirst: "请先输入 Gmail 查找账号。", adminStaffRequired: "请先填写员工编号（如 STF-001）。",
-        adminFrozenOk: "账号已冻结。", adminUnfrozenOk: "账号已解冻。",
-        adminPtsOk: "账号 PT 余额已更新。", adminSecretResetOk: "新 PIN / 密码已更新并记录员工操作。"
+        qrUseGmailBtn: "转账 PT", qrStartingCam: "启动相机...", qrCamReady: "请对准二维码。",
+        qrCamError: "相机不可用。", qrDetectedPrefix: "已识别: ", qrNoCodeInImg: "未检测到二维码。",
+        adminTxTitle: "1. 查询交易单号", adminAccTitle: "2. 账号查询 / KYC 核对 / 近2进2出 / 重置密码",
+        adminResetTitle: "3. 重置当前账号", txSearchPh: "输入交易单号", txSearchBtn: "查询",
+        txSearching: "查询中...", txNotFound: "未找到记录。", txEnterId: "请输入单号。",
+        txSender: "转出方", txRecipient: "接收方", txType: "类型", txAmount: "金额", txTime: "时间",
+        adTitle: "广告 / 合作伙伴", backBtn: "← 返回", namePh: "姓名", targetGmailPh: "接收方 Gmail",
+        topupPhonePh: "手机号", amountPh: "PT 数量", notePh: "备注", p2pUserPh: "对手姓名",
+        p2pPtsPh: "PT 数量", p2pRefPh: "备注", p2pMarketTitle: "P2P 市场", shopPtsPh: "支付 PT",
+        shopNotePh: "备注", shopSubmit: "支付", pageHistoryPrefix: "记录 - ", emptyLog: "暂无记录。",
+        gmailLabel: "Gmail", txIdLabel: "交易单号", feeLabel: "手续费", totalDeductLabel: "合计扣除",
+        noteLabel: "备注", errAuthFill: "请填写 Gmail 和密码。", errRegFill: "请填写完整。",
+        errGmailExists: "该 Gmail 已注册。", errLoginFail: "登录失败。", errFill: "请填写完整信息。",
+        errLowPoint: "余额不足。", errSelfTransfer: "不能向自己转账。", errPin6Invalid: "请输入6位数字。",
+        lookupSearching: "查找中...", lookupFoundPrefix: "接收方: ", lookupNotFound: "未注册 • 可设6位密码。",
+        lookupSelf: "这是您自己的 Gmail。", sendingLoading: "正在转账...", sendSuccess: "转账成功。",
+        voucherSentTitle: "待领取凭证", voucherPinLabel: "6位密码", claimTitle: "领取 PT",
+        claimSub: "输入单号和6位密码。", claimTxPh: "交易单号", claimPinPh: "6位密码", claimBtn: "领取",
+        claimNeedBoth: "请填写完整。", claimNotFound: "未找到单号。", claimWrongPin: "密码错误。",
+        claimAlreadyUsed: "已领取。", claimSuccessPrefix: "已入账: +", savedMsg: "已保存。",
+        resetMsg: "已重置。", adminAccNotFound: "未找到账号。", adminSelectAccFirst: "请先查找账号。",
+        adminStaffRequired: "请先填写员工编号。", adminFrozenOk: "已冻结。", adminUnfrozenOk: "已解冻。",
+        adminPtsOk: "已更新。", adminSecretResetOk: "已重置并记录。"
       }
     };
 
     function getStaffId() {
-      const inp = document.getElementById("admin-staff-id");
-      if (inp && inp.value.trim()) return inp.value.trim().toUpperCase();
+      const inpAdmin = document.getElementById("admin-staff-id");
+      const inpCs = document.getElementById("cs-staff-id-input");
+      if (inpCs && inpCs.value.trim()) return inpCs.value.trim().toUpperCase();
+      if (inpAdmin && inpAdmin.value.trim()) return inpAdmin.value.trim().toUpperCase();
       return (localStorage.getItem(STAFF_ID_KEY) || "").trim().toUpperCase();
+    }
+
+    function saveStaffIdValue(val) {
+      const clean = String(val || "").trim().toUpperCase();
+      localStorage.setItem(STAFF_ID_KEY, clean);
+      const inpAdmin = document.getElementById("admin-staff-id");
+      const inpCs = document.getElementById("cs-staff-id-input");
+      if (inpAdmin && inpAdmin.value.trim().toUpperCase() !== clean) inpAdmin.value = clean;
+      if (inpCs && inpCs.value.trim().toUpperCase() !== clean) inpCs.value = clean;
     }
 
     function saveAdminStaffId() {
       const inp = document.getElementById("admin-staff-id");
-      if (inp) {
-        localStorage.setItem(STAFF_ID_KEY, inp.value.trim().toUpperCase());
-      }
+      if (inp) saveStaffIdValue(inp.value);
+    }
+
+    function syncStaffIdFromCs(val) {
+      saveStaffIdValue(val);
     }
 
     function loadStaffLogs() {
       try {
         const raw = localStorage.getItem(STAFF_LOG_KEY);
         return raw ? JSON.parse(raw) : [];
-      } catch (e) {
-        return [];
-      }
+      } catch (e) { return []; }
     }
 
     async function appendStaffAuditLog(actionSummary, targetGmailStr) {
       const staffId = getStaffId() || "STAFF-UNSPECIFIED";
-      const entry = {
-        staffId: staffId,
-        targetGmail: targetGmailStr || "-",
-        action: actionSummary,
-        time: nowTime()
-      };
+      const entry = { staffId, targetGmail: targetGmailStr || "-", action: actionSummary, time: nowTime() };
       const list = loadStaffLogs();
       list.unshift(entry);
-      const trimmed = list.slice(0, 30);
-      localStorage.setItem(STAFF_LOG_KEY, JSON.stringify(trimmed));
-      try {
-        await fbPut(`staff_audit_logs/${Date.now()}`, entry);
-      } catch (e) {}
+      localStorage.setItem(STAFF_LOG_KEY, JSON.stringify(list.slice(0, 30)));
+      try { await fbPut(`staff_audit_logs/${Date.now()}`, entry); } catch (e) {}
       renderStaffLogs();
     }
 
@@ -2000,74 +2039,322 @@
       `).join("");
     }
 
-    function loadCsTickets() {
+    // --- Customer Service Chat, Image & Video Functions ---
+    function loadLocalCsTickets() {
       try {
         const raw = localStorage.getItem(CS_TICKET_KEY);
         return raw ? JSON.parse(raw) : [];
-      } catch (e) {
-        return [];
-      }
+      } catch (e) { return []; }
     }
 
-    function renderCsTickets() {
-      const box = document.getElementById("cs-ticket-list");
-      if (!box) return;
-      const list = loadCsTickets();
-      if (list.length === 0) {
-        box.innerHTML = "";
+    function saveLocalCsTickets(list) {
+      try {
+        localStorage.setItem(CS_TICKET_KEY, JSON.stringify(list.slice(0, 50)));
+      } catch (e) {}
+    }
+
+    function handleCsFileSelected(event, scope, mediaType) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = "";
+      if (!file) return;
+
+      const isVideo = mediaType === "video" || String(file.type || "").startsWith("video/");
+      const maxBytes = isVideo ? 3500000 : 2500000;
+      if (file.size > maxBytes) {
+        showPageMsg(isVideo ? "Video ဖိုင်အရွယ်အစား 3.5MB ထက် မကျော်ပါစေနှင့်။" : "ဓာတ်ပုံဖိုင်အရွယ်အစား 2.5MB ထက် မကျော်ပါစေနှင့်။", "#dc2626");
         return;
       }
-      box.innerHTML = `<div style="font-size:12.5px; font-weight:800; color:#1e293b; margin-bottom:6px;">တင်ပြထားသော Support မှတ်တမ်းများ</div>` +
-        list.slice(0, 6).map(tItem => `
-          <div class="info-rule-card" style="margin-top:6px;">
-            <div><b>Ticket:</b> ${tItem.ticketId} • <span style="color:#059669; font-weight:800;">${tItem.status}</span></div>
-            ${tItem.txId ? `<div><b>TxID:</b> ${tItem.txId}</div>` : ""}
-            <div>${tItem.message}</div>
-            <div style="font-size:11px; color:#64748b; margin-top:3px;">${tItem.time}</div>
-          </div>
-        `).join("");
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const payload = {
+          type: isVideo ? "video" : "image",
+          name: file.name || (isVideo ? "video.mp4" : "photo.jpg"),
+          dataUrl: e.target.result
+        };
+
+        if (scope === "new") {
+          csNewAttachment = payload;
+          const prevBox = document.getElementById("cs-new-attach-preview");
+          const clearBtn = document.getElementById("cs-new-clear-attach-btn");
+          prevBox.style.display = "block";
+          clearBtn.style.display = "inline-flex";
+          prevBox.innerHTML = isVideo
+            ? `<div style="font-size:11.5px; font-weight:800; color:#1e3a8a;">🎬 Video: ${payload.name}</div><video src="${payload.dataUrl}" controls playsinline></video>`
+            : `<div style="font-size:11.5px; font-weight:800; color:#1e3a8a;">🖼 Photo: ${payload.name}</div><img src="${payload.dataUrl}" alt="Attachment">`;
+        } else if (scope === "reply" && csActiveReplyTicketId) {
+          csReplyAttachment = payload;
+          renderCsTicketsList();
+        }
+      };
+      reader.readAsDataURL(file);
     }
 
-    function openCustomerServiceModal() {
+    function clearCsAttachment(scope) {
+      if (scope === "new") {
+        csNewAttachment = null;
+        const prevBox = document.getElementById("cs-new-attach-preview");
+        const clearBtn = document.getElementById("cs-new-clear-attach-btn");
+        if (prevBox) { prevBox.style.display = "none"; prevBox.innerHTML = ""; }
+        if (clearBtn) clearBtn.style.display = "none";
+      } else {
+        csReplyAttachment = null;
+        renderCsTicketsList();
+      }
+    }
+
+    async function loadAllCsTickets() {
+      const localList = loadLocalCsTickets();
+      const mapById = {};
+      localList.forEach(tItem => { if (tItem && tItem.ticketId) mapById[tItem.ticketId] = tItem; });
+
+      try {
+        const cloudObj = await fbGet("cs_tickets");
+        if (cloudObj && typeof cloudObj === "object") {
+          Object.values(cloudObj).forEach(item => {
+            if (item && item.ticketId) {
+              const existing = mapById[item.ticketId];
+              const existingMsgs = existing && Array.isArray(existing.messages) ? existing.messages : [];
+              const cloudMsgs = Array.isArray(item.messages) ? item.messages : [];
+              const mergedMsgs = cloudMsgs.length >= existingMsgs.length ? cloudMsgs : existingMsgs;
+              mapById[item.ticketId] = { ...existing, ...item, messages: mergedMsgs };
+            }
+          });
+        }
+      } catch (e) {}
+
+      csTicketsCache = Object.values(mapById).sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+      saveLocalCsTickets(csTicketsCache);
+      renderCsTicketsList();
+    }
+
+    function openCustomerServiceModal(mode) {
       stopQrCamera();
       stopFaceCamera();
+      csViewMode = mode === "staff" ? "staff" : "customer";
       activePage = "customer_service";
       hideAllSubpagePanels();
-      document.getElementById("subpage-title").innerText = "🎧 Customer Service Support";
+
+      const user = getCurrentUser();
+      const staffId = getStaffId();
+
+      document.getElementById("subpage-title").innerText = csViewMode === "staff"
+        ? "🎧 Staff Customer Service Inbox"
+        : "🎧 Customer Service Support";
+
+      const idEl = document.getElementById("cs-active-identity");
+      const staffBar = document.getElementById("cs-staff-id-bar");
+      const newTicketBox = document.getElementById("cs-new-ticket-box");
+
+      if (csViewMode === "staff") {
+        staffBar.style.display = "block";
+        newTicketBox.style.display = "none";
+        document.getElementById("cs-staff-id-input").value = staffId;
+        idEl.innerHTML = `စစ်ဆေးသူ ဝန်ထမ်း: <span style="color:#059669;">${staffId || "ဝန်ထမ်းနံပါတ် မထည့်ရသေးပါ"}</span> • Customer များ၏ Gmail၊ စာ၊ ပုံ နှင့် Video များကို ပြန်ဖြေနိုင်ပါသည်။`;
+      } else {
+        staffBar.style.display = "none";
+        newTicketBox.style.display = "block";
+        const custGmail = user ? normalizeGmail(user.gmail) : "guest@gmail.com";
+        idEl.innerHTML = `သင့် Customer Gmail: <span style="color:#1d4ed8;">${custGmail}</span>`;
+      }
+
       document.getElementById("cs-tx-input").value = "";
       document.getElementById("cs-msg-input").value = "";
-      renderCsTickets();
+      clearCsAttachment("new");
+      csReplyAttachment = null;
+
       document.getElementById("page-customer-service").style.display = "block";
       document.getElementById("subpage-overlay").style.display = "block";
+      loadAllCsTickets();
     }
 
     async function submitCustomerServiceTicket() {
       const txId = document.getElementById("cs-tx-input").value.trim();
       const msg = document.getElementById("cs-msg-input").value.trim();
-      if (!msg) {
-        showPageMsg("အကူအညီလိုအပ်သည့် အကြောင်းအရာ ရေးပါ။", "#dc2626");
+
+      if (!msg && !csNewAttachment) {
+        showPageMsg("စာရေးပါ သို့မဟုတ် ပုံ / Video ဖိုင် ရွေးချယ်ပါ။", "#dc2626");
         return;
       }
+
       const user = getCurrentUser();
+      const custGmail = user ? normalizeGmail(user.gmail) : "guest@gmail.com";
+      const custName = user && user.name ? user.name : custGmail;
+      const nowStamp = nowTime();
       const ticketId = "CS" + String(Math.floor(100000 + Math.random() * 900000));
-      const ticket = {
-        ticketId: ticketId,
-        gmail: user ? normalizeGmail(user.gmail) : "guest",
-        txId: txId,
-        message: msg,
-        status: "Open",
-        time: nowTime()
+
+      const firstMessage = {
+        senderRole: "customer",
+        senderLabel: `${custName} (${custGmail})`,
+        gmail: custGmail,
+        text: msg,
+        attachment: csNewAttachment ? { ...csNewAttachment } : null,
+        time: nowStamp
       };
-      const list = loadCsTickets();
-      list.unshift(ticket);
-      localStorage.setItem(CS_TICKET_KEY, JSON.stringify(list.slice(0, 25)));
-      try {
-        await fbPut(`cs_tickets/${ticketId}`, ticket);
-      } catch (e) {}
+
+      const ticket = {
+        ticketId,
+        customerGmail: custGmail,
+        customerName: custName,
+        txId,
+        status: "Open",
+        createdAt: Date.now(),
+        time: nowStamp,
+        messages: [firstMessage]
+      };
+
+      csTicketsCache.unshift(ticket);
+      saveLocalCsTickets(csTicketsCache);
+      try { await fbPut(`cs_tickets/${ticketId}`, ticket); } catch (e) {}
+
       document.getElementById("cs-tx-input").value = "";
       document.getElementById("cs-msg-input").value = "";
-      renderCsTickets();
-      showPageMsg(`Customer Service Ticket (${ticketId}) တင်ပြပြီးပါပြီ။`, "#059669");
+      clearCsAttachment("new");
+      renderCsTicketsList();
+      showPageMsg(`Customer Service Ticket (${ticketId}) ပို့ပြီးပါပြီ။`, "#059669");
+    }
+
+    function openReplyComposer(ticketId) {
+      if (csActiveReplyTicketId !== ticketId) {
+        csActiveReplyTicketId = ticketId;
+        csReplyAttachment = null;
+      }
+      renderCsTicketsList();
+    }
+
+    async function sendThreadMessage(ticketId, senderRole) {
+      const t = textDict[lang];
+      const textInp = document.getElementById(`cs-reply-text-${ticketId}`);
+      const textVal = textInp ? textInp.value.trim() : "";
+
+      if (!textVal && !csReplyAttachment) {
+        showPageMsg("ပို့မည့်စာ ရေးပါ သို့မဟုတ် ပုံ / Video ရွေးပါ။", "#dc2626");
+        return;
+      }
+
+      if (senderRole === "staff" && !getStaffId()) {
+        showPageMsg(t.adminStaffRequired, "#dc2626");
+        return;
+      }
+
+      const idx = csTicketsCache.findIndex(item => item.ticketId === ticketId);
+      if (idx === -1) return;
+
+      const user = getCurrentUser();
+      const staffId = getStaffId();
+      const senderLabel = senderRole === "staff"
+        ? `Staff (${staffId})`
+        : `${user && user.name ? user.name : "Customer"} (${user ? normalizeGmail(user.gmail) : csTicketsCache[idx].customerGmail})`;
+
+      const newMsg = {
+        senderRole,
+        senderLabel,
+        staffId: senderRole === "staff" ? staffId : "",
+        gmail: senderRole === "customer" && user ? normalizeGmail(user.gmail) : csTicketsCache[idx].customerGmail,
+        text: textVal,
+        attachment: csReplyAttachment ? { ...csReplyAttachment } : null,
+        time: nowTime()
+      };
+
+      const existingMsgs = Array.isArray(csTicketsCache[idx].messages) ? csTicketsCache[idx].messages : [];
+      csTicketsCache[idx].messages = [...existingMsgs, newMsg];
+      csTicketsCache[idx].status = senderRole === "staff" ? "Replied by Staff" : "Open";
+
+      saveLocalCsTickets(csTicketsCache);
+      try { await fbPut(`cs_tickets/${ticketId}`, csTicketsCache[idx]); } catch (e) {}
+
+      if (senderRole === "staff") {
+        await appendStaffAuditLog(`Replied in Ticket ${ticketId}`, csTicketsCache[idx].customerGmail);
+      }
+
+      csReplyAttachment = null;
+      renderCsTicketsList();
+      showPageMsg("Message ပို့ပြီးပါပြီ။", "#059669");
+    }
+
+    function renderAttachmentHtml(att) {
+      if (!att || !att.dataUrl) return "";
+      if (att.type === "video") {
+        return `<video src="${att.dataUrl}" controls playsinline></video>`;
+      }
+      return `<img src="${att.dataUrl}" alt="${att.name || "Attachment"}">`;
+    }
+
+    function renderCsTicketsList() {
+      const box = document.getElementById("cs-ticket-list");
+      if (!box) return;
+
+      const user = getCurrentUser();
+      const myGmail = user ? normalizeGmail(user.gmail) : "";
+
+      const visibleTickets = csViewMode === "staff"
+        ? csTicketsCache
+        : csTicketsCache.filter(tItem => !myGmail || normalizeGmail(tItem.customerGmail) === myGmail);
+
+      if (visibleTickets.length === 0) {
+        box.innerHTML = `<div class="empty">Support မှတ်တမ်း မရှိသေးပါ။</div>`;
+        return;
+      }
+
+      const heading = csViewMode === "staff"
+        ? `Customer Ticket များ (${visibleTickets.length} ခု)`
+        : `တင်ပြထားသော Support မှတ်တမ်းများ`;
+
+      box.innerHTML = `<div style="font-size:12.5px; font-weight:800; color:#1e293b; margin-bottom:6px;">${heading}</div>` +
+        visibleTickets.map(tItem => {
+          const msgs = Array.isArray(tItem.messages) && tItem.messages.length > 0
+            ? tItem.messages
+            : [{ senderRole: "customer", senderLabel: tItem.customerGmail || "Customer", text: tItem.message || "", attachment: null, time: tItem.time || "" }];
+
+          const threadHtml = msgs.map(m => `
+            <div class="cs-bubble ${m.senderRole === "staff" ? "staff" : "customer"}">
+              <div class="cs-bubble-meta">
+                <span>${m.senderLabel || (m.senderRole === "staff" ? "Staff" : "Customer")}</span>
+                <span style="color:#64748b; font-weight:600;">${m.time || ""}</span>
+              </div>
+              ${m.text ? `<div>${m.text}</div>` : ""}
+              ${renderAttachmentHtml(m.attachment)}
+            </div>
+          `).join("");
+
+          const isComposerOpen = csActiveReplyTicketId === tItem.ticketId;
+          const replyAttachHtml = (isComposerOpen && csReplyAttachment)
+            ? `<div class="cs-attachment-preview" style="display:block;">
+                 <div style="display:flex; justify-content:space-between; align-items:center;">
+                   <span style="font-size:11.5px; font-weight:800; color:#1e3a8a;">${csReplyAttachment.type === "video" ? "🎬" : "🖼"} ${csReplyAttachment.name}</span>
+                   <button type="button" class="qr-btn" style="padding:3px 8px; color:#dc2626;" onclick="clearCsAttachment('reply')">✕ ဖြုတ်</button>
+                 </div>
+                 ${renderAttachmentHtml(csReplyAttachment)}
+               </div>`
+            : "";
+
+          const composerHtml = isComposerOpen
+            ? `<div class="cs-reply-box">
+                 <textarea id="cs-reply-text-${tItem.ticketId}" rows="2" placeholder="ပြန်ဖြေစာ ရေးပါ..."></textarea>
+                 ${replyAttachHtml}
+                 <div class="cs-media-bar">
+                   <button type="button" class="cs-media-btn" onclick="csActiveReplyTicketId='${tItem.ticketId}'; document.getElementById('cs-reply-image-file').click();">🖼 ပုံပို့ရန်</button>
+                   <button type="button" class="cs-media-btn" onclick="csActiveReplyTicketId='${tItem.ticketId}'; document.getElementById('cs-reply-video-file').click();">🎬 Video ပို့ရန်</button>
+                   <button type="button" class="small-btn success" onclick="sendThreadMessage('${tItem.ticketId}', '${csViewMode === "staff" ? "staff" : "customer"}')">➤ ပို့မည်</button>
+                 </div>
+               </div>`
+            : `<div style="margin-top:8px;">
+                 <button type="button" class="small-btn" onclick="openReplyComposer('${tItem.ticketId}')">💬 ပြန်စာ / ပုံ / Video ပို့ရန်</button>
+               </div>`;
+
+          return `
+            <div class="cs-ticket-card">
+              <div class="cs-ticket-head">
+                <span>Ticket: ${tItem.ticketId} • <span style="color:#059669;">${tItem.status || "Open"}</span></span>
+                <span style="font-size:11px; color:#64748b;">${tItem.time || ""}</span>
+              </div>
+              <div class="cs-gmail-badge">📧 Customer Gmail: ${tItem.customerGmail || "-"}</div>
+              ${tItem.txId ? `<div style="font-size:11.5px; font-weight:700; color:#334155; margin-top:4px;">TxID: ${tItem.txId}</div>` : ""}
+              <div class="cs-thread-list">${threadHtml}</div>
+              ${composerHtml}
+            </div>
+          `;
+        }).join("");
     }
 
     function togglePasswordVisibility(inputId, btnEl) {
@@ -2397,21 +2684,16 @@
       video.style.display = "block";
       oval.style.display = "block";
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        statusEl.style.color = "#dc2626";
-        statusEl.innerText = t.faceCamError;
-        return;
+        statusEl.style.color = "#dc2626"; statusEl.innerText = t.faceCamError; return;
       }
-      statusEl.style.color = "#475569";
-      statusEl.innerText = t.qrStartingCam;
+      statusEl.style.color = "#475569"; statusEl.innerText = t.qrStartingCam;
       try {
         faceStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
         video.srcObject = faceStream;
         await video.play();
-        statusEl.style.color = "#2563eb";
-        statusEl.innerText = t.faceScanning;
+        statusEl.style.color = "#2563eb"; statusEl.innerText = t.faceScanning;
       } catch (e) {
-        statusEl.style.color = "#dc2626";
-        statusEl.innerText = t.faceCamError;
+        statusEl.style.color = "#dc2626"; statusEl.innerText = t.faceCamError;
       }
     }
 
@@ -2423,18 +2705,14 @@
       const oval = document.getElementById("face-oval-guide");
       const statusEl = document.getElementById("face-scan-status");
       if (faceStream && video.videoWidth > 0 && video.videoHeight > 0) {
-        canvas.width = video.videoWidth;
-        canvas.height = video.videoHeight;
+        canvas.width = video.videoWidth; canvas.height = video.videoHeight;
         canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
         faceScannedDataUrl = canvas.toDataURL("image/jpeg", 0.7);
         stopFaceCamera();
-        video.style.display = "none";
-        oval.style.display = "none";
-        preview.src = faceScannedDataUrl;
-        preview.style.display = "block";
+        video.style.display = "none"; oval.style.display = "none";
+        preview.src = faceScannedDataUrl; preview.style.display = "block";
         faceScannedVerified = true;
-        statusEl.style.color = "#15803d";
-        statusEl.innerText = t.faceScanDone;
+        statusEl.style.color = "#15803d"; statusEl.innerText = t.faceScanDone;
       } else {
         simulateFaceScan();
       }
@@ -2450,21 +2728,16 @@
       stopFaceCamera();
       canvas.width = 240; canvas.height = 190;
       const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#1d4ed8";
-      ctx.fillRect(0, 0, 240, 190);
-      ctx.strokeStyle = "#22c55e";
-      ctx.lineWidth = 3;
+      ctx.fillStyle = "#1d4ed8"; ctx.fillRect(0, 0, 240, 190);
+      ctx.strokeStyle = "#22c55e"; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.ellipse(120, 95, 46, 62, 0, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 13px sans-serif";
-      ctx.textAlign = "center";
+      ctx.fillStyle = "#ffffff"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "center";
       ctx.fillText("FACE SCAN VERIFIED", 120, 174);
       faceScannedDataUrl = canvas.toDataURL("image/jpeg", 0.7);
       video.style.display = "none"; oval.style.display = "none";
       preview.src = faceScannedDataUrl; preview.style.display = "block";
       faceScannedVerified = true;
-      statusEl.style.color = "#15803d";
-      statusEl.innerText = t.faceScanDone;
+      statusEl.style.color = "#15803d"; statusEl.innerText = t.faceScanDone;
     }
 
     function openKycModal(alertText) {
@@ -2498,23 +2771,17 @@
       if (!faceScannedVerified) { showPageMsg(t.errFaceRequired, "#dc2626"); return; }
 
       const gKey = normalizeGmail(user.gmail);
-      user.kycLevel = targetLv;
-      user.nrcNumber = nrc;
+      user.kycLevel = targetLv; user.nrcNumber = nrc;
       if (addr) user.address = addr;
-      user.faceVerified = true;
-      user.kycVerifiedAt = nowTime();
+      user.faceVerified = true; user.kycVerifiedAt = nowTime();
 
       db.users[gKey] = user;
       try { await fbPut(`users/${sanitizeGmailKey(gKey)}`, user); } catch (e) {}
-      saveDB();
-      renderHome();
+      saveDB(); renderHome();
       showPageMsg(targetLv === 3 ? t.kycApprovedLv3 : t.kycApprovedLv2, "#15803d");
 
-      const nextCb = pendingKycAction;
-      pendingKycAction = null;
-      if (typeof nextCb === "function") {
-        setTimeout(() => { closePage(); nextCb(); }, 400);
-      }
+      const nextCb = pendingKycAction; pendingKycAction = null;
+      if (typeof nextCb === "function") setTimeout(() => { closePage(); nextCb(); }, 400);
     }
 
     function getQrPayload() {
@@ -2607,9 +2874,7 @@
         document.getElementById("qr-scan-status").innerText = t.errGmailInvalid;
         return;
       }
-      stopQrCamera();
-      pendingSendGmail = emailNorm;
-      openPage("send");
+      stopQrCamera(); pendingSendGmail = emailNorm; openPage("send");
     }
 
     function scanFrameLoop() {
@@ -2642,8 +2907,7 @@
       try {
         qrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
         const video = document.getElementById("qr-video");
-        video.srcObject = qrStream;
-        await video.play();
+        video.srcObject = qrStream; await video.play();
         statusEl.style.color = "#2563eb"; statusEl.innerText = t.qrCamReady;
         qrScanRaf = requestAnimationFrame(scanFrameLoop);
       } catch (e) {
@@ -2671,14 +2935,12 @@
         img.onload = function() {
           const canvas = document.createElement("canvas");
           canvas.width = img.width; canvas.height = img.height;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0);
+          const ctx = canvas.getContext("2d"); ctx.drawImage(img, 0, 0);
           if (typeof jsQR === "function") {
             const code = jsQR(ctx.getImageData(0, 0, canvas.width, canvas.height).data, canvas.width, canvas.height, { inversionAttempts: "attemptBoth" });
             if (code && code.data) {
               const detectedGmail = extractGmailFromQrText(code.data);
-              statusEl.style.color = "#2563eb";
-              statusEl.innerText = t.qrDetectedPrefix + (detectedGmail || code.data);
+              statusEl.style.color = "#2563eb"; statusEl.innerText = t.qrDetectedPrefix + (detectedGmail || code.data);
               if (detectedGmail && detectedGmail.includes("@")) useScannedGmailForSend(detectedGmail);
               return;
             }
@@ -2865,9 +3127,7 @@
         <div class="tx-res-row"><span class="tx-res-label">Status:</span><span class="tx-res-val" style="color:${statusColor};">${statusText}</span></div>
       `;
 
-      kycBox.style.display = "block";
-      ioBox.style.display = "block";
-      resetSecBox.style.display = "block";
+      kycBox.style.display = "block"; ioBox.style.display = "block"; resetSecBox.style.display = "block";
 
       const logs = Array.isArray(u.logs) ? u.logs : [];
       const inLogs = logs.filter(item => item.isPlus === true || String(item.amountText || "").startsWith("+")).slice(0, 2);
@@ -2897,10 +3157,7 @@
 
     function adminVerifyKycMatch() {
       const matchRes = document.getElementById("admin-kyc-match-result");
-      if (!adminLoadedUser) {
-        showPageMsg(textDict[lang].adminSelectAccFirst, "#dc2626");
-        return;
-      }
+      if (!adminLoadedUser) { showPageMsg(textDict[lang].adminSelectAccFirst, "#dc2626"); return; }
       const query = document.getElementById("admin-kyc-check-input").value.trim().toLowerCase();
       if (!query) {
         matchRes.style.color = "#dc2626";
@@ -2928,21 +3185,15 @@
 
       const newPin = document.getElementById("admin-reset-pin").value.trim();
       const newPw = document.getElementById("admin-reset-pw").value.trim();
-      if (newPin.length < 4 || newPw.length < 6) {
-        showPageMsg(t.errPinPasswordFill, "#dc2626");
-        return;
-      }
+      if (newPin.length < 4 || newPw.length < 6) { showPageMsg(t.errPinPasswordFill, "#dc2626"); return; }
 
       const norm = normalizeGmail(adminLoadedUser.gmail);
-      adminLoadedUser.pin = newPin;
-      adminLoadedUser.password = newPw;
+      adminLoadedUser.pin = newPin; adminLoadedUser.password = newPw;
       db.users[norm] = adminLoadedUser;
       try { await fbPut(`users/${sanitizeGmailKey(norm)}`, adminLoadedUser); } catch (e) {}
-      saveDB();
-      renderAdminAccountCard(adminLoadedUser);
+      saveDB(); renderAdminAccountCard(adminLoadedUser);
       await appendStaffAuditLog(`Reset PIN & Password (New PIN: ${newPin})`, norm);
-      document.getElementById("admin-reset-pin").value = "";
-      document.getElementById("admin-reset-pw").value = "";
+      document.getElementById("admin-reset-pin").value = ""; document.getElementById("admin-reset-pw").value = "";
       showPageMsg(t.adminSecretResetOk, "#15803d");
     }
 
@@ -2962,19 +3213,14 @@
           cloudU.logs = Array.isArray(cloudU.logs) ? cloudU.logs : [];
           cloudU.frozen = Boolean(cloudU.frozen);
           cloudU.kycLevel = getUserKycLevel(cloudU);
-          found = cloudU;
-          db.users[emailNorm] = found;
-          saveDB();
+          found = cloudU; db.users[emailNorm] = found; saveDB();
         }
       } catch (e) {}
 
       if (!found && db.users[emailNorm]) found = db.users[emailNorm];
-
       if (!found) {
-        adminLoadedUser = null;
-        renderAdminAccountCard(null);
-        showPageMsg(t.adminAccNotFound, "#dc2626");
-        return;
+        adminLoadedUser = null; renderAdminAccountCard(null);
+        showPageMsg(t.adminAccNotFound, "#dc2626"); return;
       }
 
       adminLoadedUser = found;
@@ -2992,9 +3238,7 @@
       adminLoadedUser.frozen = Boolean(shouldFreeze);
       db.users[norm] = adminLoadedUser;
       try { await fbPut(`users/${sanitizeGmailKey(norm)}`, adminLoadedUser); } catch (e) {}
-      saveDB();
-      renderAdminAccountCard(adminLoadedUser);
-      renderHome();
+      saveDB(); renderAdminAccountCard(adminLoadedUser); renderHome();
       await appendStaffAuditLog(shouldFreeze ? "Freeze Account" : "Unfreeze Account", norm);
       showPageMsg(shouldFreeze ? t.adminFrozenOk : t.adminUnfrozenOk, shouldFreeze ? "#dc2626" : "#15803d");
     }
@@ -3011,9 +3255,7 @@
       adminLoadedUser.points = Number(newPts.toFixed(2));
       db.users[norm] = adminLoadedUser;
       try { await fbPut(`users/${sanitizeGmailKey(norm)}`, adminLoadedUser); } catch (e) {}
-      saveDB();
-      renderAdminAccountCard(adminLoadedUser);
-      renderHome();
+      saveDB(); renderAdminAccountCard(adminLoadedUser); renderHome();
       await appendStaffAuditLog(`Adjust PT Balance -> ${formatPt(newPts)} PT`, norm);
       showPageMsg(t.adminPtsOk, "#2563eb");
     }
@@ -3072,16 +3314,14 @@
     function setRegisterButtonLoading(loading) {
       const t = textDict[lang];
       const btn = document.getElementById("reg-submit-btn");
-      isRegistering = loading;
-      btn.disabled = loading;
+      isRegistering = loading; btn.disabled = loading;
       btn.innerHTML = loading ? `<span class="btn-spinner"></span>${t.regLoading}` : t.regBtn;
     }
 
     function setSendButtonLoading(loading) {
       const t = textDict[lang];
       const btn = document.getElementById("std-submit-btn");
-      isSendingPt = loading;
-      btn.disabled = loading;
+      isSendingPt = loading; btn.disabled = loading;
       btn.innerHTML = loading ? `<span class="btn-spinner"></span>${t.sendingLoading}` : (t[activePage] || t.send);
     }
 
@@ -3103,8 +3343,7 @@
     currentGmail = db.loggedInGmail;
 
     function saveDB() {
-      db.lang = lang;
-      db.loggedInGmail = currentGmail;
+      db.lang = lang; db.loggedInGmail = currentGmail;
       localStorage.setItem(DB_KEY, JSON.stringify(db));
     }
 
@@ -3125,26 +3364,17 @@
           cloudUser.gmail = normalizeGmail(cloudUser.gmail || norm);
           cloudUser.frozen = Boolean(cloudUser.frozen);
           cloudUser.kycLevel = getUserKycLevel(cloudUser);
-          db.users[norm] = cloudUser;
-          currentGmail = norm;
-          saveDB();
-          renderHome();
-          if (activePage === "receive" && document.getElementById("subpage-overlay").style.display === "block" && activeQrTab === "my") {
-            renderReceiveQr();
-          }
+          db.users[norm] = cloudUser; currentGmail = norm; saveDB(); renderHome();
+          if (activePage === "receive" && document.getElementById("subpage-overlay").style.display === "block" && activeQrTab === "my") renderReceiveQr();
         }
       } catch (e) {}
     }
 
     function setLang(newLang) {
       lang = ["mm", "en", "zh"].includes(newLang) ? newLang : "mm";
-      saveDB();
-      applyLanguage();
-      renderHome();
-      updateSendFeePreview();
+      saveDB(); applyLanguage(); renderHome(); updateSendFeePreview();
       if (activePage === "receive" && document.getElementById("subpage-overlay").style.display === "block") {
-        applyQrLabels();
-        if (activeQrTab === "my") renderReceiveQr();
+        applyQrLabels(); if (activeQrTab === "my") renderReceiveQr();
       }
     }
 
@@ -3257,8 +3487,7 @@
 
     function showAuthMsg(text, color) {
       const el = document.getElementById("auth-msg");
-      el.style.color = color;
-      el.innerText = text;
+      el.style.color = color; el.innerText = text;
     }
 
     async function sendRegisterOtp() {
@@ -3273,28 +3502,18 @@
       if (!isValidGmail(gmail)) { showAuthMsg(t.errGmailInvalid, "#dc2626"); return; }
       if (pin.length < 4 || password.length < 6) { showAuthMsg(t.errPinPasswordFill, "#dc2626"); return; }
 
-      showAuthMsg("", "#2563eb");
-      setRegisterButtonLoading(true);
+      showAuthMsg("", "#2563eb"); setRegisterButtonLoading(true);
       const key = sanitizeGmailKey(gmail);
       let existingCloud = null;
       try { existingCloud = await fbGet(`users/${key}`); }
       catch (e) { setRegisterButtonLoading(false); showAuthMsg(t.errNetwork, "#dc2626"); return; }
 
-      if (existingCloud || db.users[gmail]) {
-        setRegisterButtonLoading(false);
-        showAuthMsg(t.errGmailExists, "#dc2626");
-        return;
-      }
+      if (existingCloud || db.users[gmail]) { setRegisterButtonLoading(false); showAuthMsg(t.errGmailExists, "#dc2626"); return; }
 
-      const otpCode = generatePin6();
-      const expiresAt = Date.now() + 5 * 60 * 1000;
-      pendingRegDraft = { name, gmail, pin, password };
-      pendingRegOtpCode = otpCode;
-      pendingRegOtpExpires = expiresAt;
+      const otpCode = generatePin6(), expiresAt = Date.now() + 5 * 60 * 1000;
+      pendingRegDraft = { name, gmail, pin, password }; pendingRegOtpCode = otpCode; pendingRegOtpExpires = expiresAt;
 
-      try {
-        await fbPut(`otp_verifications/${key}`, { gmail, code: otpCode, expiresAt, verified: false, createdAt: nowTime() });
-      } catch (e) {}
+      try { await fbPut(`otp_verifications/${key}`, { gmail, code: otpCode, expiresAt, verified: false, createdAt: nowTime() }); } catch (e) {}
 
       setRegisterButtonLoading(false);
       document.getElementById("reg-otp-box").style.display = "block";
@@ -3334,17 +3553,13 @@
         await fbPut(`otp_verifications/${key}`, { gmail, code: enteredOtp, verified: true, verifiedAt: nowTime() });
       } catch (e) { setRegisterButtonLoading(false); showAuthMsg(t.errNetwork, "#dc2626"); return; }
 
-      db.users[gmail] = newUser;
-      currentGmail = gmail;
+      db.users[gmail] = newUser; currentGmail = gmail;
       revealHomeGmail = false; revealProfileGmail = false; revealBalance = false;
-      resetPendingOtpState();
-      saveDB();
+      resetPendingOtpState(); saveDB();
 
       document.getElementById("reg-name").value = ""; document.getElementById("reg-gmail").value = "";
       document.getElementById("reg-pin").value = ""; document.getElementById("reg-password").value = "";
-      setRegisterButtonLoading(false);
-      showAuthMsg(t.regSuccess, "#2563eb");
-      syncScreens();
+      setRegisterButtonLoading(false); showAuthMsg(t.regSuccess, "#2563eb"); syncScreens();
     }
 
     async function doLogin() {
@@ -3362,8 +3577,7 @@
           cloudUser.gmail = normalizeGmail(cloudUser.gmail || gmail);
           cloudUser.frozen = Boolean(cloudUser.frozen);
           cloudUser.kycLevel = getUserKycLevel(cloudUser);
-          db.users[gmail] = cloudUser;
-          user = cloudUser;
+          db.users[gmail] = cloudUser; user = cloudUser;
         }
       } catch (e) {}
       if (!user) user = db.users[gmail];
@@ -3374,18 +3588,14 @@
       currentGmail = gmail;
       revealHomeGmail = false; revealProfileGmail = false; revealBalance = false;
       saveDB();
-      document.getElementById("login-gmail").value = "";
-      document.getElementById("login-secret").value = "";
-      document.getElementById("auth-msg").innerText = "";
-      syncScreens();
+      document.getElementById("login-gmail").value = ""; document.getElementById("login-secret").value = "";
+      document.getElementById("auth-msg").innerText = ""; syncScreens();
     }
 
     function doLogout() {
-      closePage();
-      currentGmail = null;
+      closePage(); currentGmail = null;
       revealHomeGmail = false; revealProfileGmail = false; revealBalance = false;
-      saveDB();
-      syncScreens();
+      saveDB(); syncScreens();
     }
 
     function syncScreens() {
@@ -3393,8 +3603,7 @@
       if (user) {
         document.getElementById("auth-screen").style.display = "none";
         document.getElementById("main-app").style.display = "block";
-        renderHome();
-        refreshCurrentUserFromCloud();
+        renderHome(); refreshCurrentUserFromCloud();
       } else {
         document.getElementById("main-app").style.display = "none";
         document.getElementById("auth-screen").style.display = "flex";
@@ -3412,8 +3621,7 @@
     }
 
     function resetStdFormFields() {
-      resolvedRecipient = null;
-      cancelPinConfirmBox();
+      resolvedRecipient = null; cancelPinConfirmBox();
       const nameInput = document.getElementById("person-name");
       const gmailInput = document.getElementById("target-gmail");
       const phoneInput = document.getElementById("topup-phone");
@@ -3452,8 +3660,7 @@
           cloudRec.logs = Array.isArray(cloudRec.logs) ? cloudRec.logs : [];
           cloudRec.points = Number(cloudRec.points ?? 0);
           cloudRec.gmail = normalizeGmail(cloudRec.gmail || emailNorm);
-          db.users[emailNorm] = cloudRec;
-          found = cloudRec;
+          db.users[emailNorm] = cloudRec; found = cloudRec;
         }
       } catch (e) { if (db.users[emailNorm]) found = db.users[emailNorm]; }
 
@@ -3472,15 +3679,13 @@
     function onRecipientGmailInput() {
       if (activePage !== "send") return;
       const emailNorm = normalizeGmail(document.getElementById("target-gmail").value);
-      clearTimeout(lookupTimer);
-      lookupTimer = setTimeout(() => lookupRecipientByGmail(emailNorm), 300);
+      clearTimeout(lookupTimer); lookupTimer = setTimeout(() => lookupRecipientByGmail(emailNorm), 300);
     }
 
     function openPage(pageName) {
       stopQrCamera(); stopFaceCamera();
       const t = textDict[lang];
-      activePage = pageName;
-      hideAllSubpagePanels();
+      activePage = pageName; hideAllSubpagePanels();
       document.getElementById("voucher-receipt-box").style.display = "none";
       document.getElementById("voucher-receipt-box").innerHTML = "";
       document.getElementById("subpage-title").innerText = t[pageName] || t.send;
@@ -3488,8 +3693,7 @@
       document.getElementById("subpage-history-wrapper").style.display = "block";
 
       if (pageName === "receive") {
-        document.getElementById("page-receive-qr").style.display = "block";
-        switchQrTab(activeQrTab || "my");
+        document.getElementById("page-receive-qr").style.display = "block"; switchQrTab(activeQrTab || "my");
       } else if (pageName === "withdraw") {
         document.getElementById("page-std-form").style.display = "block";
         document.getElementById("std-main-fields").style.display = "none";
@@ -3515,8 +3719,7 @@
         renderStaffLogs();
       }
 
-      refreshCurrentUserFromCloud();
-      renderSubpageLogs();
+      refreshCurrentUserFromCloud(); renderSubpageLogs();
       document.getElementById("subpage-overlay").style.display = "block";
     }
 
@@ -3543,22 +3746,15 @@
     }
 
     function confirmPinAndExecuteSend() {
-      const user = getCurrentUser();
-      if (!user) return;
+      const user = getCurrentUser(); if (!user) return;
       const enteredPin = document.getElementById("send-confirm-pin-input").value.trim();
-      if (!enteredPin || enteredPin !== String(user.pin || "").trim()) {
-        showPageMsg(textDict[lang].pinWrongMsg, "#dc2626");
-        return;
-      }
-      document.getElementById("page-msg").innerText = "";
-      executeSubmitStd(true);
+      if (!enteredPin || enteredPin !== String(user.pin || "").trim()) { showPageMsg(textDict[lang].pinWrongMsg, "#dc2626"); return; }
+      document.getElementById("page-msg").innerText = ""; executeSubmitStd(true);
     }
 
     async function submitStd() {
       if (isSendingPt) return;
-      const user = getCurrentUser();
-      if (!user) return;
-      const t = textDict[lang];
+      const user = getCurrentUser(); if (!user) return; const t = textDict[lang];
       if (activePage === "send") {
         const targetEmail = normalizeGmail(document.getElementById("target-gmail").value);
         const pts = Number(document.getElementById("amount-input").value);
@@ -3577,9 +3773,7 @@
 
     async function executeSubmitStd(pinAlreadyVerified) {
       if (isSendingPt) return;
-      const user = getCurrentUser();
-      if (!user) return;
-      const t = textDict[lang];
+      const user = getCurrentUser(); if (!user) return; const t = textDict[lang];
       if (user.frozen) { showPageMsg(t.errAccountFrozen, "#dc2626"); return; }
 
       const targetEmail = normalizeGmail(document.getElementById("target-gmail").value);
@@ -3595,12 +3789,9 @@
           const enteredPin = document.getElementById("send-confirm-pin-input").value.trim();
           if (!enteredPin || enteredPin !== String(user.pin || "").trim()) { showPageMsg(t.pinWrongMsg, "#dc2626"); return; }
         }
-      } else if (!name || !topupPhone || !Number.isFinite(pts) || pts <= 0) {
-        showPageMsg(t.errFill, "#dc2626"); return;
-      }
+      } else if (!name || !topupPhone || !Number.isFinite(pts) || pts <= 0) { showPageMsg(t.errFill, "#dc2626"); return; }
 
-      setSendButtonLoading(true);
-      await refreshCurrentUserFromCloud();
+      setSendButtonLoading(true); await refreshCurrentUserFromCloud();
       if (user.frozen) { setSendButtonLoading(false); showPageMsg(t.errAccountFrozen, "#dc2626"); return; }
 
       const isPlus = (activePage === "receive");
@@ -3608,14 +3799,9 @@
       const totalDeduct = Number((pts + fee).toFixed(2));
       const checkAmt = isPlus ? pts : totalDeduct;
 
-      if (!checkAmountAndDailyLimit(user, isPlus ? "in" : "out", checkAmt, () => executeSubmitStd(true))) {
-        setSendButtonLoading(false); return;
-      }
+      if (!checkAmountAndDailyLimit(user, isPlus ? "in" : "out", checkAmt, () => executeSubmitStd(true))) { setSendButtonLoading(false); return; }
 
-      const senderGmail = normalizeGmail(user.gmail);
-      const currentPts = Number(user.points ?? 0);
-      const txId = generateTxId();
-
+      const senderGmail = normalizeGmail(user.gmail), currentPts = Number(user.points ?? 0), txId = generateTxId();
       if (!isPlus && totalDeduct > currentPts) { setSendButtonLoading(false); showPageMsg(t.errLowPoint, "#dc2626"); return; }
       const timeStr = nowTime();
 
@@ -3627,8 +3813,7 @@
           const cloudRec = await fbGet(`users/${targetKey}`);
           if (cloudRec && cloudRec.name) {
             cloudRec.logs = Array.isArray(cloudRec.logs) ? cloudRec.logs : [];
-            cloudRec.points = Number(cloudRec.points ?? 0);
-            cloudRec.gmail = normalizeGmail(cloudRec.gmail || targetEmail);
+            cloudRec.points = Number(cloudRec.points ?? 0); cloudRec.gmail = normalizeGmail(cloudRec.gmail || targetEmail);
             recipient = cloudRec;
           }
         } catch (e) {
@@ -3652,12 +3837,10 @@
           await recordUserDailyUsage(user, "out", totalDeduct);
           saveDB(); renderHome(); renderSubpageLogs(); setSendButtonLoading(false);
           showPageMsg(`${t.sendSuccess} (${t.txIdLabel}: ${txId} • PIN: ${pin6})`, "#059669");
-          resetStdFormFields();
-          return;
+          resetStdFormFields(); return;
         }
 
-        name = recipient.name || name || targetEmail;
-        document.getElementById("person-name").value = name;
+        name = recipient.name || name || targetEmail; document.getElementById("person-name").value = name;
         recipient.points = Number((Number(recipient.points ?? 0) + pts).toFixed(2));
         recipient.logs.unshift({ category: "receive", txId, title: `${t.receive} • ${user.name}`, gmail: senderGmail, amountText: `+${formatPt(pts)} PT`, feeText: "0 PT", isPlus: true, note: note || `From ${senderGmail}`, time: timeStr });
         user.points = Number((currentPts - totalDeduct).toFixed(2));
@@ -3668,8 +3851,7 @@
         await recordUserDailyUsage(user, "out", totalDeduct);
         saveDB(); renderHome(); renderSubpageLogs(); setSendButtonLoading(false);
         showPageMsg(`${t.sendSuccess} (${t.txIdLabel}: ${txId})`, "#2563eb");
-        resetStdFormFields();
-        return;
+        resetStdFormFields(); return;
       }
 
       if (isPlus) user.points = Number((currentPts + pts).toFixed(2));
@@ -3721,15 +3903,16 @@
     async function submitShop() {
       const user = getCurrentUser(); if (!user) return; const t = textDict[lang];
       if (user.frozen) { showPageMsg(t.errAccountFrozen, "#dc2626"); return; }
-      const shopName = document.getElementById("shop-select").value, pts = Number(document.getElementById("shop-pts").value), note = document.getElementById("shop-note").value.trim();
-      if (pts <= 0) { showPageMsg(t.errFill, "#dc2626"); return; }
+      const store = document.getElementById("shop-select").value, pts = Number(document.getElementById("shop-pts").value), note = document.getElementById("shop-note").value.trim();
+      if (!Number.isFinite(pts) || pts <= 0) { showPageMsg(t.errFill, "#dc2626"); return; }
       if (!checkAmountAndDailyLimit(user, "out", pts, () => submitShop())) return;
       if (pts > Number(user.points ?? 0)) { showPageMsg(t.errLowPoint, "#dc2626"); return; }
+
       const txId = generateTxId(), timeStr = nowTime();
       user.points = Number((Number(user.points ?? 0) - pts).toFixed(2));
-      user.logs.unshift({ category: "shop", txId, title: `Shop • ${shopName}`, gmail: "", amountText: `-${formatPt(pts)} PT`, isPlus: false, note: note || "Shop PT Payment", time: timeStr });
+      user.logs.unshift({ category: "shop", txId, title: `Shop • ${store}`, gmail: "", amountText: `-${formatPt(pts)} PT`, isPlus: false, note, time: timeStr });
       try { await fbPut(`users/${sanitizeGmailKey(user.gmail)}`, user); } catch (e) {}
-      await saveTxRecordToCloud({ txId, category: "shop", typeLabel: "Shop", senderName: user.name, senderGmail: user.gmail, recipientName: shopName, recipientGmail: "Shop", amount: pts, fee: 0, totalDeduct: pts, note: note || "Shop PT Payment", time: timeStr });
+      await saveTxRecordToCloud({ txId, category: "shop", typeLabel: "Shop", senderName: user.name, senderGmail: user.gmail, recipientName: store, recipientGmail: "AAApay Shop", amount: pts, fee: 0, totalDeduct: pts, note, time: timeStr });
       await recordUserDailyUsage(user, "out", pts);
       saveDB(); renderHome(); renderSubpageLogs();
       showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#2563eb");
@@ -3737,49 +3920,45 @@
     }
 
     async function resetCurrentUserLogs() {
-      const user = getCurrentUser(); if (!user) return; const t = textDict[lang];
+      const user = getCurrentUser(); if (!user) return;
       user.points = INITIAL_POINTS; user.logs = []; user.dailyUsage = { date: getTodayKey(), inAmt: 0, outAmt: 0 };
-      try { await fbPut(`users/${sanitizeGmailKey(user.gmail)}`, user); } catch (e) {}
-      saveDB(); renderHome();
-      showPageMsg(t.resetMsg, "#2563eb");
+      const gKey = normalizeGmail(user.gmail);
+      try { await fbPut(`users/${sanitizeGmailKey(gKey)}`, user); } catch (e) {}
+      db.users[gKey] = user; saveDB(); renderHome(); renderSubpageLogs();
+      showPageMsg(textDict[lang].resetMsg, "#dc2626");
+    }
+
+    function renderHome() {
+      const user = getCurrentUser(); if (!user) return;
+      document.getElementById("user-avatar").innerText = (user.name || "U").charAt(0).toUpperCase();
+      document.getElementById("user-display-name").innerText = user.name;
+      document.getElementById("user-freeze-badge").style.display = user.frozen ? "inline-block" : "none";
+      updateMaskedDisplays();
     }
 
     function renderSubpageLogs() {
-      const user = getCurrentUser(); if (!user) return; const t = textDict[lang];
-      const targetEl = document.getElementById("subpage-log-list");
-      const items = (user.logs || []).filter(item => item.category === activePage);
-      targetEl.innerHTML = "";
-      if (items.length === 0) { targetEl.innerHTML = `<div class="empty">${t.emptyLog}</div>`; return; }
-      items.forEach(item => {
-        const div = document.createElement("div");
-        div.className = "log-item";
-        div.innerHTML = `
+      const user = getCurrentUser(); const listEl = document.getElementById("subpage-log-list");
+      if (!user || !listEl) return;
+      const t = textDict[lang], allLogs = Array.isArray(user.logs) ? user.logs : [];
+      const filtered = allLogs.filter(item => item.category === activePage);
+      if (filtered.length === 0) { listEl.innerHTML = `<div class="empty">${t.emptyLog}</div>`; return; }
+
+      listEl.innerHTML = filtered.map(item => `
+        <div class="log-item">
           <div>
             <div class="log-main">${item.title}</div>
-            ${item.txId ? `<div class="log-txid">${t.txIdLabel}: ${item.txId}</div>` : ""}
             ${item.gmail ? `<div class="log-sub">${t.gmailLabel}: ${item.gmail}</div>` : ""}
+            ${item.txId ? `<div class="log-txid">${t.txIdLabel}: ${item.txId}</div>` : ""}
             ${item.feeText ? `<div class="log-fee">${t.feeLabel}: ${item.feeText}</div>` : ""}
             ${item.note ? `<div class="log-note">${t.noteLabel}: ${item.note}</div>` : ""}
             <div class="log-time">${item.time}</div>
           </div>
           <div class="${item.isPlus ? "amt-plus" : "amt-minus"}">${item.amountText}</div>
-        `;
-        targetEl.appendChild(div);
-      });
+        </div>
+      `).join("");
     }
 
-    function renderHome() {
-      const user = getCurrentUser(); if (!user) return;
-      document.getElementById("user-avatar").innerText = user.name ? user.name.trim().charAt(0).toUpperCase() : "U";
-      document.getElementById("user-display-name").innerText = user.name;
-      document.getElementById("user-freeze-badge").style.display = user.frozen ? "inline-block" : "none";
-      updateMaskedDisplays();
-      if (activePage === "profile" && document.getElementById("subpage-overlay").style.display === "block") refreshProfileMenuSummary();
-      if (document.getElementById("subpage-overlay").style.display === "block" && !["profile", "customer_service", "change_pw", "forgot_pw", "lang", "rules", "kyc"].includes(activePage)) renderSubpageLogs();
-    }
-
-    applyLanguage();
-    syncScreens();
+    applyLanguage(); syncScreens();
   </script>
 </body>
 </html>
