@@ -986,6 +986,32 @@
       border: 1px solid #e2e8f0;
     }
 
+    .fee-pool-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #ecfdf5 0%, #eff6ff 100%);
+      border: 1.5px solid #34d399;
+    }
+
+    .fee-pool-balance-card {
+      margin-top: 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid #a7f3d0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fee-pool-total-amt {
+      font-size: 18px;
+      font-weight: 800;
+      color: #059669;
+    }
+
     .admin-sec-title { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
     .inline-row { display: flex; gap: 6px; margin-top: 6px; }
     .inline-row input { margin-top: 0; padding: 9px 10px; font-size: 13px; }
@@ -1630,6 +1656,19 @@
           </div>
         </div>
 
+        <!-- Service Fee Pool Box -->
+        <div class="fee-pool-box" id="admin-fee-pool-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div class="admin-sec-title" style="margin-bottom:0; color:#065f46;">💰 ရရှိထားသော ဝန်ဆောင်ခ စာရင်း (Service Fee Pool)</div>
+            <button type="button" class="small-btn success" style="padding:6px 10px;" onclick="refreshFeePoolFromCloud()">↻ Refresh</button>
+          </div>
+          <div class="fee-pool-balance-card">
+            <span style="font-size:12.5px; font-weight:700; color:#1e293b;">စုစုပေါင်း ဝန်ဆောင်ခ လက်ကျန်:</span>
+            <span class="fee-pool-total-amt" id="admin-fee-pool-total">0 PT</span>
+          </div>
+          <div id="admin-fee-pool-recent" class="io-box" style="background:#ffffff; border-color:#a7f3d0;"></div>
+        </div>
+
         <div class="admin-section">
           <div class="admin-sec-title" id="admin-tx-title">၁။ လုပ်ငန်းစဉ်နံပါတ် စစ်ဆေးရန်</div>
           <div class="inline-row">
@@ -1710,6 +1749,7 @@
     const STAFF_LOG_KEY = "aaapay_staff_audit_logs_v1";
     const CS_TICKET_KEY = "aaapay_cs_tickets_v2";
     const STAFF_ID_KEY = "aaapay_current_staff_id_v1";
+    const FEE_POOL_KEY = "aaapay_service_fee_pool_v1";
     const INITIAL_POINTS = 1000;
     const SEND_FEE_RATE = 50 / 100000;
 
@@ -1971,6 +2011,110 @@
         adminSecretResetOk: "已开启重置，用户登录时可自行设置新密码/PIN。"
       }
     };
+
+    function loadLocalFeePool() {
+      try {
+        const raw = localStorage.getItem(FEE_POOL_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            totalFee: Number(parsed.totalFee) || 0,
+            items: Array.isArray(parsed.items) ? parsed.items : []
+          };
+        }
+      } catch (e) {}
+      return { totalFee: 0, items: [] };
+    }
+
+    function saveLocalFeePool(poolObj) {
+      try {
+        localStorage.setItem(FEE_POOL_KEY, JSON.stringify({
+          totalFee: Number(poolObj.totalFee) || 0,
+          items: Array.isArray(poolObj.items) ? poolObj.items.slice(0, 50) : []
+        }));
+      } catch (e) {}
+    }
+
+    async function recordServiceFeeToPool(feeAmt, txId, senderGmail, recipientGmail, timeStr) {
+      const feeVal = Number(feeAmt) || 0;
+      if (feeVal <= 0) return;
+
+      const localPool = loadLocalFeePool();
+      let currentTotal = localPool.totalFee;
+      try {
+        const cloudTotal = await fbGet("fee_pool/totalFee");
+        if (typeof cloudTotal === "number" || (typeof cloudTotal === "string" && cloudTotal !== "")) {
+          currentTotal = Math.max(currentTotal, Number(cloudTotal) || 0);
+        }
+      } catch (e) {}
+
+      const nextTotal = Number((currentTotal + feeVal).toFixed(2));
+      const feeEntry = {
+        txId: txId || "-",
+        senderGmail: senderGmail || "-",
+        recipientGmail: recipientGmail || "-",
+        fee: feeVal,
+        time: timeStr || nowTime()
+      };
+
+      localPool.totalFee = nextTotal;
+      localPool.items = [feeEntry, ...(localPool.items || [])].slice(0, 50);
+      saveLocalFeePool(localPool);
+
+      try {
+        await fbPut("fee_pool/totalFee", nextTotal);
+        await fbPut(`fee_pool/collections/${txId || Date.now()}`, feeEntry);
+      } catch (e) {}
+
+      renderFeePoolBox();
+    }
+
+    async function refreshFeePoolFromCloud() {
+      const localPool = loadLocalFeePool();
+      let totalFee = localPool.totalFee;
+      let items = localPool.items || [];
+
+      try {
+        const cloudTotal = await fbGet("fee_pool/totalFee");
+        if (typeof cloudTotal === "number" || (typeof cloudTotal === "string" && cloudTotal !== "")) {
+          totalFee = Number(cloudTotal) || 0;
+        }
+        const cloudCols = await fbGet("fee_pool/collections");
+        if (cloudCols && typeof cloudCols === "object") {
+          const arr = Object.values(cloudCols).filter(Boolean);
+          arr.sort((a, b) => String(b.time || "").localeCompare(String(a.time || "")));
+          if (arr.length > 0) items = arr.slice(0, 20);
+        }
+      } catch (e) {}
+
+      saveLocalFeePool({ totalFee, items });
+      renderFeePoolBox();
+    }
+
+    function renderFeePoolBox() {
+      const totalEl = document.getElementById("admin-fee-pool-total");
+      const recentEl = document.getElementById("admin-fee-pool-recent");
+      if (!totalEl || !recentEl) return;
+
+      const pool = loadLocalFeePool();
+      totalEl.innerText = `${formatPt(pool.totalFee)} PT`;
+
+      const list = Array.isArray(pool.items) ? pool.items.slice(0, 5) : [];
+      if (list.length === 0) {
+        recentEl.innerHTML = `<div style="color:#64748b;">ဝန်ဆောင်ခ ရရှိထားသည့် မှတ်တမ်း မရှိသေးပါ။</div>`;
+        return;
+      }
+
+      recentEl.innerHTML = list.map(item => `
+        <div class="io-mini-item">
+          <div>
+            <b>${item.senderGmail || "-"}</b> → ${item.recipientGmail || "-"}
+            <div style="color:#64748b; font-size:10.5px;">${item.time || ""} • TxID: ${item.txId || "-"}</div>
+          </div>
+          <div class="amt-plus">+${formatPt(item.fee)} PT</div>
+        </div>
+      `).join("");
+    }
 
     function getStaffId() {
       const inpAdmin = document.getElementById("admin-staff-id");
@@ -3736,6 +3880,8 @@
         const savedStaff = getStaffId();
         if (savedStaff) document.getElementById("admin-staff-id").value = savedStaff;
         renderStaffLogs();
+        renderFeePoolBox();
+        refreshFeePoolFromCloud();
       }
 
       refreshCurrentUserFromCloud(); renderSubpageLogs();
@@ -3850,6 +3996,7 @@
           db.users[senderGmail] = user;
           try { await fbPut(`users/${sanitizeGmailKey(senderGmail)}`, user); } catch (e) { setSendButtonLoading(false); showPageMsg(t.errNetwork, "#dc2626"); return; }
           await saveVoucherToCloud({ txId, passcode: pin6, claimed: false, category: "send", typeLabel: `${t.send} (6-PIN Voucher)`, senderName: user.name, senderGmail, recipientName: name, recipientGmail: targetEmail, targetGmail: targetEmail, amount: pts, fee, totalDeduct, note, time: timeStr });
+          await recordServiceFeeToPool(fee, txId, senderGmail, targetEmail, timeStr);
           const receiptBox = document.getElementById("voucher-receipt-box");
           receiptBox.style.display = "block";
           receiptBox.innerHTML = `<div style="font-size:13px; font-weight:800; color:#065f46; margin-bottom:6px;">${t.voucherSentTitle}</div><div class="tx-res-row"><span class="tx-res-label">${t.gmailLabel}:</span><span class="tx-res-val">${targetEmail}</span></div><div class="tx-res-row"><span class="tx-res-label">${t.txIdLabel}:</span><span class="tx-res-val" style="color:#1d4ed8;">${txId}</span></div><div class="tx-res-row"><span class="tx-res-label">${t.voucherPinLabel}:</span><span class="tx-res-val" style="color:#b45309; font-size:14px; letter-spacing:2px;">${pin6}</span></div><div class="tx-res-row"><span class="tx-res-label">${t.txAmount}:</span><span class="tx-res-val">${formatPt(pts)} PT</span></div>`;
@@ -3867,6 +4014,7 @@
         db.users[targetEmail] = recipient; db.users[senderGmail] = user;
         try { await fbPut(`users/${targetKey}`, recipient); await fbPut(`users/${sanitizeGmailKey(senderGmail)}`, user); } catch (e) { setSendButtonLoading(false); showPageMsg(t.errNetwork, "#dc2626"); return; }
         await saveTxRecordToCloud({ txId, category: "send", typeLabel: t.send, senderName: user.name, senderGmail, recipientName: name, recipientGmail: targetEmail, amount: pts, fee, totalDeduct, note, time: timeStr });
+        await recordServiceFeeToPool(fee, txId, senderGmail, targetEmail, timeStr);
         await recordUserDailyUsage(user, "out", totalDeduct);
         saveDB(); renderHome(); renderSubpageLogs(); setSendButtonLoading(false);
         showPageMsg(`${t.sendSuccess} (${t.txIdLabel}: ${txId})`, "#2563eb");
@@ -3875,82 +4023,87 @@
 
       if (isPlus) user.points = Number((currentPts + pts).toFixed(2));
       else user.points = Number((currentPts - pts).toFixed(2));
-      user.logs.unshift({ category: activePage, txId, title: t[activePage] + (activePage === "topup" ? ` (${operator})` : "") + ` • ${name}`, gmail: topupPhone ? `${topupPhone} • ${senderGmail}` : senderGmail, amountText: (isPlus ? "+" : "-") + formatPt(pts) + " PT", isPlus, note, time: timeStr });
-      try { await fbPut(`users/${sanitizeGmailKey(senderGmail)}`, user); } catch (e) {}
-      await saveTxRecordToCloud({ txId, category: activePage, typeLabel: t[activePage], senderName: user.name, senderGmail, recipientName: name, recipientGmail: topupPhone || senderGmail, amount: pts, fee: 0, totalDeduct: pts, note, time: timeStr });
+      user.logs.unshift({ category: activePage, txId, title: activePage === "topup" ? `${t.topup} (${operator}) • ${name}` : `${t[activePage]} • ${name}`, gmail: activePage === "topup" ? topupPhone : targetEmail, amountText: (isPlus ? "+" : "-") + formatPt(pts) + " PT", feeText: "0 PT", isPlus, note, time: timeStr });
+      db.users[senderGmail] = user;
+      try { await fbPut(`users/${sanitizeGmailKey(senderGmail)}`, user); } catch (e) { setSendButtonLoading(false); showPageMsg(t.errNetwork, "#dc2626"); return; }
+      await saveTxRecordToCloud({ txId, category: activePage, typeLabel: activePage === "topup" ? `${t.topup} (${operator})` : t[activePage], senderName: isPlus ? name : user.name, senderGmail: isPlus ? targetEmail : senderGmail, recipientName: isPlus ? user.name : name, recipientGmail: isPlus ? senderGmail : (activePage === "topup" ? topupPhone : targetEmail), amount: pts, fee: 0, totalDeduct: isPlus ? 0 : pts, note, time: timeStr });
       await recordUserDailyUsage(user, isPlus ? "in" : "out", pts);
       saveDB(); renderHome(); renderSubpageLogs(); setSendButtonLoading(false);
       showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#2563eb");
       resetStdFormFields();
     }
 
+    function quickP2p(seller, channel, pts) {
+      document.getElementById("p2p-dir").value = "buy"; document.getElementById("p2p-channel").value = channel;
+      document.getElementById("p2p-user").value = seller; document.getElementById("p2p-pts").value = pts;
+      document.getElementById("p2p-ref").value = `P2P ${channel}`; updateP2pDirText(); submitP2p();
+    }
+
     async function submitP2p() {
       const user = getCurrentUser(); if (!user) return; const t = textDict[lang];
       if (user.frozen) { showPageMsg(t.errAccountFrozen, "#dc2626"); return; }
+      await refreshCurrentUserFromCloud();
       const dir = document.getElementById("p2p-dir").value, channel = document.getElementById("p2p-channel").value;
       const party = document.getElementById("p2p-user").value.trim(), pts = Number(document.getElementById("p2p-pts").value), ref = document.getElementById("p2p-ref").value.trim();
-      if (!party || pts <= 0) { showPageMsg(t.errFill, "#dc2626"); return; }
+      if (!party || !Number.isFinite(pts) || pts <= 0) { showPageMsg(t.errFill, "#dc2626"); return; }
       const isBuy = (dir === "buy");
       if (!checkAmountAndDailyLimit(user, isBuy ? "in" : "out", pts, () => submitP2p())) return;
-      if (!isBuy && pts > Number(user.points ?? 0)) { showPageMsg(t.errLowPoint, "#dc2626"); return; }
-
+      const currentPts = Number(user.points ?? 0);
+      if (!isBuy && pts > currentPts) { showPageMsg(t.errLowPoint, "#dc2626"); return; }
       const txId = generateTxId(), timeStr = nowTime();
-      user.points = Number((Number(user.points ?? 0) + (isBuy ? pts : -pts)).toFixed(2));
-      user.logs.unshift({ category: "p2p", txId, title: `${isBuy ? "P2P Buy" : "P2P Sell"} (${channel}) • ${party}`, gmail: "", amountText: `${isBuy ? "+" : "-"}${formatPt(pts)} PT`, isPlus: isBuy, note: ref || (isBuy ? `Pay via ${channel}` : `Receive ${channel}`), time: timeStr });
-      try { await fbPut(`users/${sanitizeGmailKey(user.gmail)}`, user); } catch (e) {}
-      await saveTxRecordToCloud({ txId, category: "p2p", typeLabel: `${isBuy ? "P2P Buy" : "P2P Sell"} (${channel})`, senderName: isBuy ? party : user.name, senderGmail: isBuy ? channel : user.gmail, recipientName: isBuy ? user.name : party, recipientGmail: isBuy ? user.gmail : channel, amount: pts, fee: 0, totalDeduct: pts, note: ref, time: timeStr });
+      user.points = Number((isBuy ? currentPts + pts : currentPts - pts).toFixed(2));
+      user.logs.unshift({ category: "p2p", txId, title: `P2P (${channel}) • ${party}`, amountText: (isBuy ? "+" : "-") + formatPt(pts) + " PT", isPlus: isBuy, note: ref, time: timeStr });
+      const norm = normalizeGmail(user.gmail); db.users[norm] = user;
+      try { await fbPut(`users/${sanitizeGmailKey(norm)}`, user); } catch (e) { showPageMsg(t.errNetwork, "#dc2626"); return; }
+      await saveTxRecordToCloud({ txId, category: "p2p", typeLabel: `P2P (${channel})`, senderName: isBuy ? party : user.name, senderGmail: isBuy ? party : norm, recipientName: isBuy ? user.name : party, recipientGmail: isBuy ? norm : party, amount: pts, fee: 0, totalDeduct: isBuy ? 0 : pts, note: ref, time: timeStr });
       await recordUserDailyUsage(user, isBuy ? "in" : "out", pts);
       saveDB(); renderHome(); renderSubpageLogs();
-      showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#2563eb");
       document.getElementById("p2p-user").value = ""; document.getElementById("p2p-pts").value = ""; document.getElementById("p2p-ref").value = "";
-    }
-
-    async function quickP2p(seller, channel, pts) {
-      const user = getCurrentUser(); if (!user) return; const t = textDict[lang];
-      if (user.frozen) { showPageMsg(t.errAccountFrozen, "#dc2626"); return; }
-      if (!checkAmountAndDailyLimit(user, "in", pts, () => quickP2p(seller, channel, pts))) return;
-      const txId = generateTxId(), timeStr = nowTime();
-      user.points = Number((Number(user.points ?? 0) + pts).toFixed(2));
-      user.logs.unshift({ category: "p2p", txId, title: `P2P Buy (${channel}) • ${seller}`, gmail: "", amountText: `+${formatPt(pts)} PT`, isPlus: true, note: "Quick P2P offer", time: timeStr });
-      try { await fbPut(`users/${sanitizeGmailKey(user.gmail)}`, user); } catch (e) {}
-      await saveTxRecordToCloud({ txId, category: "p2p", typeLabel: `P2P Buy (${channel})`, senderName: seller, senderGmail: channel, recipientName: user.name, recipientGmail: user.gmail, amount: pts, fee: 0, totalDeduct: pts, note: "Quick P2P offer", time: timeStr });
-      await recordUserDailyUsage(user, "in", pts);
-      saveDB(); renderHome(); renderSubpageLogs();
       showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#2563eb");
     }
 
     async function submitShop() {
       const user = getCurrentUser(); if (!user) return; const t = textDict[lang];
       if (user.frozen) { showPageMsg(t.errAccountFrozen, "#dc2626"); return; }
+      await refreshCurrentUserFromCloud();
       const shopName = document.getElementById("shop-select").value, pts = Number(document.getElementById("shop-pts").value), note = document.getElementById("shop-note").value.trim();
-      if (!pts || pts <= 0) { showPageMsg(t.errFill, "#dc2626"); return; }
+      if (!Number.isFinite(pts) || pts <= 0) { showPageMsg(t.errFill, "#dc2626"); return; }
       if (!checkAmountAndDailyLimit(user, "out", pts, () => submitShop())) return;
-      if (pts > Number(user.points ?? 0)) { showPageMsg(t.errLowPoint, "#dc2626"); return; }
-
+      const currentPts = Number(user.points ?? 0);
+      if (pts > currentPts) { showPageMsg(t.errLowPoint, "#dc2626"); return; }
       const txId = generateTxId(), timeStr = nowTime();
-      user.points = Number((Number(user.points ?? 0) - pts).toFixed(2));
-      user.logs.unshift({ category: "shop", txId, title: `Shop • ${shopName}`, gmail: "", amountText: `-${formatPt(pts)} PT`, isPlus: false, note, time: timeStr });
-      try { await fbPut(`users/${sanitizeGmailKey(user.gmail)}`, user); } catch (e) {}
-      await saveTxRecordToCloud({ txId, category: "shop", typeLabel: "Shop", senderName: user.name, senderGmail: user.gmail, recipientName: shopName, recipientGmail: "AAApay Shop", amount: pts, fee: 0, totalDeduct: pts, note, time: timeStr });
+      user.points = Number((currentPts - pts).toFixed(2));
+      user.logs.unshift({ category: "shop", txId, title: `Shop • ${shopName}`, amountText: `-${formatPt(pts)} PT`, isPlus: false, note, time: timeStr });
+      const norm = normalizeGmail(user.gmail); db.users[norm] = user;
+      try { await fbPut(`users/${sanitizeGmailKey(norm)}`, user); } catch (e) { showPageMsg(t.errNetwork, "#dc2626"); return; }
+      await saveTxRecordToCloud({ txId, category: "shop", typeLabel: "Shop", senderName: user.name, senderGmail: norm, recipientName: shopName, recipientGmail: shopName, amount: pts, fee: 0, totalDeduct: pts, note, time: timeStr });
       await recordUserDailyUsage(user, "out", pts);
       saveDB(); renderHome(); renderSubpageLogs();
-      showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#2563eb");
       document.getElementById("shop-pts").value = ""; document.getElementById("shop-note").value = "";
+      showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#2563eb");
     }
 
     function renderHome() {
-      const user = getCurrentUser(); if (!user) return; const t = textDict[lang];
-      document.getElementById("user-avatar").innerText = (user.name || "U").charAt(0).toUpperCase();
+      const user = getCurrentUser(); if (!user) return;
+      document.getElementById("user-avatar").innerText = (user.name || "U").trim().charAt(0).toUpperCase();
       document.getElementById("user-display-name").innerText = user.name || "User";
       document.getElementById("user-freeze-badge").style.display = user.frozen ? "inline-block" : "none";
       updateMaskedDisplays();
-      if (activePage === "profile") refreshProfileMenuSummary();
     }
 
     function renderSubpageLogs() {
-      const user = getCurrentUser(); const listEl = document.getElementById("subpage-log-list");
-      if (!user) return; const t = textDict[lang];
-      const filtered = (user.logs || []).filter(item => item.category === activePage);
+      const user = getCurrentUser(), listEl = document.getElementById("subpage-log-list"), t = textDict[lang];
+      if (!user) return;
+      const logs = Array.isArray(user.logs) ? user.logs : [];
+      const filtered = logs.filter(item => {
+        if (activePage === "send") return item.category === "send";
+        if (activePage === "withdraw") return item.category === "withdraw";
+        if (activePage === "receive") return item.category === "receive";
+        if (activePage === "topup") return item.category === "topup";
+        if (activePage === "p2p") return item.category === "p2p";
+        if (activePage === "shop") return item.category === "shop";
+        return false;
+      });
       if (filtered.length === 0) { listEl.innerHTML = `<div class="empty">${t.emptyLog}</div>`; return; }
       listEl.innerHTML = filtered.map(item => `
         <div class="log-item">
@@ -3967,10 +4120,7 @@
       `).join("");
     }
 
-    applyLanguage();
-    if (authTab === "register") switchAuthTab("register");
-    else switchAuthTab("login");
-    syncScreens();
+    applyLanguage(); syncScreens();
   </script>
 </body>
 </html>
