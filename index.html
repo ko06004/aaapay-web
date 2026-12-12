@@ -286,6 +286,8 @@
     .profile-row-btn.row-fees .profile-row-icon { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #ffffff; }
     .profile-row-btn.row-kyc .profile-row-icon { background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; }
     .profile-row-btn.row-cs .profile-row-icon { background: linear-gradient(135deg, #ec4899, #be185d); color: #ffffff; }
+    .profile-row-btn.row-staff-pin .profile-row-icon { background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff; }
+    .profile-row-btn.row-owner .profile-row-icon { background: linear-gradient(135deg, #dc2626, #7c3aed); color: #ffffff; }
 
     .profile-row-btn.danger-row { background: linear-gradient(90deg, #fff5f5 0%, #ffffff 100%); }
     .profile-row-btn.danger-row .profile-row-title { color: #b91c1c; }
@@ -994,7 +996,7 @@
     }
 
     .owner-vault-box {
-      margin-top: 12px;
+      margin-top: 4px;
       padding: 13px;
       border-radius: 15px;
       background: linear-gradient(145deg, #fffbeb 0%, #fef2f2 55%, #eff6ff 100%);
@@ -1391,6 +1393,24 @@
             <div class="profile-row-right"><span id="pm-current-lang-label">မြန်မာ</span> ›</div>
           </button>
 
+          <div class="profile-group-header" id="pm-group-management">ဝန်ထမ်း PIN နှင့် ပိုင်ရှင်အကောင့်</div>
+
+          <button type="button" class="profile-row-btn row-staff-pin" onclick="openStaffPinModal()">
+            <div class="profile-row-left">
+              <div class="profile-row-icon">🛡</div>
+              <div class="profile-row-title" id="pm-staff-pin">ဝန်ထမ်း PIN ပြောင်းရန် (Change Admin PIN)</div>
+            </div>
+            <div class="profile-row-right">›</div>
+          </button>
+
+          <button type="button" class="profile-row-btn row-owner" onclick="openOwnerAccountModal()">
+            <div class="profile-row-left">
+              <div class="profile-row-icon">👑</div>
+              <div class="profile-row-title" id="pm-owner-account">ပိုင်ရှင်အကောင့်ဝင်ရန် (Owner Vault &amp; PT)</div>
+            </div>
+            <div class="profile-row-right"><span id="pm-owner-status">PIN</span> ›</div>
+          </button>
+
           <div class="profile-group-header" id="pm-group-support">အကူအညီနှင့် အထောက်အပံ့</div>
 
           <button type="button" class="profile-row-btn row-cs" onclick="openCustomerServiceModal('customer')">
@@ -1424,6 +1444,92 @@
             </div>
             <div class="profile-row-right">›</div>
           </button>
+        </div>
+      </div>
+
+      <!-- Dedicated Staff PIN Change Modal (like Language Selector) -->
+      <div id="page-staff-pin" style="display:none;">
+        <div class="claim-voucher-card">
+          <div class="claim-voucher-title">🔑 ဝန်ထမ်း Admin PIN အသစ် ပြောင်းရန်</div>
+          <div class="claim-voucher-sub">ဝန်ထမ်းစစ်ဆေးရေးနေရာ ရှင်းလင်းစေရန် Admin PIN ပြောင်းခြင်းကို ဤနေရာတွင် သီးသန့်ထားရှိပါသည်။ PIN အသစ် (၄-၁၀ လုံး) ထည့်ပြီး ပြောင်းလဲနိုင်ပါသည်။</div>
+          <input type="text" id="staff-pin-modal-id" placeholder="ဝန်ထမ်းနံပါတ် (ဥပမာ STF-001)" style="background:#ffffff;">
+          <div class="secret-input-wrap">
+            <input type="password" inputmode="numeric" maxlength="10" id="staff-pin-modal-new" placeholder="Admin PIN အသစ် ထည့်ပါ (ဥပမာ 223344)" style="background:#ffffff;">
+            <button type="button" class="eye-toggle-btn" onclick="togglePasswordVisibility('staff-pin-modal-new', this)" title="Show/Hide">👁</button>
+          </div>
+          <button type="button" class="submit-btn" id="staff-pin-modal-btn" onclick="submitStaffPinFromModal()">Admin PIN အသစ် ပြောင်းမည်</button>
+        </div>
+      </div>
+
+      <!-- Dedicated Owner Account Modal (like Language Selector) -->
+      <div id="page-owner-account" style="display:none;">
+        <div class="owner-vault-box" id="owner-vault-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div class="admin-sec-title" style="margin-bottom:0; color:#92400e;">👑 ပိုင်ရှင်အကောင့်ဝင်ရန် (Owner PIN)</div>
+            <button type="button" class="small-btn danger" id="owner-vault-lock-btn" style="display:none; padding:5px 9px;" onclick="lockOwnerVault()">🔒 ပိတ်မည်</button>
+          </div>
+
+          <div id="owner-pin-gate">
+            <div style="font-size:11.5px; color:#78350f; margin-top:4px; line-height:1.45;">
+              စုစုပေါင်း အကောင့်အရေအတွက်၊ အကောင့်အားလုံးပေါင်း PT လက်ကျန်၊ ဝန်ဆောင်ခ စာရင်းချုပ် နှင့် <b>PT ချိန်ညှိခွင့်</b> ကို ဖွင့်ရန် <b>Owner PIN</b> ထည့်ပါ။
+            </div>
+            <div class="secret-input-wrap" style="margin-top:6px;">
+              <input type="password" inputmode="numeric" maxlength="10" id="owner-gate-pin" placeholder="Owner PIN ထည့်ပါ (Default: 998877)" style="background:#ffffff;">
+              <button type="button" class="eye-toggle-btn" onclick="togglePasswordVisibility('owner-gate-pin', this)" title="Show/Hide">👁</button>
+            </div>
+            <button type="button" class="submit-btn claim-btn" style="margin-top:8px; padding:10px; font-size:13.5px;" onclick="unlockOwnerVault()">Owner PIN စစ်ဆေးပြီး ပိုင်ရှင်အကောင့်ဝင်မည်</button>
+          </div>
+
+          <div id="owner-vault-unlocked" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-top:6px;">
+              <span style="font-size:11.5px; font-weight:700; color:#065f46;">✔ ပိုင်ရှင်အကောင့် ဝင်ပြီးပါပြီ</span>
+              <button type="button" class="small-btn success" style="padding:5px 10px;" onclick="refreshOwnerVaultSummary()">↻ စာရင်းပြန်တွက်</button>
+            </div>
+
+            <div class="owner-stat-grid">
+              <div class="owner-stat-card">
+                <div class="owner-stat-label">စုစုပေါင်း အကောင့်အရေအတွက်</div>
+                <div class="owner-stat-val" id="owner-total-accounts" style="color:#1d4ed8;">0</div>
+                <div style="font-size:10.5px; color:#64748b; margin-top:2px;" id="owner-account-breakdown">Active: 0 • Frozen: 0</div>
+              </div>
+
+              <div class="owner-stat-card">
+                <div class="owner-stat-label">အကောင့်အားလုံးပေါင်း PT</div>
+                <div class="owner-stat-val" id="owner-total-pts" style="color:#6d28d9;">0 PT</div>
+                <div style="font-size:10.5px; color:#64748b; margin-top:2px;">All User Wallets</div>
+              </div>
+
+              <div class="owner-stat-card full">
+                <div class="fee-pool-box" style="margin-top:0;">
+                  <div class="admin-sec-title" style="margin-bottom:0; color:#065f46;">💰 ရရှိထားသော ဝန်ဆောင်ခ စာရင်းချုပ် (Service Fee Pool)</div>
+                  <div class="fee-pool-balance-card">
+                    <span style="font-size:12.5px; font-weight:700; color:#1e293b;">စုစုပေါင်း ဝန်ဆောင်ခ လက်ကျန်:</span>
+                    <span class="fee-pool-total-amt" id="admin-fee-pool-total">0 PT</span>
+                  </div>
+                  <div id="admin-fee-pool-recent" class="io-box" style="background:#ffffff; border-color:#a7f3d0;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Owner-Only PT Balance Adjustment -->
+            <div class="io-box" style="margin-top:10px; background:#eff6ff; border-color:#93c5fd;">
+              <div class="io-box-title" style="color:#1e3a8a;">⚖️ အကောင့် လက်ကျန် PT ချိန်ညှိရန် (Owner သီးသန့်)</div>
+              <input type="email" id="owner-adj-gmail" placeholder="ချိန်ညှိမည့် အကောင့် Gmail (ဥပမာ user@gmail.com)" style="margin-top:4px; padding:8px 10px; font-size:12.5px; background:#ffffff;">
+              <div class="inline-row" style="margin-top:6px;">
+                <input type="number" id="owner-adj-pts" placeholder="လက်ကျန် PT အသစ် (ဥပမာ 1000)" style="background:#ffffff;">
+                <button type="button" class="small-btn" onclick="ownerAdjustUserPoints()">PT ချိန်ညှိ</button>
+              </div>
+              <div id="owner-adj-status" style="font-size:11.5px; font-weight:700; margin-top:5px;"></div>
+            </div>
+
+            <div class="io-box" style="margin-top:10px; background:#fffbeb; border-color:#fcd34d;">
+              <div class="io-box-title" style="color:#92400e;">🔑 Owner PIN အသစ် ပြောင်းရန်</div>
+              <div class="inline-row">
+                <input type="password" inputmode="numeric" maxlength="10" id="owner-new-pin-input" placeholder="Owner PIN အသစ် (၄-၁၀ လုံး)" style="background:#ffffff;">
+                <button type="button" class="small-btn amber" onclick="ownerChangePinDirect()">ပြောင်းမည်</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1695,13 +1801,13 @@
         <button class="submit-btn" id="shop-submit-btn" onclick="submitShop()">Shop PT ဖြင့် ငွေရှင်းမည်</button>
       </div>
 
-      <!-- Form D: Admin / Verification Panel -->
+      <!-- Form D: Admin / Verification Panel (Clean Staff Verification Only) -->
       <div id="page-admin-form" style="display:none;">
         <!-- Staff ID + Admin PIN Gate -->
         <div id="admin-auth-gate" class="admin-gate-card">
           <div class="admin-sec-title" style="color:#1e3a8a; font-size:14px;">🔐 Admin ဝင်ရောက်ရန် စစ်ဆေးခြင်း (Staff ID + PIN)</div>
           <div style="font-size:11.5px; color:#334155; margin-bottom:8px; line-height:1.45;">
-            စစ်ဆေးသူ <b>ဝန်ထမ်းနံပါတ် (Staff ID)</b> နှင့် <b>Admin PIN</b> နှစ်ခုလုံး မှန်ကန်မှသာ Admin စာမျက်နှာကို ဖွင့်ပေးပါမည်။
+            စစ်ဆေးသူ <b>ဝန်ထမ်းနံပါတ် (Staff ID)</b> နှင့် <b>Admin PIN</b> နှစ်ခုလုံး မှန်ကန်မှသာ ဝန်ထမ်းစစ်ဆေးရေး စာမျက်နှာကို ဖွင့်ပေးပါမည်။
           </div>
           <input type="text" id="admin-gate-staff-id" placeholder="ဝန်ထမ်းနံပါတ် (Staff ID) ထည့်ပါ (ဥပမာ STF-001)" style="margin-top:4px; background:#ffffff;">
           <div class="secret-input-wrap">
@@ -1711,7 +1817,7 @@
           <button type="button" class="submit-btn" id="admin-gate-unlock-btn" onclick="verifyAdminGateAndUnlock()">Staff ID နှင့် PIN စစ်ဆေးပြီး ဝင်မည်</button>
         </div>
 
-        <!-- Unlocked Admin Dashboard -->
+        <!-- Unlocked Clean Staff Verification Dashboard -->
         <div id="admin-unlocked-content" style="display:none;">
           <div class="admin-section" style="background: linear-gradient(145deg, #eff6ff 0%, #f5f3ff 100%); border-color:#93c5fd;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -1719,77 +1825,6 @@
               <div style="display:flex; gap:6px;">
                 <button type="button" class="small-btn" onclick="openCustomerServiceModal('staff')">🎧 Staff CS</button>
                 <button type="button" class="small-btn danger" onclick="lockAdminPanel()">🔒 Lock</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Direct Admin PIN Change Box inside Admin Panel -->
-          <div class="admin-section" style="background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%); border-color:#f59e0b;">
-            <div class="admin-sec-title" style="color:#92400e;">🔑 Admin PIN အသစ် ပြောင်းရန်</div>
-            <div style="font-size:11.5px; color:#78350f; margin-bottom:6px; line-height:1.4;">
-              Admin PIN အသစ် (၄-၁၀ လုံး) ထည့်ပြီး ခလုပ်နှိပ်ပါက ချက်ချင်းပြောင်းလဲသွားပါမည်။
-            </div>
-            <div class="inline-row">
-              <input type="password" inputmode="numeric" maxlength="10" id="admin-direct-new-pin" placeholder="Admin PIN အသစ် ထည့်ပါ (ဥပမာ 223344)" style="background:#ffffff;">
-              <button type="button" class="small-btn amber" id="admin-direct-change-pin-btn" onclick="adminChangePinDirect()">PIN ပြောင်းမည်</button>
-            </div>
-          </div>
-
-          <!-- App Owner Protected Summary Vault (Owner PIN Required) -->
-          <div class="owner-vault-box" id="owner-vault-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-              <div class="admin-sec-title" style="margin-bottom:0; color:#92400e;">👑 App ပိုင်ရှင် စာရင်းချုပ် (Owner PIN သီးသန့်)</div>
-              <button type="button" class="small-btn danger" id="owner-vault-lock-btn" style="display:none; padding:5px 9px;" onclick="lockOwnerVault()">🔒 ပိတ်မည်</button>
-            </div>
-
-            <div id="owner-pin-gate">
-              <div style="font-size:11.5px; color:#78350f; margin-top:4px; line-height:1.45;">
-                စုစုပေါင်း အကောင့်အရေအတွက်၊ အကောင့်အားလုံးပေါင်း PT လက်ကျန် နှင့် ဝန်ဆောင်ခ စာရင်းချုပ်ကို ကြည့်ရန် <b>Owner PIN</b> ထည့်ပါ။
-              </div>
-              <div class="secret-input-wrap" style="margin-top:6px;">
-                <input type="password" inputmode="numeric" maxlength="10" id="owner-gate-pin" placeholder="Owner PIN ထည့်ပါ (Default: 998877)" style="background:#ffffff;">
-                <button type="button" class="eye-toggle-btn" onclick="togglePasswordVisibility('owner-gate-pin', this)" title="Show/Hide">👁</button>
-              </div>
-              <button type="button" class="submit-btn claim-btn" style="margin-top:8px; padding:10px; font-size:13.5px;" onclick="unlockOwnerVault()">Owner PIN စစ်ဆေးပြီး စာရင်းချုပ် ကြည့်မည်</button>
-            </div>
-
-            <div id="owner-vault-unlocked" style="display:none;">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-top:6px;">
-                <span style="font-size:11.5px; font-weight:700; color:#065f46;">✔ Owner အတည်ပြုပြီးပါပြီ</span>
-                <button type="button" class="small-btn success" style="padding:5px 10px;" onclick="refreshOwnerVaultSummary()">↻ စာရင်းပြန်တွက်</button>
-              </div>
-
-              <div class="owner-stat-grid">
-                <div class="owner-stat-card">
-                  <div class="owner-stat-label">စုစုပေါင်း အကောင့်အရေအတွက်</div>
-                  <div class="owner-stat-val" id="owner-total-accounts" style="color:#1d4ed8;">0</div>
-                  <div style="font-size:10.5px; color:#64748b; margin-top:2px;" id="owner-account-breakdown">Active: 0 • Frozen: 0</div>
-                </div>
-
-                <div class="owner-stat-card">
-                  <div class="owner-stat-label">အကောင့်အားလုံးပေါင်း PT</div>
-                  <div class="owner-stat-val" id="owner-total-pts" style="color:#6d28d9;">0 PT</div>
-                  <div style="font-size:10.5px; color:#64748b; margin-top:2px;">All User Wallets</div>
-                </div>
-
-                <div class="owner-stat-card full">
-                  <div class="fee-pool-box" style="margin-top:0;">
-                    <div class="admin-sec-title" style="margin-bottom:0; color:#065f46;">💰 ရရှိထားသော ဝန်ဆောင်ခ စာရင်းချုပ် (Service Fee Pool)</div>
-                    <div class="fee-pool-balance-card">
-                      <span style="font-size:12.5px; font-weight:700; color:#1e293b;">စုစုပေါင်း ဝန်ဆောင်ခ လက်ကျန်:</span>
-                      <span class="fee-pool-total-amt" id="admin-fee-pool-total">0 PT</span>
-                    </div>
-                    <div id="admin-fee-pool-recent" class="io-box" style="background:#ffffff; border-color:#a7f3d0;"></div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="io-box" style="margin-top:10px; background:#fffbeb; border-color:#fcd34d;">
-                <div class="io-box-title" style="color:#92400e;">🔑 Owner PIN အသစ် ပြောင်းရန်</div>
-                <div class="inline-row">
-                  <input type="password" inputmode="numeric" maxlength="10" id="owner-new-pin-input" placeholder="Owner PIN အသစ် (၄-၁၀ လုံး)" style="background:#ffffff;">
-                  <button type="button" class="small-btn amber" onclick="ownerChangePinDirect()">ပြောင်းမည်</button>
-                </div>
               </div>
             </div>
           </div>
@@ -1845,10 +1880,6 @@
             <div class="inline-row" style="margin-top:8px;">
               <button class="small-btn danger" id="admin-freeze-btn" onclick="adminToggleFreeze(true)">Freeze (ပိတ်)</button>
               <button class="small-btn success" id="admin-unfreeze-btn" onclick="adminToggleFreeze(false)">Unfreeze (ဖွင့်)</button>
-            </div>
-            <div class="inline-row" style="margin-top:8px;">
-              <input type="number" id="admin-set-pts" placeholder="လက်ကျန် PT အသစ် (ဥပမာ 1000)">
-              <button class="small-btn" id="admin-pts-btn" onclick="adminUpdatePoints()">PT ချိန်ညှိ</button>
             </div>
           </div>
 
@@ -1949,7 +1980,11 @@
         kycLv1Badge: "KYC Level 1 • ၅ သိန်း/နေ့", kycLv2Badge: "KYC Level 2 • ၅၀ သိန်း/နေ့", kycLv3Badge: "KYC Level 3 • ၅၀၀ သိန်း/နေ့",
         dailyInLabel: "ယနေ့ အသွင်း (Daily In):", dailyOutLabel: "ယနေ့ အထုတ် (Daily Out):",
         profileTitle: "ပရိုဖိုင်နှင့် စက်တင်", pmChangePw: "ပတ်စဝှက်ပြောင်း (Change PIN / Password)",
-        pmLang: "ဘာသာစကားပြောင်းရန် (မြန်မာ / EN / 中文)", pmGroupSupport: "အကူအညီနှင့် အထောက်အပံ့", pmCustomerService: "Customer Service Support",
+        pmLang: "ဘာသာစကားပြောင်းရန် (မြန်မာ / EN / 中文)",
+        pmGroupManagement: "ဝန်ထမ်း PIN နှင့် ပိုင်ရှင်အကောင့်",
+        pmStaffPin: "ဝန်ထမ်း PIN ပြောင်းရန် (Change Admin PIN)",
+        pmOwnerAccount: "ပိုင်ရှင်အကောင့်ဝင်ရန် (Owner Vault & PT)",
+        pmGroupSupport: "အကူအညီနှင့် အထောက်အပံ့", pmCustomerService: "Customer Service Support",
         pmRulesFees: "သတ်မှတ်ချက်နှင့် ဝန်ဆောင်ခများ", pmKyc: "KYC အဆင့် (Level 1 / Level 2 / Level 3)",
         changePwTitle: "ပတ်စဝှက်ပြောင်းရန်", cpwOldPh: "လက်ရှိ PIN / Password", cpwNewPinPh: "PIN အသစ် (၄-၆ လုံး)",
         cpwNewPwPh: "Password အသစ် (၆ လုံးအထက်)", cpwBtn: "ပတ်စဝှက်ပြောင်းမည်", cpwWrongOld: "လက်ရှိ PIN / Password မှားနေပါသည်။",
@@ -1978,7 +2013,7 @@
         errDailyOutLimitLv3: "Level 3 တစ်ရက် အထုတ်ကန့်သတ်ချက် 50,000,000 PT (၅၀၀ သိန်း) ကျော်လွန်နေပါသည်။",
         send: "PTလွှဲ", subSend: "Gmail / PIN", withdraw: "PTထုတ်", subWithdraw: "TxID + PIN",
         receive: "PTလက်ခံ", subReceive: "QR / Scan", topup: "ဖုန်းဘေဖြည့်", subTopup: "MPT / Atom / U9",
-        p2p: "P2P", shop: "Shop", admin: "Admin / စစ်ဆေးရေး", adminEntryBtn: "🔐 Admin / စစ်ဆေး",
+        p2p: "P2P", shop: "Shop", admin: "ဝန်ထမ်း စစ်ဆေးရေး", adminEntryBtn: "🔐 Admin / စစ်ဆေး",
         qrTabMy: "ကျွန်ုပ်QR", qrTabScan: "ဖတ်", qrReceiveTitle: "PT လက်ခံရန် QR Code",
         qrReceiveSub: "ပေးပို့သူမှ ဤ QR Code ကို Scan ဖတ်၍ Gmail ဖြင့် PT လွှဲနိုင်ပါသည်။", qrCopyGmailBtn: "Gmail Copy", qrSaveImgBtn: "QR သိမ်းမည်",
         qrCopiedMsg: "Gmail ကူးယူပြီးပါပြီ။", qrScanTitle: "QR ဖတ်ပါ", qrScanSub: "QR ကုဒ်ကို ဘောင်အတွင်း ချိန်ပါ",
@@ -2013,7 +2048,7 @@
         adminStaffRequired: "စစ်ဆေးသူ ဝန်ထမ်းနံပါတ် (Staff ID) အရင်ထည့်ပါ (ဥပမာ STF-001)။",
         adminPinRequired: "Admin PIN ထည့်ပါ။", adminGateWrong: "ဝန်ထမ်းနံပါတ် (Staff ID) သို့မဟုတ် Admin PIN မှားနေပါသည်။",
         adminPinNewInvalid: "PIN အသစ်ကို အနည်းဆုံး ၄ လုံးမှ ၁၀ လုံးအတွင်း ထည့်ပါ။",
-        adminPinChangedOk: "Admin PIN အသစ် ပြောင်းလဲပြီးပါပြီ။",
+        adminPinChangedOk: "ဝန်ထမ်း Admin PIN အသစ် ပြောင်းလဲပြီးပါပြီ။",
         ownerPinRequired: "Owner PIN ထည့်ပါ။", ownerGateWrong: "Owner PIN မှားနေပါသည်။",
         ownerPinChangedOk: "Owner PIN အသစ် ပြောင်းလဲပြီးပါပြီ။",
         adminFrozenOk: "အကောင့်ကို Freeze (ပိတ်) လိုက်ပါပြီ။", adminUnfrozenOk: "အကောင့်ကို Unfreeze (ပြန်ဖွင့်) လိုက်ပါပြီ။",
@@ -2037,6 +2072,9 @@
         kycLv1Badge: "KYC Level 1 • 500K/day", kycLv2Badge: "KYC Level 2 • 5M/day", kycLv3Badge: "KYC Level 3 • 50M/day",
         dailyInLabel: "Daily In Today:", dailyOutLabel: "Daily Out Today:", profileTitle: "Profile & Settings",
         pmChangePw: "Change PIN / Password", pmLang: "Language (မြန်မာ / EN / 中文)",
+        pmGroupManagement: "Staff PIN & Owner Account",
+        pmStaffPin: "Change Staff PIN (Admin PIN)",
+        pmOwnerAccount: "Owner Account Login (Vault & PT)",
         pmGroupSupport: "Help & Support", pmCustomerService: "Customer Service Support", pmRulesFees: "Limits & Service Fees",
         pmKyc: "KYC Tier (Level 1 / Level 2 / Level 3)", changePwTitle: "Change Password", cpwOldPh: "Current PIN / Password",
         cpwNewPinPh: "New PIN (4-6 digits)", cpwNewPwPh: "New Password (min 6 chars)", cpwBtn: "Update Password",
@@ -2058,7 +2096,7 @@
         errDailyOutLimitLv2: "Level 2 daily Out limit (5,000,000 PT) exceeded.", errDailyOutLimitLv3: "Level 3 daily Out limit (50,000,000 PT) exceeded.",
         send: "Send PT", subSend: "Gmail / PIN", withdraw: "Withdraw PT", subWithdraw: "TxID + PIN", receive: "Receive PT",
         subReceive: "QR / Scan", topup: "Mobile Top-up", subTopup: "MPT / Atom / U9", p2p: "P2P", shop: "Shop",
-        admin: "Admin / Support", adminEntryBtn: "🔐 Admin / Support", qrTabMy: "My QR", qrTabScan: "Scan",
+        admin: "Staff Verification", adminEntryBtn: "🔐 Admin / စစ်ဆေး", qrTabMy: "My QR", qrTabScan: "Scan",
         qrReceiveTitle: "Receive PT QR Code", qrReceiveSub: "Scan this QR code to send PT via Gmail.", qrCopyGmailBtn: "Copy Gmail",
         qrSaveImgBtn: "Save QR", qrCopiedMsg: "Gmail copied.", qrScanTitle: "Scan QR", qrScanSub: "Align QR code inside frame",
         qrTorchBtn: "Torch", qrGalleryBtn: "Photo", qrRestartCamBtn: "Restart Camera", qrManualGmailPh: "Enter Gmail",
@@ -2104,8 +2142,13 @@
         logoutBtn: "退出", pointLabel: "积分余额", frozenBadge: "账号已冻结", errAccountFrozen: "账号已冻结。",
         kycLv1Badge: "KYC Level 1", kycLv2Badge: "KYC Level 2", kycLv3Badge: "KYC Level 3",
         dailyInLabel: "今日转入:", dailyOutLabel: "今日转出:", profileTitle: "个人资料与设置",
-        pmChangePw: "修改 PIN / 密码", pmLang: "语言设置", pmGroupSupport: "帮助与支持",
-        pmCustomerService: "客服支持", pmRulesFees: "限额与手续费", pmKyc: "KYC 等级", changePwTitle: "修改密码",
+        pmChangePw: "修改 PIN / 密码", pmLang: "语言设置",
+        pmGroupManagement: "员工 PIN 与店主账号",
+        pmStaffPin: "修改员工 PIN",
+        pmOwnerAccount: "店主账号登录",
+        pmGroupSupport: "帮助与支持",
+        pmCustomerService: "客服支持", pmRulesFees: "限额与手续费",
+        pmKyc: "KYC 等级", changePwTitle: "修改密码",
         cpwOldPh: "当前 PIN / 密码", cpwNewPinPh: "新 PIN", cpwNewPwPh: "新密码", cpwBtn: "确认修改",
         cpwWrongOld: "当前密码错误。", cpwSuccess: "修改成功。",
         langModalTitle: "选择语言", langModalSub: "မြန်မာ / English / 中文",
@@ -2117,13 +2160,13 @@
         errAddrRequired: "请填写地址。", errFaceRequired: "请先完成人脸扫描。", faceScanning: "扫描中...",
         faceScanDone: "扫描完成。", faceCamError: "无法打开相机。", kycApprovedLv2: "Level 2 已通过。",
         kycApprovedLv3: "Level 3 已通过。", errOverMillionNeedLv2: "超过 1,000,000 PT 需 Level 2/3 及人脸扫描。",
-        errOverMillionNeedFace: "超过 1,000,000 PT 需人脸扫描。", errDailyInLimitLv1: "超出 Level 1 转入限额。",
-        errDailyInLimitLv2: "超出 Level 2 转入限额。", errDailyInLimitLv3: "超出 Level 3 转入限额。",
-        errDailyOutLimitLv1: "超出 Level 1 转出限额。", errDailyOutLimitLv2: "超出 Level 2 转出限额。",
-        errDailyOutLimitLv3: "超出 Level 3 转出限额。", send: "转账 PT", subSend: "Gmail / PIN", withdraw: "提取 PT",
-        subWithdraw: "TxID + PIN", receive: "收款 PT", subReceive: "QR / Scan", topup: "手机充值", subTopup: "MPT / Atom / U9",
-        p2p: "P2P", shop: "商城", admin: "管理 / 核查", adminEntryBtn: "🔐 管理 / 核查", qrTabMy: "我的二维码",
-        qrTabScan: "扫一扫", qrReceiveTitle: "收款二维码", qrReceiveSub: "扫码转账 PT。", qrCopyGmailBtn: "复制 Gmail",
+        errOverMillionNeedFace: "超过 1,000,000 PT 需人脸扫描。", errDailyInLimitLv1: "超出 Level 1 转入限额。", errDailyInLimitLv2: "超出 Level 2 转入限额。",
+        errDailyInLimitLv3: "超出 Level 3 转入限额。", errDailyOutLimitLv1: "超出 Level 1 转出限额。",
+        errDailyOutLimitLv2: "超出 Level 2 转出限额。", errDailyOutLimitLv3: "超出 Level 3 转出限额。", send: "转账 PT",
+        subSend: "Gmail / PIN", withdraw: "提取 PT", subWithdraw: "TxID + PIN", receive: "收款 PT",
+        subReceive: "QR / Scan", topup: "手机充值", subTopup: "MPT / Atom / U9", p2p: "P2P", shop: "商城",
+        admin: "员工核查", adminEntryBtn: "🔐 管理 / 核查", qrTabMy: "我的二维码", qrTabScan: "扫一扫",
+        qrReceiveTitle: "收款二维码", qrReceiveSub: "扫码转账 PT。", qrCopyGmailBtn: "复制 Gmail",
         qrSaveImgBtn: "保存二维码", qrCopiedMsg: "已复制。", qrScanTitle: "扫描二维码", qrScanSub: "对准二维码",
         qrTorchBtn: "手电筒", qrGalleryBtn: "相册", qrRestartCamBtn: "重启相机", qrManualGmailPh: "输入 Gmail",
         qrUseGmailBtn: "转账 PT", qrStartingCam: "启动相机...", qrCamReady: "请对准二维码。",
@@ -2185,14 +2228,28 @@
       return DEFAULT_OWNER_PIN;
     }
 
-    async function adminChangePinDirect() {
+    function openStaffPinModal() {
+      stopQrCamera(); stopFaceCamera();
       const t = textDict[lang];
-      if (!getStaffId()) {
-        showPageMsg(t.adminStaffRequired, "#dc2626");
-        return;
-      }
-      const inp = document.getElementById("admin-direct-new-pin");
-      const newPin = (inp ? inp.value : "").trim();
+      activePage = "staff_pin";
+      hideAllSubpagePanels();
+      document.getElementById("subpage-title").innerText = t.pmStaffPin;
+      const idInp = document.getElementById("staff-pin-modal-id");
+      const newInp = document.getElementById("staff-pin-modal-new");
+      if (idInp) idInp.value = getStaffId() || "";
+      if (newInp) newInp.value = "";
+      document.getElementById("page-staff-pin").style.display = "block";
+      document.getElementById("subpage-overlay").style.display = "block";
+    }
+
+    async function submitStaffPinFromModal() {
+      const t = textDict[lang];
+      const idInp = document.getElementById("staff-pin-modal-id");
+      const newInp = document.getElementById("staff-pin-modal-new");
+      const staffVal = (idInp ? idInp.value : "").trim().toUpperCase();
+      const newPin = (newInp ? newInp.value : "").trim();
+
+      if (staffVal) saveStaffIdValue(staffVal);
       if (!newPin || newPin.length < 4 || newPin.length > 10) {
         showPageMsg(t.adminPinNewInvalid, "#dc2626");
         return;
@@ -2203,9 +2260,20 @@
         await fbPut("admin_config/pin", newPin);
       } catch (e) {}
 
-      if (inp) inp.value = "";
+      if (newInp) newInp.value = "";
       await appendStaffAuditLog("Changed Admin PIN", "admin_config/pin");
       showPageMsg(t.adminPinChangedOk, "#15803d");
+    }
+
+    function openOwnerAccountModal() {
+      stopQrCamera(); stopFaceCamera();
+      const t = textDict[lang];
+      activePage = "owner_account";
+      hideAllSubpagePanels();
+      document.getElementById("subpage-title").innerText = t.pmOwnerAccount;
+      document.getElementById("page-owner-account").style.display = "block";
+      syncOwnerVaultUi();
+      document.getElementById("subpage-overlay").style.display = "block";
     }
 
     async function ownerChangePinDirect() {
@@ -2232,12 +2300,18 @@
       const gateEl = document.getElementById("owner-pin-gate");
       const unlockedEl = document.getElementById("owner-vault-unlocked");
       const lockBtn = document.getElementById("owner-vault-lock-btn");
+      const statusBadge = document.getElementById("pm-owner-status");
+      if (statusBadge) statusBadge.innerText = ownerVaultVerified ? "OPEN" : "PIN";
       if (!gateEl || !unlockedEl) return;
 
       if (ownerVaultVerified) {
         gateEl.style.display = "none";
         unlockedEl.style.display = "block";
         if (lockBtn) lockBtn.style.display = "inline-block";
+        const adjGmailInp = document.getElementById("owner-adj-gmail");
+        if (adjGmailInp && adminLoadedUser && adminLoadedUser.gmail && !adjGmailInp.value.trim()) {
+          adjGmailInp.value = normalizeGmail(adminLoadedUser.gmail);
+        }
         refreshOwnerVaultSummary();
       } else {
         gateEl.style.display = "block";
@@ -2245,6 +2319,8 @@
         if (lockBtn) lockBtn.style.display = "none";
         const pinInp = document.getElementById("owner-gate-pin");
         if (pinInp) pinInp.value = "";
+        const stEl = document.getElementById("owner-adj-status");
+        if (stEl) stEl.innerText = "";
       }
     }
 
@@ -2267,12 +2343,67 @@
       if (pinInp) pinInp.value = "";
       showPageMsg("", "#15803d");
       syncOwnerVaultUi();
-      await appendStaffAuditLog("Owner Unlocked Summary Vault", "owner_vault");
+      await appendStaffAuditLog("Owner Logged Into Vault", "owner_vault");
     }
 
     function lockOwnerVault() {
       ownerVaultVerified = false;
       syncOwnerVaultUi();
+    }
+
+    async function ownerAdjustUserPoints() {
+      const t = textDict[lang];
+      const stEl = document.getElementById("owner-adj-status");
+      if (!ownerVaultVerified) {
+        showPageMsg(t.ownerPinRequired, "#dc2626");
+        return;
+      }
+      const gmailInp = document.getElementById("owner-adj-gmail");
+      const ptsInp = document.getElementById("owner-adj-pts");
+      const emailNorm = normalizeGmail(gmailInp ? gmailInp.value : "");
+      const newPts = Number(ptsInp ? ptsInp.value : NaN);
+
+      if (!emailNorm || !emailNorm.includes("@")) {
+        if (stEl) { stEl.style.color = "#dc2626"; stEl.innerText = t.errGmailInvalid; }
+        return;
+      }
+      if (!Number.isFinite(newPts) || newPts < 0) {
+        if (stEl) { stEl.style.color = "#dc2626"; stEl.innerText = t.errFill; }
+        return;
+      }
+
+      let targetU = null;
+      const key = sanitizeGmailKey(emailNorm);
+      try {
+        const cloudU = await fbGet(`users/${key}`);
+        if (cloudU) targetU = { ...cloudU, gmail: normalizeGmail(cloudU.gmail || emailNorm) };
+      } catch (e) {}
+      if (!targetU && db.users[emailNorm]) targetU = { ...db.users[emailNorm], gmail: emailNorm };
+
+      if (!targetU) {
+        if (stEl) { stEl.style.color = "#dc2626"; stEl.innerText = t.adminAccNotFound; }
+        return;
+      }
+
+      targetU.points = Number(newPts.toFixed(2));
+      targetU.logs = Array.isArray(targetU.logs) ? targetU.logs : [];
+      db.users[emailNorm] = targetU;
+      if (adminLoadedUser && normalizeGmail(adminLoadedUser.gmail) === emailNorm) {
+        adminLoadedUser = targetU;
+        renderAdminAccountCard(targetU);
+      }
+
+      try { await fbPut(`users/${key}`, targetU); } catch (e) {}
+      saveDB();
+      renderHome();
+      await refreshOwnerVaultSummary();
+      await appendStaffAuditLog(`Owner Adjusted PT -> ${formatPt(newPts)} PT`, emailNorm);
+
+      if (stEl) {
+        stEl.style.color = "#15803d";
+        stEl.innerText = `✔ ${emailNorm} လက်ကျန်ကို ${formatPt(newPts)} PT သို့ ချိန်ညှိပြီးပါပြီ။`;
+      }
+      showPageMsg(t.adminPtsOk, "#2563eb");
     }
 
     async function refreshOwnerVaultSummary() {
@@ -2334,7 +2465,6 @@
         unlockedEl.style.display = "block";
         if (staffBadge) staffBadge.innerText = currentStaff;
         renderStaffLogs();
-        syncOwnerVaultUi();
       } else {
         gateEl.style.display = "block";
         unlockedEl.style.display = "none";
@@ -2370,7 +2500,6 @@
 
       saveStaffIdValue(staffVal);
       adminSessionVerified = true;
-      ownerVaultVerified = false;
       if (pinInp) pinInp.value = "";
       showPageMsg("", "#15803d");
       syncAdminGateUi();
@@ -2379,7 +2508,6 @@
 
     function lockAdminPanel() {
       adminSessionVerified = false;
-      ownerVaultVerified = false;
       adminLoadedUser = null;
       renderAdminAccountCard(null);
       syncAdminGateUi();
@@ -3021,6 +3149,8 @@
 
     function hideAllSubpagePanels() {
       document.getElementById("page-profile-menu").style.display = "none";
+      document.getElementById("page-staff-pin").style.display = "none";
+      document.getElementById("page-owner-account").style.display = "none";
       document.getElementById("page-customer-service").style.display = "none";
       document.getElementById("page-change-pw").style.display = "none";
       document.getElementById("page-lang-select").style.display = "none";
@@ -3047,6 +3177,8 @@
       document.getElementById("pm-user-name").innerText = user.name || "User";
       document.getElementById("pm-current-lang-label").innerText = lang === "mm" ? "မြန်မာ" : (lang === "zh" ? "中文" : "EN");
       document.getElementById("pm-kyc-cur").innerText = `Lv.${limits.level}`;
+      const ownerSt = document.getElementById("pm-owner-status");
+      if (ownerSt) ownerSt.innerText = ownerVaultVerified ? "OPEN" : "PIN";
 
       const badge = document.getElementById("pm-kyc-badge");
       if (limits.level === 3) { badge.className = "kyc-pill lv3"; badge.innerText = t.kycLv3Badge; }
@@ -3689,7 +3821,8 @@
       }
 
       adminLoadedUser = found;
-      document.getElementById("admin-set-pts").value = Number(found.points ?? 0);
+      const adjGmailInp = document.getElementById("owner-adj-gmail");
+      if (adjGmailInp) adjGmailInp.value = emailNorm;
       renderAdminAccountCard(found);
       showPageMsg("", "#2563eb");
     }
@@ -3706,23 +3839,6 @@
       saveDB(); renderAdminAccountCard(adminLoadedUser); renderHome();
       await appendStaffAuditLog(shouldFreeze ? "Freeze Account" : "Unfreeze Account", norm);
       showPageMsg(shouldFreeze ? t.adminFrozenOk : t.adminUnfrozenOk, shouldFreeze ? "#dc2626" : "#15803d");
-    }
-
-    async function adminUpdatePoints() {
-      const t = textDict[lang];
-      if (!adminLoadedUser) { showPageMsg(t.adminSelectAccFirst, "#dc2626"); return; }
-      if (!getStaffId()) { showPageMsg(t.adminStaffRequired, "#dc2626"); return; }
-
-      const newPts = Number(document.getElementById("admin-set-pts").value);
-      if (!Number.isFinite(newPts) || newPts < 0) { showPageMsg(t.errFill, "#dc2626"); return; }
-
-      const norm = normalizeGmail(adminLoadedUser.gmail);
-      adminLoadedUser.points = Number(newPts.toFixed(2));
-      db.users[norm] = adminLoadedUser;
-      try { await fbPut(`users/${sanitizeGmailKey(norm)}`, adminLoadedUser); } catch (e) {}
-      saveDB(); renderAdminAccountCard(adminLoadedUser); renderHome();
-      await appendStaffAuditLog(`Adjust PT Balance -> ${formatPt(newPts)} PT`, norm);
-      showPageMsg(t.adminPtsOk, "#2563eb");
     }
 
     function calcSendFee(pts) {
@@ -3878,6 +3994,9 @@
 
       document.getElementById("pm-change-pw").innerText = t.pmChangePw;
       document.getElementById("pm-lang").innerText = t.pmLang;
+      document.getElementById("pm-group-management").innerText = t.pmGroupManagement;
+      document.getElementById("pm-staff-pin").innerText = t.pmStaffPin;
+      document.getElementById("pm-owner-account").innerText = t.pmOwnerAccount;
       document.getElementById("pm-group-support").innerText = t.pmGroupSupport;
       document.getElementById("pm-customer-service").innerText = t.pmCustomerService;
       document.getElementById("pm-rules-fees").innerText = t.pmRulesFees;
@@ -3930,6 +4049,10 @@
       if (activePage === "profile") {
         document.getElementById("subpage-title").innerText = t.profileTitle;
         refreshProfileMenuSummary();
+      } else if (activePage === "staff_pin") {
+        document.getElementById("subpage-title").innerText = t.pmStaffPin;
+      } else if (activePage === "owner_account") {
+        document.getElementById("subpage-title").innerText = t.pmOwnerAccount;
       } else if (t[activePage]) {
         document.getElementById("subpage-title").innerText = t[activePage];
         document.getElementById("subpage-history-title").innerText = t.pageHistoryPrefix + t[activePage];
@@ -3972,40 +4095,74 @@
       if (!gmail || !gmail.includes("@")) { showAuthMsg(t.errGmailInvalid, "#dc2626"); return; }
       if (newPin.length < 4 || newPw.length < 6) { showAuthMsg(t.errPinPasswordFill, "#dc2626"); return; }
 
-      let user = db.users[gmail];
+      let targetUser = null;
+      const gKey = sanitizeGmailKey(gmail);
       try {
-        const cloudU = await fbGet(`users/${sanitizeGmailKey(gmail)}`);
-        if (cloudU) user = { ...user, ...cloudU, gmail };
+        const cloudU = await fbGet(`users/${gKey}`);
+        if (cloudU) targetUser = { ...cloudU, gmail };
       } catch (e) {}
+      if (!targetUser && db.users[gmail]) targetUser = { ...db.users[gmail], gmail };
+      if (!targetUser) { showAuthMsg(t.errLoginFail, "#dc2626"); return; }
 
-      if (!user) { showAuthMsg(t.errLoginFail, "#dc2626"); return; }
+      targetUser.pin = newPin;
+      targetUser.password = newPw;
+      targetUser.mustSetOwnSecretAfterReset = false;
+      db.users[gmail] = targetUser;
+      try { await fbPut(`users/${gKey}`, targetUser); } catch (e) {}
 
-      user.pin = newPin;
-      user.password = newPw;
-      user.mustSetOwnSecretAfterReset = false;
-      user.logs = Array.isArray(user.logs) ? user.logs : [];
-      user.points = Number(user.points ?? INITIAL_POINTS);
-
-      db.users[gmail] = user;
-      try { await fbPut(`users/${sanitizeGmailKey(gmail)}`, user); } catch (e) {}
-
-      currentGmail = gmail;
+      await clearCustomerServiceChatsForGmail(gmail);
+      currentGmail = gmail; saveDB();
       pendingPostResetGmail = null;
-      revealHomeGmail = false; revealProfileGmail = false; revealBalance = false;
-      saveDB();
-
       document.getElementById("post-reset-setup-box").style.display = "none";
-      document.getElementById("post-reset-pin").value = "";
-      document.getElementById("post-reset-password").value = "";
-      document.getElementById("login-gmail").value = "";
       document.getElementById("login-secret").value = "";
-      showAuthMsg("Password / PIN အသစ်ကို အတည်မှတ်ပြီးပါပြီ။ နောက်တစ်ခါ ဤ Password / PIN ဖြင့် ဝင်/လွှဲနိုင်ပါသည်။", "#15803d");
-      syncScreens();
+      showAuthMsg("", "#15803d");
+      openApp();
+    }
+
+    async function doLogin() {
+      const t = textDict[lang];
+      const gmail = normalizeGmail(document.getElementById("login-gmail").value);
+      const secret = document.getElementById("login-secret").value.trim();
+
+      if (!gmail || !gmail.includes("@")) { showAuthMsg(t.errGmailInvalid, "#dc2626"); return; }
+      if (!secret) { showAuthMsg(t.errAuthFill, "#dc2626"); return; }
+
+      let foundUser = null;
+      const gKey = sanitizeGmailKey(gmail);
+      try {
+        const cloudUser = await fbGet(`users/${gKey}`);
+        if (cloudUser) { foundUser = { ...cloudUser, gmail: normalizeGmail(cloudUser.gmail || gmail) }; db.users[gmail] = foundUser; saveDB(); }
+      } catch (e) {}
+      if (!foundUser && db.users[gmail]) foundUser = { ...db.users[gmail], gmail };
+
+      if (!foundUser) { showAuthMsg(t.errLoginFail, "#dc2626"); return; }
+
+      const matchesSecret = (foundUser.pin && secret === String(foundUser.pin)) || (foundUser.password && secret === String(foundUser.password));
+      if (!matchesSecret) { showAuthMsg(t.errLoginFail, "#dc2626"); return; }
+
+      foundUser.logs = Array.isArray(foundUser.logs) ? foundUser.logs : [];
+      foundUser.points = Number(foundUser.points ?? INITIAL_POINTS);
+      foundUser.kycLevel = getUserKycLevel(foundUser);
+      db.users[gmail] = foundUser; saveDB();
+
+      if (foundUser.mustSetOwnSecretAfterReset) {
+        pendingPostResetGmail = gmail;
+        document.getElementById("post-reset-setup-box").style.display = "block";
+        document.getElementById("post-reset-pin").value = foundUser.pin || "";
+        document.getElementById("post-reset-password").value = foundUser.password || "";
+        showAuthMsg("Admin Reset အပြီး ဖြစ်ပါသည်။ သင်ထည့်ချင်သော Password / PIN အသစ် ထည့်ပြီး အတည်မှတ်ပါ။", "#1e3a8a");
+        return;
+      }
+
+      await clearCustomerServiceChatsForGmail(gmail);
+      currentGmail = gmail; saveDB();
+      document.getElementById("login-secret").value = ""; showAuthMsg("", "#15803d");
+      openApp();
     }
 
     async function sendRegisterOtp() {
-      if (isRegistering) return;
       const t = textDict[lang];
+      if (isRegistering) return;
       const name = document.getElementById("reg-name").value.trim();
       const gmail = normalizeGmail(document.getElementById("reg-gmail").value);
       const pin = document.getElementById("reg-pin").value.trim();
@@ -4015,273 +4172,176 @@
       if (!isValidGmail(gmail)) { showAuthMsg(t.errGmailInvalid, "#dc2626"); return; }
       if (pin.length < 4 || password.length < 6) { showAuthMsg(t.errPinPasswordFill, "#dc2626"); return; }
 
-      showAuthMsg("", "#2563eb"); setRegisterButtonLoading(true);
-      const key = sanitizeGmailKey(gmail);
-      let existingCloud = null;
-      try { existingCloud = await fbGet(`users/${key}`); }
-      catch (e) { setRegisterButtonLoading(false); showAuthMsg(t.errNetwork, "#dc2626"); return; }
-
-      if (existingCloud || db.users[gmail]) { setRegisterButtonLoading(false); showAuthMsg(t.errGmailExists, "#dc2626"); return; }
-
-      const otpCode = generatePin6(), expiresAt = Date.now() + 5 * 60 * 1000;
-      pendingRegDraft = { name, gmail, pin, password }; pendingRegOtpCode = otpCode; pendingRegOtpExpires = expiresAt;
-
-      try { await fbPut(`otp_verifications/${key}`, { gmail, code: otpCode, expiresAt, verified: false, createdAt: nowTime() }); } catch (e) {}
-
-      setRegisterButtonLoading(false);
-      document.getElementById("reg-otp-box").style.display = "block";
-      document.getElementById("reg-otp-code").value = "";
-      document.getElementById("otp-demo-hint").innerText = `${t.otpDemoPrefix}${otpCode}`;
-      showAuthMsg(`${t.otpSentMsg} (${gmail})`, "#1d4ed8");
-    }
-
-    async function doRegister() {
-      if (!pendingRegDraft || !pendingRegOtpCode) await sendRegisterOtp();
-      else await confirmOtpAndCreateAccount();
-    }
-
-    async function confirmOtpAndCreateAccount() {
-      if (isRegistering) return;
-      const t = textDict[lang];
-      const enteredOtp = document.getElementById("reg-otp-code").value.trim().replace(/\D/g, "");
-      if (!pendingRegDraft || !pendingRegOtpCode) { await sendRegisterOtp(); return; }
-      if (!enteredOtp || enteredOtp.length !== 6) { showAuthMsg(t.otpRequiredMsg, "#dc2626"); return; }
-      if (Date.now() > pendingRegOtpExpires || enteredOtp !== pendingRegOtpCode) { showAuthMsg(t.otpInvalidMsg, "#dc2626"); return; }
-
-      const { name, gmail, pin, password } = pendingRegDraft;
-      const key = sanitizeGmailKey(gmail);
       setRegisterButtonLoading(true);
       try {
-        const existingCloud = await fbGet(`users/${key}`);
-        if (existingCloud || db.users[gmail]) { setRegisterButtonLoading(false); showAuthMsg(t.errGmailExists, "#dc2626"); return; }
-      } catch (e) {}
+        const gKey = sanitizeGmailKey(gmail);
+        let existsInCloud = false;
+        try { const existingCloud = await fbGet(`users/${gKey}`); if (existingCloud) existsInCloud = true; } catch (e) { showAuthMsg(t.errNetwork, "#dc2626"); return; }
+        if (db.users[gmail] || existsInCloud) { showAuthMsg(t.errGmailExists, "#dc2626"); return; }
 
-      const newUser = {
-        name, gmail, gmailVerified: true, pin, password, kycLevel: 1,
-        points: INITIAL_POINTS, frozen: false, dailyUsage: { date: getTodayKey(), inAmt: 0, outAmt: 0 }, logs: []
-      };
+        pendingRegDraft = { name, gmail, pin, password };
+        pendingRegOtpCode = generatePin6();
+        pendingRegOtpExpires = Date.now() + 5 * 60 * 1000;
 
-      try {
-        await fbPut(`users/${key}`, newUser);
-        await fbPut(`otp_verifications/${key}`, { gmail, code: enteredOtp, verified: true, verifiedAt: nowTime() });
-      } catch (e) { setRegisterButtonLoading(false); showAuthMsg(t.errNetwork, "#dc2626"); return; }
+        try {
+          await fbPut(`otp_verifications/${gKey}`, {
+            gmail, code: pendingRegOtpCode, expiresAt: pendingRegOtpExpires, createdAt: nowTime()
+          });
+        } catch (e) {}
 
-      db.users[gmail] = newUser; currentGmail = gmail;
-      revealHomeGmail = false; revealProfileGmail = false; revealBalance = false;
-      resetPendingOtpState(); saveDB();
-
-      document.getElementById("reg-name").value = ""; document.getElementById("reg-gmail").value = "";
-      document.getElementById("reg-pin").value = ""; document.getElementById("reg-password").value = "";
-      setRegisterButtonLoading(false); showAuthMsg(t.regSuccess, "#2563eb"); syncScreens();
+        document.getElementById("reg-otp-box").style.display = "block";
+        document.getElementById("reg-otp-code").value = "";
+        document.getElementById("otp-demo-hint").innerText = `${t.otpDemoPrefix}${pendingRegOtpCode}`;
+        showAuthMsg(t.otpSentMsg, "#1d4ed8");
+      } finally {
+        setRegisterButtonLoading(false);
+      }
     }
 
-    async function doLogin() {
+    async function doRegister() { await sendRegisterOtp(); }
+
+    async function confirmOtpAndCreateAccount() {
       const t = textDict[lang];
-      const gmail = normalizeGmail(document.getElementById("login-gmail").value);
-      const secret = document.getElementById("login-secret").value.trim();
-      if (!gmail) { showAuthMsg(t.errAuthFill, "#dc2626"); return; }
+      if (isRegistering) return;
+      if (!pendingRegDraft || !pendingRegOtpCode) { await sendRegisterOtp(); return; }
 
-      let user = null;
+      const enteredCode = document.getElementById("reg-otp-code").value.trim().replace(/\D/g, "");
+      if (!enteredCode || enteredCode.length < 6) { showAuthMsg(t.otpRequiredMsg, "#dc2626"); return; }
+      if (Date.now() > pendingRegOtpExpires || enteredCode !== pendingRegOtpCode) { showAuthMsg(t.otpInvalidMsg, "#dc2626"); return; }
+
+      const { name, gmail, pin, password } = pendingRegDraft;
+      const gKey = sanitizeGmailKey(gmail);
+
+      setRegisterButtonLoading(true);
       try {
-        const cloudUser = await fbGet(`users/${sanitizeGmailKey(gmail)}`);
-        if (cloudUser) {
-          cloudUser.logs = Array.isArray(cloudUser.logs) ? cloudUser.logs : [];
-          cloudUser.points = Number(cloudUser.points ?? INITIAL_POINTS);
-          cloudUser.gmail = normalizeGmail(cloudUser.gmail || gmail);
-          cloudUser.frozen = Boolean(cloudUser.frozen);
-          cloudUser.kycLevel = getUserKycLevel(cloudUser);
-          db.users[gmail] = cloudUser; user = cloudUser;
-        }
-      } catch (e) {}
-      if (!user) user = db.users[gmail];
+        let existsInCloud = false;
+        try { const existingCloud = await fbGet(`users/${gKey}`); if (existingCloud) existsInCloud = true; } catch (e) { showAuthMsg(t.errNetwork, "#dc2626"); return; }
+        if (db.users[gmail] || existsInCloud) { showAuthMsg(t.errGmailExists, "#dc2626"); return; }
 
-      if (user && user.mustSetOwnSecretAfterReset) {
-        pendingPostResetGmail = gmail;
-        document.getElementById("post-reset-setup-box").style.display = "block";
-        document.getElementById("post-reset-pin").value = "";
-        document.getElementById("post-reset-password").value = "";
-        showAuthMsg("Admin Reset ဖွင့်ပေးထားပါသည်။ အောက်တွင် သင်ထည့်ချင်သော PIN နှင့် Password အသစ်ကို ထည့်ပြီး အတည်မှတ်ပါ။", "#059669");
-        return;
+        const newUser = {
+          name, gmail, pin, password, kycLevel: 1, gmailVerified: true, frozen: false,
+          points: INITIAL_POINTS,
+          logs: [{
+            category: "withdraw", txId: generateTxId(), title: "KYC Level 1 Welcome Bonus",
+            gmail, amountText: `+${formatPt(INITIAL_POINTS)} PT`, isPlus: true, note: "Gmail OTP verified", time: nowTime()
+          }]
+        };
+
+        try {
+          await fbPut(`users/${gKey}`, newUser);
+          await fbPut(`otp_verifications/${gKey}`, null);
+        } catch (e) { showAuthMsg(t.errNetwork, "#dc2626"); return; }
+
+        db.users[gmail] = newUser; currentGmail = gmail; saveDB();
+        resetPendingOtpState();
+        document.getElementById("reg-name").value = ""; document.getElementById("reg-gmail").value = "";
+        document.getElementById("reg-pin").value = ""; document.getElementById("reg-password").value = "";
+        showAuthMsg(t.regSuccess, "#059669");
+        openApp();
+      } finally {
+        setRegisterButtonLoading(false);
       }
-
-      if (!secret) { showAuthMsg(t.errAuthFill, "#dc2626"); return; }
-      const validSecret = user && (user.pin === secret || (user.password && user.password === secret));
-      if (!user || !validSecret) { showAuthMsg(t.errLoginFail, "#dc2626"); return; }
-
-      currentGmail = gmail;
-      revealHomeGmail = false; revealProfileGmail = false; revealBalance = false;
-      saveDB();
-      document.getElementById("login-gmail").value = ""; document.getElementById("login-secret").value = "";
-      document.getElementById("auth-msg").innerText = ""; syncScreens();
     }
 
-    async function doLogout() {
-      const departingUser = getCurrentUser();
-      const departingGmail = departingUser ? normalizeGmail(departingUser.gmail) : normalizeGmail(currentGmail);
-      adminSessionVerified = false;
-      ownerVaultVerified = false;
-      closePage();
-      currentGmail = null;
+    function doLogout() {
+      stopQrCamera(); stopFaceCamera();
+      currentGmail = null; pendingSendGmail = null; awaitingSendPinConfirm = false;
       revealHomeGmail = false; revealProfileGmail = false; revealBalance = false;
+      adminSessionVerified = false; ownerVaultVerified = false;
       saveDB();
-      if (departingGmail) {
-        await clearCustomerServiceChatsForGmail(departingGmail);
-      }
-      syncScreens();
+      document.getElementById("subpage-overlay").style.display = "none";
+      document.getElementById("main-app").style.display = "none";
+      document.getElementById("auth-screen").style.display = "flex";
     }
 
-    function syncScreens() {
-      const user = getCurrentUser();
-      if (user) {
-        document.getElementById("auth-screen").style.display = "none";
-        document.getElementById("main-app").style.display = "block";
-        renderHome(); refreshCurrentUserFromCloud();
-      } else {
-        document.getElementById("main-app").style.display = "none";
-        document.getElementById("auth-screen").style.display = "flex";
-        applyLanguage();
-      }
+    function openApp() {
+      document.getElementById("auth-screen").style.display = "none";
+      document.getElementById("main-app").style.display = "block";
+      applyLanguage(); renderHome(); refreshCurrentUserFromCloud();
     }
 
     function renderHome() {
       const user = getCurrentUser();
       if (!user) return;
-      const t = textDict[lang];
-      const name = user.name || "User";
-      document.getElementById("user-avatar").innerText = name.charAt(0).toUpperCase();
-      document.getElementById("user-display-name").innerText = name;
-      updateMaskedDisplays();
+      document.getElementById("user-avatar").innerText = (user.name || "U").charAt(0).toUpperCase();
+      document.getElementById("user-display-name").innerText = user.name || "User";
       document.getElementById("user-freeze-badge").style.display = user.frozen ? "inline-block" : "none";
-      if (activePage === "profile" && document.getElementById("subpage-overlay").style.display === "block") refreshProfileMenuSummary();
+      updateMaskedDisplays();
     }
 
     function cancelPinConfirmBox() {
       awaitingSendPinConfirm = false;
       document.getElementById("send-pin-confirm-box").style.display = "none";
       document.getElementById("send-confirm-pin-input").value = "";
-      document.getElementById("send-confirm-pin-input").type = "password";
-    }
-
-    function resetRecipientLookup() {
-      if (lookupTimer) { clearTimeout(lookupTimer); lookupTimer = null; }
-      resolvedRecipient = null; cancelPinConfirmBox();
-      const statusEl = document.getElementById("recipient-lookup-status");
-      const voucherBox = document.getElementById("voucher-pin-box");
-      const voucherInp = document.getElementById("voucher-pin-input");
-      const nameInp = document.getElementById("person-name");
-      if (statusEl) statusEl.innerText = "";
-      if (voucherBox) voucherBox.style.display = "none";
-      if (voucherInp) voucherInp.value = "";
-      if (nameInp) { nameInp.value = ""; nameInp.readOnly = false; }
-    }
-
-    function onRecipientGmailInput() {
-      if (activePage !== "send") return;
-      const t = textDict[lang];
-      const rawEmail = document.getElementById("target-gmail").value.trim();
-      const emailNorm = normalizeGmail(rawEmail);
-      const statusEl = document.getElementById("recipient-lookup-status");
-      const voucherBox = document.getElementById("voucher-pin-box");
-      const nameInp = document.getElementById("person-name");
-
-      if (lookupTimer) clearTimeout(lookupTimer);
-      resolvedRecipient = null; cancelPinConfirmBox();
-
-      if (!emailNorm) {
-        statusEl.innerText = ""; voucherBox.style.display = "none";
-        nameInp.value = ""; nameInp.readOnly = false; return;
-      }
-
-      if (!emailNorm.includes("@") || !emailNorm.includes(".")) {
-        statusEl.style.color = "#dc2626"; statusEl.innerText = t.errGmailInvalid;
-        voucherBox.style.display = "none"; nameInp.readOnly = false; return;
-      }
-
-      if (currentGmail && emailNorm === normalizeGmail(currentGmail)) {
-        statusEl.style.color = "#dc2626"; statusEl.innerText = t.lookupSelf;
-        voucherBox.style.display = "none"; nameInp.readOnly = false; return;
-      }
-
-      statusEl.style.color = "#475569"; statusEl.innerText = t.lookupSearching;
-      voucherBox.style.display = "none";
-      const requestedEmail = emailNorm;
-
-      lookupTimer = setTimeout(async () => {
-        if (normalizeGmail(document.getElementById("target-gmail").value) !== requestedEmail) return;
-        let foundUser = null;
-        try {
-          const cloudU = await fbGet(`users/${sanitizeGmailKey(requestedEmail)}`);
-          if (cloudU) foundUser = { ...cloudU, gmail: normalizeGmail(cloudU.gmail || requestedEmail) };
-        } catch (e) {}
-        if (!foundUser && db.users[requestedEmail]) foundUser = { ...db.users[requestedEmail], gmail: requestedEmail };
-        if (normalizeGmail(document.getElementById("target-gmail").value) !== requestedEmail) return;
-
-        if (foundUser) {
-          resolvedRecipient = foundUser; voucherBox.style.display = "none";
-          document.getElementById("voucher-pin-input").value = "";
-          nameInp.value = foundUser.name || ""; nameInp.readOnly = true;
-          statusEl.style.color = "#059669"; statusEl.innerText = `${t.lookupFoundPrefix}${foundUser.name || requestedEmail}`;
-        } else {
-          resolvedRecipient = null; nameInp.readOnly = false;
-          if (!nameInp.value.trim()) nameInp.value = requestedEmail.split("@")[0];
-          statusEl.style.color = "#b45309"; statusEl.innerText = t.lookupNotFound;
-          voucherBox.style.display = "block";
-        }
-      }, 300);
     }
 
     function openPage(pageName) {
-      stopQrCamera();
+      stopQrCamera(); stopFaceCamera(); cancelPinConfirmBox();
       const user = getCurrentUser();
       if (!user) return;
       const t = textDict[lang];
-      activePage = pageName; hideAllSubpagePanels();
+      activePage = pageName;
+      hideAllSubpagePanels();
       document.getElementById("voucher-receipt-box").style.display = "none";
-      document.getElementById("voucher-receipt-box").innerHTML = "";
+      document.getElementById("voucher-pin-box").style.display = "none";
+      document.getElementById("voucher-pin-input").value = "";
+      document.getElementById("recipient-lookup-status").innerText = "";
       document.getElementById("send-fee-preview").style.display = "none";
-      cancelPinConfirmBox();
+      resolvedRecipient = null;
 
+      if (pageName === "admin") {
+        document.getElementById("subpage-title").innerText = t.admin;
+        document.getElementById("tx-search-result").style.display = "none";
+        document.getElementById("tx-search-result").innerHTML = "";
+        adminLoadedUser = null;
+        renderAdminAccountCard(null);
+        syncAdminGateUi();
+        document.getElementById("page-admin-form").style.display = "block";
+        document.getElementById("subpage-overlay").style.display = "block";
+        return;
+      }
+
+      document.getElementById("subpage-history-wrapper").style.display = "block";
       document.getElementById("subpage-title").innerText = t[pageName] || pageName;
       document.getElementById("subpage-history-title").innerText = t.pageHistoryPrefix + (t[pageName] || pageName);
-      document.getElementById("subpage-history-wrapper").style.display = "block";
 
       if (pageName === "receive") {
-        document.getElementById("subpage-history-wrapper").style.display = "none";
         document.getElementById("page-receive-qr").style.display = "block";
         switchQrTab("my");
       } else if (pageName === "send" || pageName === "withdraw" || pageName === "topup") {
         document.getElementById("page-std-form").style.display = "block";
-        const isTopup = (pageName === "topup"), isSend = (pageName === "send"), isWithdraw = (pageName === "withdraw");
+        const isSend = pageName === "send", isWithdraw = pageName === "withdraw", isTopup = pageName === "topup";
         document.getElementById("target-gmail").style.display = isSend ? "block" : "none";
+        document.getElementById("person-name").style.display = isSend ? "block" : "none";
         document.getElementById("topup-phone").style.display = isTopup ? "block" : "none";
-        document.getElementById("person-name").style.display = isTopup ? "none" : "block";
         document.getElementById("operator-select").style.display = isTopup ? "block" : "none";
-        document.getElementById("std-main-fields").style.display = isWithdraw ? "none" : "block";
         document.getElementById("claim-voucher-section").style.display = isWithdraw ? "block" : "none";
-        document.getElementById("subpage-history-wrapper").style.display = isWithdraw ? "none" : "block";
-        resetRecipientLookup();
-        document.getElementById("target-gmail").value = ""; document.getElementById("topup-phone").value = "";
-        document.getElementById("amount-input").value = ""; document.getElementById("note-input").value = "";
-        document.getElementById("claim-tx-id").value = ""; document.getElementById("claim-pin-6").value = "";
-        if (isSend && pendingSendGmail) {
-          document.getElementById("target-gmail").value = pendingSendGmail; pendingSendGmail = null; onRecipientGmailInput();
+        document.getElementById("std-main-fields").style.display = isWithdraw ? "none" : "block";
+        document.getElementById("amount-input").style.display = isWithdraw ? "none" : "block";
+        document.getElementById("note-input").style.display = isWithdraw ? "none" : "block";
+
+        if (isSend) {
+          document.getElementById("person-name").readOnly = true;
+          document.getElementById("person-name").value = "";
+          const prefillGmail = pendingSendGmail || "";
+          pendingSendGmail = null;
+          document.getElementById("target-gmail").value = prefillGmail;
+          if (prefillGmail) lookupRecipientByGmail(prefillGmail);
+        } else {
+          document.getElementById("person-name").readOnly = false;
+          document.getElementById("person-name").value = user.name || "";
         }
-        setSendButtonLoading(false); updateSendFeePreview();
+        document.getElementById("topup-phone").value = "";
+        document.getElementById("amount-input").value = "";
+        document.getElementById("note-input").value = "";
+        setSendButtonLoading(false);
+        updateSendFeePreview();
       } else if (pageName === "p2p") {
         document.getElementById("page-p2p-form").style.display = "block";
-        document.getElementById("p2p-user").value = ""; document.getElementById("p2p-pts").value = ""; document.getElementById("p2p-ref").value = "";
+        document.getElementById("p2p-user").value = user.name || "";
         updateP2pDirText();
       } else if (pageName === "shop") {
         document.getElementById("page-shop-form").style.display = "block";
-        document.getElementById("shop-pts").value = ""; document.getElementById("shop-note").value = "";
-      } else if (pageName === "admin") {
-        document.getElementById("subpage-history-wrapper").style.display = "none";
-        document.getElementById("page-admin-form").style.display = "block";
-        document.getElementById("tx-search-input").value = "";
-        document.getElementById("tx-search-result").style.display = "none"; document.getElementById("tx-search-result").innerHTML = "";
-        document.getElementById("admin-target-gmail").value = ""; document.getElementById("admin-set-pts").value = "";
-        adminLoadedUser = null; renderAdminAccountCard(null);
-        syncAdminGateUi();
       }
 
       renderSubpageLogs();
@@ -4291,187 +4351,250 @@
     function closePage() {
       stopQrCamera(); stopFaceCamera(); cancelPinConfirmBox();
       document.getElementById("subpage-overlay").style.display = "none";
+      if (currentGmail) { refreshCurrentUserFromCloud(); renderHome(); }
     }
 
-    function showPageMsg(text, color) {
+    function showPageMsg(msg, color) {
       const el = document.getElementById("page-msg");
-      el.style.color = color; el.innerText = text;
+      el.style.color = color || "#0f172a"; el.innerText = msg;
     }
 
-    async function submitStd() {
-      if (activePage === "send") {
-        await prepareOrExecuteSendPt(false);
+    function onRecipientGmailInput() {
+      if (activePage !== "send") return;
+      cancelPinConfirmBox();
+      document.getElementById("voucher-receipt-box").style.display = "none";
+      const rawVal = document.getElementById("target-gmail").value.trim();
+      const emailNorm = normalizeGmail(rawVal);
+      if (lookupTimer) clearTimeout(lookupTimer);
+
+      if (!emailNorm || !emailNorm.includes("@")) {
+        resolvedRecipient = null;
+        document.getElementById("person-name").value = "";
+        document.getElementById("voucher-pin-box").style.display = "none";
+        document.getElementById("recipient-lookup-status").innerText = "";
         return;
       }
-      const user = getCurrentUser();
-      if (!user) return;
+      lookupTimer = setTimeout(() => { lookupRecipientByGmail(emailNorm); }, 250);
+    }
+
+    async function lookupRecipientByGmail(emailNorm) {
       const t = textDict[lang];
-      if (user.frozen) { showPageMsg(t.errAccountFrozen, "#dc2626"); return; }
+      const statusEl = document.getElementById("recipient-lookup-status");
+      const nameInput = document.getElementById("person-name");
+      const voucherBox = document.getElementById("voucher-pin-box");
+      const myGmail = normalizeGmail(currentGmail);
 
-      const phone = document.getElementById("topup-phone").value.trim();
-      const op = document.getElementById("operator-select").value;
-      const pts = Number(document.getElementById("amount-input").value);
-      const note = document.getElementById("note-input").value.trim();
+      if (emailNorm === myGmail) {
+        resolvedRecipient = null; nameInput.value = ""; voucherBox.style.display = "none";
+        statusEl.style.color = "#dc2626"; statusEl.innerText = t.lookupSelf; return;
+      }
 
-      if (!phone || !Number.isFinite(pts) || pts <= 0) { showPageMsg(t.errFill, "#dc2626"); return; }
-      if (!checkAmountAndDailyLimit(user, "out", pts, () => submitStd())) return;
+      statusEl.style.color = "#475569"; statusEl.innerText = t.lookupSearching;
+      let foundUser = null;
+      const gKey = sanitizeGmailKey(emailNorm);
+      try {
+        const cloudUser = await fbGet(`users/${gKey}`);
+        if (cloudUser && cloudUser.name) foundUser = { ...cloudUser, gmail: emailNorm };
+      } catch (e) {}
+      if (!foundUser && db.users[emailNorm] && db.users[emailNorm].name) foundUser = { ...db.users[emailNorm], gmail: emailNorm };
 
-      await refreshCurrentUserFromCloud();
-      if ((Number(user.points) || 0) < pts) { showPageMsg(t.errLowPoint, "#dc2626"); return; }
-
-      const txId = generateTxId(), timeStr = nowTime(), senderGmail = normalizeGmail(user.gmail);
-      user.points = Number((Number(user.points) - pts).toFixed(2));
-      user.logs.unshift({
-        category: "topup", txId, title: `${t.topup} (${op}) • ${phone}`, gmail: "",
-        amountText: `-${formatPt(pts)} PT`, isPlus: false, note, time: timeStr
-      });
-
-      db.users[senderGmail] = user;
-      try { await fbPut(`users/${sanitizeGmailKey(senderGmail)}`, user); } catch (e) {}
-      await saveTxRecordToCloud({
-        txId, category: "topup", typeLabel: `${t.topup} (${op})`,
-        senderGmail, senderName: user.name, recipientGmail: phone, recipientName: `${op} Top-up`,
-        amount: pts, fee: 0, note, time: timeStr
-      });
-      await recordUserDailyUsage(user, "out", pts);
-      saveDB(); renderHome(); renderSubpageLogs();
-      document.getElementById("topup-phone").value = ""; document.getElementById("amount-input").value = ""; document.getElementById("note-input").value = "";
-      showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#059669");
+      if (foundUser) {
+        resolvedRecipient = foundUser; nameInput.value = foundUser.name; voucherBox.style.display = "none";
+        statusEl.style.color = "#059669"; statusEl.innerText = `${t.lookupFoundPrefix}${foundUser.name}`;
+      } else {
+        resolvedRecipient = null; nameInput.value = ""; voucherBox.style.display = "block";
+        statusEl.style.color = "#b45309"; statusEl.innerText = t.lookupNotFound;
+      }
     }
 
     async function confirmPinAndExecuteSend() {
+      const user = getCurrentUser();
+      if (!user) return;
       const t = textDict[lang];
       const enteredPin = document.getElementById("send-confirm-pin-input").value.trim();
-      const user = getCurrentUser();
-      if (!user) return;
-      if (!enteredPin || enteredPin !== String(user.pin || "").trim()) {
-        showPageMsg(t.pinWrongMsg, "#dc2626");
-        return;
+      if (!enteredPin || enteredPin !== String(user.pin || "")) {
+        showPageMsg(t.pinWrongMsg, "#dc2626"); return;
       }
-      await prepareOrExecuteSendPt(true);
+      awaitingSendPinConfirm = false;
+      document.getElementById("send-pin-confirm-box").style.display = "none";
+      document.getElementById("send-confirm-pin-input").value = "";
+      await executeSendPtConfirmed();
     }
 
-    async function prepareOrExecuteSendPt(pinConfirmed) {
-      if (isSendingPt) return;
+    async function executeSendPtConfirmed() {
       const user = getCurrentUser();
-      if (!user) return;
+      if (!user || isSendingPt) return;
       const t = textDict[lang];
+      await refreshCurrentUserFromCloud();
       if (user.frozen) { showPageMsg(t.errAccountFrozen, "#dc2626"); return; }
 
-      const targetGmailRaw = document.getElementById("target-gmail").value.trim();
-      const targetGmail = normalizeGmail(targetGmailRaw);
-      let name = document.getElementById("person-name").value.trim();
+      const targetGmailNorm = normalizeGmail(document.getElementById("target-gmail").value);
       const pts = Number(document.getElementById("amount-input").value);
       const note = document.getElementById("note-input").value.trim();
+      const myGmail = normalizeGmail(user.gmail);
 
-      if (!targetGmail || !Number.isFinite(pts) || pts <= 0) { showPageMsg(t.errFill, "#dc2626"); return; }
-      if (!targetGmail.includes("@") || !targetGmail.includes(".")) { showPageMsg(t.errGmailInvalid, "#dc2626"); return; }
-      if (currentGmail && targetGmail === normalizeGmail(currentGmail)) { showPageMsg(t.errSelfTransfer, "#dc2626"); return; }
-      if (!checkAmountAndDailyLimit(user, "out", pts, () => prepareOrExecuteSendPt(pinConfirmed))) return;
+      if (!targetGmailNorm || !targetGmailNorm.includes("@") || isNaN(pts) || pts <= 0) { showPageMsg(t.errFill, "#dc2626"); return; }
+      if (targetGmailNorm === myGmail) { showPageMsg(t.errSelfTransfer, "#dc2626"); return; }
+      if (!checkAmountAndDailyLimit(user, "out", pts, () => executeSendPtConfirmed())) return;
 
-      await refreshCurrentUserFromCloud();
-      const fee = calcSendFee(pts), totalDeduct = Number((pts + fee).toFixed(2));
-      if ((Number(user.points) || 0) < totalDeduct) { showPageMsg(t.errLowPoint, "#dc2626"); return; }
+      const fee = calcSendFee(pts);
+      const totalDeduct = Number((pts + fee).toFixed(2));
+      if ((user.points || 0) < totalDeduct) { showPageMsg(t.errLowPoint, "#dc2626"); return; }
 
-      let recipient = resolvedRecipient;
-      if (!recipient) {
-        try {
-          const cloudRec = await fbGet(`users/${sanitizeGmailKey(targetGmail)}`);
-          if (cloudRec) recipient = { ...cloudRec, gmail: normalizeGmail(cloudRec.gmail || targetGmail) };
-        } catch (e) {}
-        if (!recipient && db.users[targetGmail]) recipient = { ...db.users[targetGmail], gmail: targetGmail };
-      }
-
-      if (recipient && recipient.frozen) { showPageMsg(t.errAccountFrozen, "#dc2626"); return; }
-
-      let voucherPin6 = "";
-      if (!recipient) {
-        voucherPin6 = document.getElementById("voucher-pin-input").value.trim().replace(/\D/g, "");
-        if (!voucherPin6 || voucherPin6.length !== 6) {
-          document.getElementById("voucher-pin-box").style.display = "block";
-          showPageMsg(t.errPin6Invalid, "#dc2626"); return;
-        }
-      } else {
-        name = recipient.name || name || targetGmail.split("@")[0];
-      }
-
-      if (!pinConfirmed) {
-        awaitingSendPinConfirm = true;
-        document.getElementById("send-confirm-pin-input").value = "";
-        document.getElementById("send-confirm-pin-input").type = "password";
-        document.getElementById("send-pin-confirm-box").style.display = "block";
-        document.getElementById("send-confirm-pin-input").focus();
-        showPageMsg("", "#2563eb");
-        return;
-      }
+      const txId = generateTxId();
+      const timeStr = nowTime();
 
       setSendButtonLoading(true);
       try {
-        const txId = generateTxId(), timeStr = nowTime(), senderGmail = normalizeGmail(user.gmail);
-        user.points = Number((Number(user.points) - totalDeduct).toFixed(2));
-        user.logs.unshift({
-          category: "send", txId, title: `${t.send} → ${name} (${targetGmail})`, gmail: targetGmail,
-          amountText: `-${formatPt(pts)} PT`, isPlus: false, fee, note, time: timeStr
-        });
+        const targetKey = sanitizeGmailKey(targetGmailNorm);
+        let recipientUser = resolvedRecipient;
+        if (!recipientUser) {
+          try { const cloudRec = await fbGet(`users/${targetKey}`); if (cloudRec && cloudRec.name) recipientUser = { ...cloudRec, gmail: targetGmailNorm }; } catch (e) {}
+          if (!recipientUser && db.users[targetGmailNorm] && db.users[targetGmailNorm].name) recipientUser = { ...db.users[targetGmailNorm], gmail: targetGmailNorm };
+        }
 
-        db.users[senderGmail] = user;
-        try { await fbPut(`users/${sanitizeGmailKey(senderGmail)}`, user); } catch (e) {}
+        if (recipientUser) {
+          if (recipientUser.frozen) { showPageMsg(t.errAccountFrozen, "#dc2626"); return; }
+          if (!checkAmountAndDailyLimit(recipientUser, "in", pts, () => executeSendPtConfirmed())) return;
 
-        if (recipient) {
-          const recKey = sanitizeGmailKey(targetGmail);
-          recipient.logs = Array.isArray(recipient.logs) ? recipient.logs : [];
-          recipient.points = Number((Number(recipient.points ?? INITIAL_POINTS) + pts).toFixed(2));
-          recipient.logs.unshift({
-            category: "receive", txId, title: `${t.receive} ← ${user.name} (${senderGmail})`, gmail: senderGmail,
+          recipientUser.logs = Array.isArray(recipientUser.logs) ? recipientUser.logs : [];
+          recipientUser.points = Number((Number(recipientUser.points ?? INITIAL_POINTS) + pts).toFixed(2));
+          recipientUser.logs.unshift({
+            category: "receive", txId, title: `${t.receive} • ${user.name} (${myGmail})`, gmail: myGmail,
             amountText: `+${formatPt(pts)} PT`, isPlus: true, note, time: timeStr
           });
-          db.users[targetGmail] = recipient;
-          try { await fbPut(`users/${recKey}`, recipient); } catch (e) {}
+
+          user.points = Number((Number(user.points ?? 0) - totalDeduct).toFixed(2));
+          user.logs.unshift({
+            category: "send", txId, title: `${t.send} • ${recipientUser.name} (${targetGmailNorm})`, gmail: targetGmailNorm,
+            amountText: `-${formatPt(pts)} PT`, isPlus: false, fee, totalDeduct, note, time: timeStr
+          });
+
+          db.users[myGmail] = user; db.users[targetGmailNorm] = recipientUser;
+          try {
+            await fbPut(`users/${sanitizeGmailKey(myGmail)}`, user);
+            await fbPut(`users/${targetKey}`, recipientUser);
+          } catch (e) { showPageMsg(t.errNetwork, "#dc2626"); return; }
+
           await saveTxRecordToCloud({
-            txId, category: "send", typeLabel: t.send, senderGmail, senderName: user.name,
-            recipientGmail: targetGmail, recipientName: recipient.name || name, amount: pts, fee, note, time: timeStr
+            txId, category: "send", typeLabel: "PTလွှဲ (Gmail Transfer)",
+            senderGmail: myGmail, senderName: user.name, recipientGmail: targetGmailNorm, recipientName: recipientUser.name,
+            amount: pts, fee, totalDeduct, note, time: timeStr
           });
-        } else {
-          await saveVoucherToCloud({
-            txId, category: "send", typeLabel: `${t.send} (6-Digit Voucher)`, senderGmail, senderName: user.name,
-            targetGmail, recipientGmail: targetGmail, recipientName: name || targetGmail.split("@")[0],
-            amount: pts, fee, passcode: voucherPin6, claimed: false, note, time: timeStr
-          });
+          await recordServiceFeeToPool(fee, txId, myGmail, targetGmailNorm, timeStr);
+          await recordUserDailyUsage(user, "out", pts);
+          await recordUserDailyUsage(recipientUser, "in", pts);
+
+          saveDB(); renderHome(); renderSubpageLogs(); updateSendFeePreview();
+          document.getElementById("amount-input").value = ""; document.getElementById("note-input").value = "";
+          showPageMsg(`${t.sendSuccess} (${t.txIdLabel}: ${txId} • ${t.feeLabel}: ${formatPt(fee)} PT)`, "#059669");
+          return;
         }
 
-        if (fee > 0) {
-          await recordServiceFeeToPool(fee, txId, senderGmail, targetGmail, timeStr);
+        const passcode6 = document.getElementById("voucher-pin-input").value.trim().replace(/\D/g, "");
+        if (!/^\d{6}$/.test(passcode6)) {
+          document.getElementById("voucher-pin-box").style.display = "block";
+          showPageMsg(t.errPin6Invalid, "#dc2626"); return;
         }
 
+        user.points = Number((Number(user.points ?? 0) - totalDeduct).toFixed(2));
+        user.logs.unshift({
+          category: "send", txId, title: `${t.send} (6-PIN Voucher) • ${targetGmailNorm}`, gmail: targetGmailNorm,
+          amountText: `-${formatPt(pts)} PT`, isPlus: false, fee, totalDeduct,
+          note: note ? `${note} • PIN:${passcode6}` : `PIN:${passcode6}`, time: timeStr
+        });
+        db.users[myGmail] = user;
+        try { await fbPut(`users/${sanitizeGmailKey(myGmail)}`, user); } catch (e) { showPageMsg(t.errNetwork, "#dc2626"); return; }
+
+        await saveVoucherToCloud({
+          txId, category: "send", typeLabel: "PTလွှဲ (6-Digit PIN Voucher)",
+          senderGmail: myGmail, senderName: user.name, targetGmail: targetGmailNorm, recipientGmail: targetGmailNorm, recipientName: "6-PIN Voucher",
+          amount: pts, fee, totalDeduct, passcode: passcode6, claimed: false, note, time: timeStr
+        });
+        await recordServiceFeeToPool(fee, txId, myGmail, targetGmailNorm, timeStr);
         await recordUserDailyUsage(user, "out", pts);
-        saveDB(); renderHome(); renderSubpageLogs(); cancelPinConfirmBox();
-        document.getElementById("target-gmail").value = ""; document.getElementById("amount-input").value = ""; document.getElementById("note-input").value = "";
-        resetRecipientLookup();
 
-        if (!recipient) {
-          const recBox = document.getElementById("voucher-receipt-box");
-          recBox.style.display = "block";
-          recBox.innerHTML = `
-            <div style="font-size:13px; font-weight:800; color:#065f46; margin-bottom:6px;">${t.voucherSentTitle}</div>
-            <div class="tx-res-row"><span class="tx-res-label">${t.gmailLabel}:</span><span class="tx-res-val">${targetGmail}</span></div>
-            <div class="tx-res-row"><span class="tx-res-label">${t.txIdLabel}:</span><span class="tx-res-val" style="color:#1d4ed8;">${txId}</span></div>
-            <div class="tx-res-row"><span class="tx-res-label">${t.voucherPinLabel}:</span><span class="tx-res-val" style="color:#b45309; font-size:14px;">${voucherPin6}</span></div>
-            <div class="tx-res-row"><span class="tx-res-label">${t.txAmount}:</span><span class="tx-res-val">${formatPt(pts)} PT</span></div>
-          `;
+        saveDB(); renderHome(); renderSubpageLogs(); updateSendFeePreview();
+        document.getElementById("amount-input").value = ""; document.getElementById("note-input").value = ""; document.getElementById("voucher-pin-input").value = "";
+
+        const receiptBox = document.getElementById("voucher-receipt-box");
+        receiptBox.style.display = "block";
+        receiptBox.innerHTML = `
+          <div style="font-size:13px; font-weight:800; color:#065f46; margin-bottom:6px;">✔ ${t.voucherSentTitle}</div>
+          <div class="tx-res-row"><span class="tx-res-label">${t.gmailLabel}:</span><span class="tx-res-val">${targetGmailNorm}</span></div>
+          <div class="tx-res-row"><span class="tx-res-label">${t.txIdLabel}:</span><span class="tx-res-val" style="color:#1d4ed8; font-size:14px;">${txId}</span></div>
+          <div class="tx-res-row"><span class="tx-res-label">${t.voucherPinLabel}:</span><span class="tx-res-val" style="color:#b45309; font-size:14px;">${passcode6}</span></div>
+          <div class="tx-res-row"><span class="tx-res-label">${t.txAmount}:</span><span class="tx-res-val" style="color:#059669;">${formatPt(pts)} PT</span></div>
+          <div class="tx-res-row"><span class="tx-res-label">${t.feeLabel}:</span><span class="tx-res-val" style="color:#dc2626;">${formatPt(fee)} PT</span></div>
+        `;
+        showPageMsg(`${t.sendSuccess} (${t.txIdLabel}: ${txId})`, "#059669");
+      } finally {
+        setSendButtonLoading(false);
+      }
+    }
+
+    async function submitStd() {
+      const user = getCurrentUser();
+      if (!user || isSendingPt) return;
+      const t = textDict[lang];
+      await refreshCurrentUserFromCloud();
+      if (user.frozen) { showPageMsg(t.errAccountFrozen, "#dc2626"); return; }
+
+      if (activePage === "send") {
+        const targetGmailNorm = normalizeGmail(document.getElementById("target-gmail").value);
+        const pts = Number(document.getElementById("amount-input").value);
+        const myGmail = normalizeGmail(user.gmail);
+        if (!targetGmailNorm || !targetGmailNorm.includes("@") || isNaN(pts) || pts <= 0) { showPageMsg(t.errFill, "#dc2626"); return; }
+        if (targetGmailNorm === myGmail) { showPageMsg(t.errSelfTransfer, "#dc2626"); return; }
+        if (!checkAmountAndDailyLimit(user, "out", pts, () => submitStd())) return;
+        const totalDeduct = Number((pts + calcSendFee(pts)).toFixed(2));
+        if ((user.points || 0) < totalDeduct) { showPageMsg(t.errLowPoint, "#dc2626"); return; }
+        if (!resolvedRecipient) {
+          const passcode6 = document.getElementById("voucher-pin-input").value.trim().replace(/\D/g, "");
+          if (!/^\d{6}$/.test(passcode6)) { document.getElementById("voucher-pin-box").style.display = "block"; showPageMsg(t.errPin6Invalid, "#dc2626"); return; }
         }
-        showPageMsg(`${t.sendSuccess} (${t.txIdLabel}: ${txId} • ${t.feeLabel}: ${formatPt(fee)} PT)`, "#059669");
-      } finally { setSendButtonLoading(false); }
+        awaitingSendPinConfirm = true;
+        document.getElementById("send-pin-confirm-box").style.display = "block";
+        document.getElementById("send-confirm-pin-input").value = "";
+        document.getElementById("send-confirm-pin-input").focus();
+        return;
+      }
+
+      const name = document.getElementById("person-name").value.trim() || user.name;
+      const phone = document.getElementById("topup-phone").value.trim();
+      const operator = document.getElementById("operator-select").value;
+      const pts = Number(document.getElementById("amount-input").value);
+      const note = document.getElementById("note-input").value.trim();
+      const myGmail = normalizeGmail(user.gmail);
+
+      if (isNaN(pts) || pts <= 0) { showPageMsg(t.errFill, "#dc2626"); return; }
+      if (activePage === "topup" && !phone) { showPageMsg(t.errFill, "#dc2626"); return; }
+      if (!checkAmountAndDailyLimit(user, "out", pts, () => submitStd())) return;
+      if ((user.points || 0) < pts) { showPageMsg(t.errLowPoint, "#dc2626"); return; }
+
+      const txId = generateTxId(), timeStr = nowTime();
+      user.points = Number((Number(user.points ?? 0) - pts).toFixed(2));
+      const detailText = `${operator} • ${phone}`;
+      const titleText = `${t.topup} • ${detailText}`;
+      user.logs.unshift({ category: activePage, txId, title: titleText, gmail: myGmail, amountText: `-${formatPt(pts)} PT`, isPlus: false, note, time: timeStr });
+      db.users[myGmail] = user;
+      try { await fbPut(`users/${sanitizeGmailKey(myGmail)}`, user); } catch (e) { showPageMsg(t.errNetwork, "#dc2626"); return; }
+      await saveTxRecordToCloud({ txId, category: activePage, typeLabel: titleText, senderGmail: myGmail, senderName: name, recipientGmail: phone, recipientName: detailText, amount: pts, fee: 0, note, time: timeStr });
+      await recordUserDailyUsage(user, "out", pts);
+      saveDB(); renderHome(); renderSubpageLogs();
+      document.getElementById("amount-input").value = ""; document.getElementById("note-input").value = "";
+      showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#2563eb");
     }
 
     function updateP2pDirText() {
       const dir = document.getElementById("p2p-dir").value;
-      document.getElementById("p2p-submit-btn").innerText = dir === "buy" ? "P2P PT ဝယ်မည် (+PT)" : "P2P PT ရောင်းမည် (-PT)";
+      document.getElementById("p2p-submit-btn").innerText = (dir === "buy") ? "P2P PT ဝယ်မည် (+PT)" : "P2P PT ရောင်းမည် (-PT)";
     }
 
     function quickP2p(sellerName, channel, pts) {
       document.getElementById("p2p-dir").value = "buy"; updateP2pDirText();
       document.getElementById("p2p-channel").value = channel; document.getElementById("p2p-user").value = sellerName;
-      document.getElementById("p2p-pts").value = pts; document.getElementById("p2p-ref").value = `${channel} P2P Order`;
+      document.getElementById("p2p-pts").value = pts; document.getElementById("p2p-ref").value = `Quick P2P ${channel}`;
       submitP2p();
     }
 
@@ -4479,75 +4602,67 @@
       const user = getCurrentUser();
       if (!user) return;
       const t = textDict[lang];
+      await refreshCurrentUserFromCloud();
       if (user.frozen) { showPageMsg(t.errAccountFrozen, "#dc2626"); return; }
 
-      const dir = document.getElementById("p2p-dir").value, channel = document.getElementById("p2p-channel").value;
-      const counterparty = document.getElementById("p2p-user").value.trim() || "P2P User";
-      const pts = Number(document.getElementById("p2p-pts").value), ref = document.getElementById("p2p-ref").value.trim();
-      if (!Number.isFinite(pts) || pts <= 0) { showPageMsg(t.errFill, "#dc2626"); return; }
+      const dir = document.getElementById("p2p-dir").value;
+      const channel = document.getElementById("p2p-channel").value;
+      const counterparty = document.getElementById("p2p-user").value.trim() || user.name;
+      const pts = Number(document.getElementById("p2p-pts").value);
+      const note = document.getElementById("p2p-ref").value.trim();
+      const myGmail = normalizeGmail(user.gmail);
+
+      if (isNaN(pts) || pts <= 0) { showPageMsg(t.errFill, "#dc2626"); return; }
       if (!checkAmountAndDailyLimit(user, dir === "buy" ? "in" : "out", pts, () => submitP2p())) return;
+      if (dir === "sell" && (user.points || 0) < pts) { showPageMsg(t.errLowPoint, "#dc2626"); return; }
 
-      await refreshCurrentUserFromCloud();
-      if (dir === "sell" && (Number(user.points) || 0) < pts) { showPageMsg(t.errLowPoint, "#dc2626"); return; }
-
-      const txId = generateTxId(), timeStr = nowTime(), senderGmail = normalizeGmail(user.gmail);
-      if (dir === "buy") {
-        user.points = Number((Number(user.points) + pts).toFixed(2));
-        user.logs.unshift({ category: "p2p", txId, title: `P2P Buy (${channel}) • ${counterparty}`, amountText: `+${formatPt(pts)} PT`, isPlus: true, note: ref, time: timeStr });
-      } else {
-        user.points = Number((Number(user.points) - pts).toFixed(2));
-        user.logs.unshift({ category: "p2p", txId, title: `P2P Sell (${channel}) • ${counterparty}`, amountText: `-${formatPt(pts)} PT`, isPlus: false, note: ref, time: timeStr });
-      }
-
-      db.users[senderGmail] = user;
-      try { await fbPut(`users/${sanitizeGmailKey(senderGmail)}`, user); } catch (e) {}
-      await saveTxRecordToCloud({
-        txId, category: "p2p", typeLabel: dir === "buy" ? `P2P Buy (${channel})` : `P2P Sell (${channel})`,
-        senderGmail: dir === "sell" ? senderGmail : counterparty,
-        senderName: dir === "sell" ? user.name : counterparty,
-        recipientGmail: dir === "buy" ? senderGmail : counterparty,
-        recipientName: dir === "buy" ? user.name : counterparty,
-        amount: pts, fee: 0, note: ref, time: timeStr
-      });
-      await recordUserDailyUsage(user, dir === "buy" ? "in" : "out", pts);
+      const txId = generateTxId(), timeStr = nowTime(), isPlus = dir === "buy";
+      user.points = isPlus ? Number((Number(user.points ?? 0) + pts).toFixed(2)) : Number((Number(user.points ?? 0) - pts).toFixed(2));
+      const titleText = `P2P ${isPlus ? "Buy" : "Sell"} (${channel}) • ${counterparty}`;
+      user.logs.unshift({ category: "p2p", txId, title: titleText, gmail: myGmail, amountText: `${isPlus ? "+" : "-"}${formatPt(pts)} PT`, isPlus, note, time: timeStr });
+      db.users[myGmail] = user;
+      try { await fbPut(`users/${sanitizeGmailKey(myGmail)}`, user); } catch (e) { showPageMsg(t.errNetwork, "#dc2626"); return; }
+      await saveTxRecordToCloud({ txId, category: "p2p", typeLabel: titleText, senderGmail: isPlus ? counterparty : myGmail, senderName: isPlus ? counterparty : user.name, recipientGmail: isPlus ? myGmail : counterparty, recipientName: isPlus ? user.name : counterparty, amount: pts, fee: 0, note, time: timeStr });
+      await recordUserDailyUsage(user, isPlus ? "in" : "out", pts);
       saveDB(); renderHome(); renderSubpageLogs();
-      document.getElementById("p2p-user").value = ""; document.getElementById("p2p-pts").value = ""; document.getElementById("p2p-ref").value = "";
-      showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#059669");
+      document.getElementById("p2p-pts").value = ""; document.getElementById("p2p-ref").value = "";
+      showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#2563eb");
     }
 
     async function submitShop() {
       const user = getCurrentUser();
       if (!user) return;
       const t = textDict[lang];
+      await refreshCurrentUserFromCloud();
       if (user.frozen) { showPageMsg(t.errAccountFrozen, "#dc2626"); return; }
 
       const shopName = document.getElementById("shop-select").value;
-      const pts = Number(document.getElementById("shop-pts").value), note = document.getElementById("shop-note").value.trim();
-      if (!Number.isFinite(pts) || pts <= 0) { showPageMsg(t.errFill, "#dc2626"); return; }
+      const pts = Number(document.getElementById("shop-pts").value);
+      const note = document.getElementById("shop-note").value.trim();
+      const myGmail = normalizeGmail(user.gmail);
+
+      if (isNaN(pts) || pts <= 0) { showPageMsg(t.errFill, "#dc2626"); return; }
       if (!checkAmountAndDailyLimit(user, "out", pts, () => submitShop())) return;
+      if ((user.points || 0) < pts) { showPageMsg(t.errLowPoint, "#dc2626"); return; }
 
-      await refreshCurrentUserFromCloud();
-      if ((Number(user.points) || 0) < pts) { showPageMsg(t.errLowPoint, "#dc2626"); return; }
-
-      const txId = generateTxId(), timeStr = nowTime(), senderGmail = normalizeGmail(user.gmail);
-      user.points = Number((Number(user.points) - pts).toFixed(2));
-      user.logs.unshift({ category: "shop", txId, title: `Shop • ${shopName}`, amountText: `-${formatPt(pts)} PT`, isPlus: false, note, time: timeStr });
-
-      db.users[senderGmail] = user;
-      try { await fbPut(`users/${sanitizeGmailKey(senderGmail)}`, user); } catch (e) {}
-      await saveTxRecordToCloud({
-        txId, category: "shop", typeLabel: `Shop • ${shopName}`, senderGmail, senderName: user.name,
-        recipientGmail: shopName, recipientName: shopName, amount: pts, fee: 0, note, time: timeStr
-      });
+      const txId = generateTxId(), timeStr = nowTime();
+      user.points = Number((Number(user.points ?? 0) - pts).toFixed(2));
+      const titleText = `Shop • ${shopName}`;
+      user.logs.unshift({ category: "shop", txId, title: titleText, gmail: myGmail, amountText: `-${formatPt(pts)} PT`, isPlus: false, note, time: timeStr });
+      db.users[myGmail] = user;
+      try { await fbPut(`users/${sanitizeGmailKey(myGmail)}`, user); } catch (e) { showPageMsg(t.errNetwork, "#dc2626"); return; }
+      await saveTxRecordToCloud({ txId, category: "shop", typeLabel: titleText, senderGmail: myGmail, senderName: user.name, recipientGmail: shopName, recipientName: shopName, amount: pts, fee: 0, note, time: timeStr });
       await recordUserDailyUsage(user, "out", pts);
       saveDB(); renderHome(); renderSubpageLogs();
       document.getElementById("shop-pts").value = ""; document.getElementById("shop-note").value = "";
-      showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#059669");
+      showPageMsg(`${t.savedMsg} (${t.txIdLabel}: ${txId})`, "#2563eb");
     }
 
     function renderSubpageLogs() {
-      const user = getCurrentUser(), listEl = document.getElementById("subpage-log-list"), t = textDict[lang];
-      if (!user || !listEl) return;
+      const user = getCurrentUser();
+      const listEl = document.getElementById("subpage-log-list");
+      const t = textDict[lang];
+      if (!user) return;
       const filtered = (user.logs || []).filter(item => item.category === activePage);
       if (filtered.length === 0) { listEl.innerHTML = `<div class="empty">${t.emptyLog}</div>`; return; }
       listEl.innerHTML = filtered.map(item => `
@@ -4557,7 +4672,7 @@
             ${item.gmail ? `<div class="log-sub">${t.gmailLabel}: ${item.gmail}</div>` : ""}
             ${item.txId ? `<div class="log-txid">${t.txIdLabel}: ${item.txId}</div>` : ""}
             ${(typeof item.fee === "number" && item.fee > 0) ? `<div class="log-fee">${t.feeLabel}: ${formatPt(item.fee)} PT</div>` : ""}
-            ${item.note ? `<div class="log-note">${item.note}</div>` : ""}
+            ${item.note ? `<div class="log-note">${t.noteLabel}: ${item.note}</div>` : ""}
             <div class="log-time">${item.time}</div>
           </div>
           <div class="${item.isPlus ? "amt-plus" : "amt-minus"}">${item.amountText}</div>
@@ -4565,15 +4680,14 @@
       `).join("");
     }
 
-    function nowTime() { return new Date().toLocaleString(); }
-
-    function initApp() {
-      const savedStaff = localStorage.getItem(STAFF_ID_KEY);
-      if (savedStaff) saveStaffIdValue(savedStaff);
-      renderFeePoolBox();
-      applyLanguage(); syncScreens();
+    function nowTime() {
+      const d = new Date();
+      return d.toLocaleDateString() + " " + d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     }
-    initApp();
+
+    applyLanguage();
+    if (currentGmail && getCurrentUser()) openApp();
+    else { document.getElementById("auth-screen").style.display = "flex"; document.getElementById("main-app").style.display = "none"; }
   </script>
 </body>
 </html>
