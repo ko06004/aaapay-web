@@ -2034,10 +2034,13 @@
     async function submitChangePassword() {
       const u = getCurrentUser(); if (!u) return;
       const oldS = document.getElementById("cpw-old-secret").value.trim(), newPin = document.getElementById("cpw-new-pin").value.trim(), newPw = document.getElementById("cpw-new-password").value.trim();
-      const okOld = (await verifySecretHash(oldS, u.pinHash)) || (await verifySecretHash(oldS, u.passwordHash));
+      let okOld = (await verifySecretHash(oldS, u.pinHash)) || (await verifySecretHash(oldS, u.passwordHash));
+      if (!okOld && (u.pin === oldS || u.password === oldS)) okOld = true;
       if (!okOld) { showPageMsg("လက်ရှိ PIN / Password မှားနေပါသည်။", "#dc2626"); return; }
       if (newPin.length < 4 || newPw.length < 6) { showPageMsg("PIN/Password အသစ် မပြည့်စုံပါ။", "#dc2626"); return; }
-      u.pinHash = await hashSecret(newPin); u.passwordHash = await hashSecret(newPw); u.mustSetOwnSecretAfterReset = false;
+      u.pinHash = await hashSecret(newPin); u.passwordHash = await hashSecret(newPw);
+      delete u.pin; delete u.password;
+      u.mustSetOwnSecretAfterReset = false;
       const k = normalizeGmail(u.gmail); db.users[k] = u; try { await fbPut(`users/${sanitizeGmailKey(k)}`, u); } catch (e) {} saveDB();
       showPageMsg("PIN / Password အသစ် ပြောင်းလဲပြီးပါပြီ။", "#15803d");
     }
@@ -2091,7 +2094,9 @@
       let u = null; try { const c = await fbGet(`users/${k}`); if (c) u = { ...c, gmail: email }; } catch (e) {}
       if (!u && db.users[email]) u = { ...db.users[email], gmail: email };
       if (!u) return;
-      u.pinHash = await hashSecret(newPin); u.passwordHash = await hashSecret(newPw); u.mustSetOwnSecretAfterReset = false;
+      u.pinHash = await hashSecret(newPin); u.passwordHash = await hashSecret(newPw);
+      delete u.pin; delete u.password;
+      u.mustSetOwnSecretAfterReset = false;
       db.users[email] = u; try { await fbPut(`users/${k}`, u); } catch (e) {} saveDB();
       document.getElementById("post-reset-setup-box").style.display = "none";
       await completeLoginSession(u);
@@ -2178,7 +2183,20 @@
       try { const c = await fbGet(`users/${k}`); if (c) { u = { ...c, gmail: email }; db.users[email] = u; saveDB(); } } catch (e) { u = db.users[email]; }
       if (!u) { showAuthMsg("အကောင့် မတွေ့ပါ။", "#dc2626"); return; }
       if (u.mustSetOwnSecretAfterReset) { pendingPostResetGmail = email; document.getElementById("post-reset-setup-box").style.display = "block"; showAuthMsg("PIN / Password အသစ် သတ်မှတ်ပါ။", "#059669"); return; }
-      const ok = (await verifySecretHash(secret, u.pinHash)) || (await verifySecretHash(secret, u.passwordHash));
+
+      let ok = (await verifySecretHash(secret, u.pinHash)) || (await verifySecretHash(secret, u.passwordHash));
+      // အရင် plain-text pin/password ဖြင့် ဖွင့်ထားသော အကောင့်ဟောင်းများအတွက် fallback & auto-migration
+      if (!ok && (u.pin === secret || u.password === secret)) {
+        ok = true;
+        u.pinHash = await hashSecret(secret);
+        u.passwordHash = await hashSecret(secret);
+        delete u.pin;
+        delete u.password;
+        db.users[email] = u;
+        try { await fbPut(`users/${k}`, u); } catch (e) {}
+        saveDB();
+      }
+
       if (!ok) { showAuthMsg("Gmail သို့မဟုတ် PIN / Password မှားနေပါသည်။", "#dc2626"); return; }
       await completeLoginSession(u);
     }
@@ -2268,7 +2286,9 @@
     async function confirmPinAndExecuteSend() {
       const u = getCurrentUser(); if (!u) return;
       const entered = document.getElementById("send-confirm-pin-input").value.trim();
-      if (!(await verifySecretHash(entered, u.pinHash))) { showPageMsg("PIN နံပါတ် မှားနေပါသည်။", "#dc2626"); return; }
+      let okPin = await verifySecretHash(entered, u.pinHash);
+      if (!okPin && u.pin === entered) okPin = true;
+      if (!okPin) { showPageMsg("PIN နံပါတ် မှားနေပါသည်။", "#dc2626"); return; }
       cancelPinConfirmBox();
       await executeSendOrTopupAfterPin();
     }
@@ -2438,6 +2458,11 @@
       if (!u) { box.style.display = "none"; document.getElementById("admin-kyc-verify-box").style.display = "none"; document.getElementById("admin-io-summary-box").style.display = "none"; document.getElementById("admin-reset-secret-box").style.display = "none"; return; }
       box.style.display = "block";
       box.innerHTML = `<div class="tx-res-row"><span>Name</span><b>${escapeHtml(u.name)}</b></div><div class="tx-res-row"><span>Gmail</span><b>${escapeHtml(u.gmail)}</b></div><div class="tx-res-row"><span>PT</span><b>${formatPt(u.points || 0)} PT</b></div>`;
+      const logs = Array.isArray(u.logs) ? u.logs : [];
+      const ins = logs.filter(x => Number(x.amount) > 0 || x.direction === "in").slice(0, 2);
+      const outs = logs.filter(x => Number(x.amount) < 0 || x.direction === "out").slice(0, 2);
+      document.getElementById("admin-last2-in").innerHTML = ins.length ? ins.map(i => `<div class="io-mini-item"><span>${escapeHtml(i.title || i.type)}</span><span class="amt-plus">+${formatPt(Math.abs(Number(i.amount) || 0))} PT</span></div>`).join("") : `<div style="color:#64748b;">အဝင်မှတ်တမ်း မရှိပါ။</div>`;
+      document.getElementById("admin-last2-out").innerHTML = outs.length ? outs.map(i => `<div class="io-mini-item"><span>${escapeHtml(i.title || i.type)}</span><span class="amt-minus">-${formatPt(Math.abs(Number(i.amount) || 0))} PT</span></div>`).join("") : `<div style="color:#64748b;">အထွက်မှတ်တမ်း မရှိပါ။</div>`;
       document.getElementById("admin-kyc-verify-box").style.display = "block"; document.getElementById("admin-io-summary-box").style.display = "block"; document.getElementById("admin-reset-secret-box").style.display = "block";
     }
     function adminVerifyKycMatch() { const q = document.getElementById("admin-kyc-check-input").value.trim().toLowerCase(); const ok = adminLoadedUser && [adminLoadedUser.kycNrc, adminLoadedUser.kycAddress, adminLoadedUser.name, adminLoadedUser.gmail].some(x => String(x || "").toLowerCase().includes(q)); document.getElementById("admin-kyc-match-result").innerText = ok ? "✔ ကိုက်ညီပါသည်" : "✕ မကိုက်ညီပါ"; }
